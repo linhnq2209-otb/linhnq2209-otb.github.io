@@ -160,6 +160,7 @@ a.dd-it:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); 
 .dd-it.off { color: var(--muted); cursor: default; }
 .dd-it.off em { color: var(--muted); font-weight: 500; }
 .nav .dd-all { display: flex; justify-content: flex-end; min-height: 40px; padding: 8px 10px 4px; font-size: 14px; font-weight: 700; color: var(--accent); border-top: 1px solid var(--line); margin-top: 6px; }
+@media (max-width: 520px) { .nav a.always { display: none; } .dd-btn { padding-inline: 10px; } }
 @media (max-width: 759px) { .dd-menu { position: fixed; top: 60px; left: 4vw; right: 4vw; width: auto; max-height: 75vh; overflow: auto; } }
 
 
@@ -192,9 +193,60 @@ a.dd-it:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); 
 .stage { justify-self: end; margin-top: 8px; }
 @media (min-width: 760px) {
   .hero .wrap { grid-template-columns: 1.4fr 1fr; align-items: end; column-gap: 40px; }
-  .hero h1, .role-row { grid-column: 1; }
+  .hero h1, .kid, .role-row { grid-column: 1; }
   .stage { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
 }
+
+
+/* hero: cậu bé khám phá (thay chữ họ tên to) */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.kid { width: 100%; max-width: 720px; }
+.kid-svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.kid-sc { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.kid-sc.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+.kid-lab { font: 700 13px var(--font-body); letter-spacing: .08em; fill: var(--muted); }
+.kid-big { font: 900 16px var(--font-display); fill: var(--signal-ink); }
+.kid-chip { font: 700 11px var(--font-body); fill: var(--bg); }
+.kid-sym { font: 700 30px var(--font-mono); fill: var(--accent); }
+.kid-wave { stroke: var(--alien); stroke-linecap: round; animation: wavefade 1.8s ease-out infinite; opacity: 0; }
+.kid-boy { animation: kidhop 2.6s ease-in-out infinite; }
+.kid-head { transform-box: fill-box; transform-origin: 50% 90%; animation: kidtilt 3.2s ease-in-out infinite; }
+.kid-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.4s infinite 1s; }
+.kid-tuft { transform-box: fill-box; transform-origin: 20% 100%; animation: kidtuft 1.3s ease-in-out infinite; }
+.kid-point { transform-box: fill-box; transform-origin: 0% 100%; animation: kidpoint 1.6s ease-in-out infinite; }
+.kid-node { transform-box: fill-box; transform-origin: center; animation: kidnode 2.4s ease-in-out infinite; }
+.kid-float { animation: bob 2.8s ease-in-out infinite; }
+.kid-spark { transform-box: fill-box; transform-origin: center; animation: kidspark 1.8s ease-in-out infinite; }
+.kid-blink { animation: led 1s steps(1) infinite; }
+.kid-rove { animation: kidrove 4s ease-in-out infinite; }
+.kid-wavearm { transform-box: fill-box; transform-origin: 50% 100%; animation: armwave 1s ease-in-out infinite; }
+.kid-eye2 { transform-box: fill-box; transform-origin: center; animation: blink 3.6s infinite; }
+.orbit { animation: spin 3s linear infinite; }
+.kid-lens { animation: kidlens 3s ease-in-out infinite; }
+.kid-fly { animation: kidfly 6s ease-in-out infinite; }
+.kid-flash { animation: kidflash 3s ease-in-out infinite; }
+.kid-type { transform-box: fill-box; transform-origin: left center; animation: kidtype 3s steps(8) infinite; }
+.kid-rocket { animation: kidrocket 3.4s ease-in infinite; }
+@keyframes kidhop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes kidtilt { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes kidtuft { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(12deg); } }
+@keyframes kidpoint { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-7deg); } }
+@keyframes kidnode { 0%, 100% { transform: scale(.8); opacity: .55; } 40% { transform: scale(1.15); opacity: 1; } }
+@keyframes kidspark { 0%, 100% { transform: scale(.4) rotate(0); opacity: .3; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+@keyframes kidrove { 0%, 100% { transform: translateX(-40px); } 50% { transform: translateX(60px); } }
+@keyframes kidlens { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(8px, 6px); } }
+@keyframes kidfly { 0% { transform: translate(0, 0); } 25% { transform: translate(-90px, -30px); } 50% { transform: translate(0, -60px); } 75% { transform: translate(90px, -20px); } 100% { transform: translate(0, 0); } }
+@keyframes kidflash { 0%, 60%, 100% { opacity: 0; } 70% { opacity: .9; } }
+@keyframes kidtype { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes kidrocket { 0% { transform: translateY(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-260px); opacity: 0; } }
+.kid-bar { display: grid; gap: 8px; margin-top: 6px; }
+.kid-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.kid-chip-btn { appearance: none; font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding-inline: 16px; border-radius: 999px; cursor: pointer;
+  background: var(--surface); color: var(--fg); border: 2px solid var(--line); }
+.kid-chip-btn:hover { border-color: var(--accent); }
+.kid-chip-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.kid-cap { font-size: 15px; color: var(--muted); min-height: 1.6em; }
+@media (prefers-reduced-motion: reduce) { .kid *, .kid-sc { animation: none !important; transition: none !important; } }
 
 /* stats */
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 2px solid var(--fg); background: var(--surface); }
@@ -415,7 +467,218 @@ svg text { text-rendering: geometricPrecision; }
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <h1><span>Ngô</span><span>Quang</span><span>Linh</span></h1>
+      <h1 class="sr">Ngô Quang Linh – Giáo viên Tin học THPT</h1>
+      <div class="kid">
+  <svg class="kid-svg" viewBox="0 0 640 420" role="img" aria-labelledby="kidT">
+   <title id="kidT">Cậu bé nghịch ngợm khám phá AI, robot, Arduino, flycam và lập trình</title>
+   <ellipse cx="320" cy="470" rx="420" ry="96" class="f-planet"/>
+   <g class="kid-stars"><circle cx="40" cy="60" r="2.5" class="f-alien node"/><circle cx="300" cy="40" r="2" class="f-sig node" style="animation-delay:.6s"/><circle cx="620" cy="30" r="2" class="f-acc node" style="animation-delay:1.1s"/></g>
+   <g class="kid-sc" data-k="0">
+ <rect x="355" y="92" width="250" height="270" rx="22" class="nofill s-alien" stroke-width="2" stroke-dasharray="8 8" opacity=".7"/>
+ <text x="480" y="84" text-anchor="middle" class="kid-lab">MẠNG NƠ-RON</text>
+ <line x1="390" y1="150" x2="480" y2="120" class="flow s-alien" stroke-width="2"/><line x1="390" y1="150" x2="480" y2="190" class="flow s-alien" stroke-width="2"/><line x1="390" y1="150" x2="480" y2="260" class="flow s-alien" stroke-width="2"/><line x1="390" y1="150" x2="480" y2="330" class="flow s-alien" stroke-width="2"/><line x1="390" y1="230" x2="480" y2="120" class="flow s-alien" stroke-width="2"/><line x1="390" y1="230" x2="480" y2="190" class="flow s-alien" stroke-width="2"/><line x1="390" y1="230" x2="480" y2="260" class="flow s-alien" stroke-width="2"/><line x1="390" y1="230" x2="480" y2="330" class="flow s-alien" stroke-width="2"/><line x1="390" y1="310" x2="480" y2="120" class="flow s-alien" stroke-width="2"/><line x1="390" y1="310" x2="480" y2="190" class="flow s-alien" stroke-width="2"/><line x1="390" y1="310" x2="480" y2="260" class="flow s-alien" stroke-width="2"/><line x1="390" y1="310" x2="480" y2="330" class="flow s-alien" stroke-width="2"/><line x1="480" y1="120" x2="570" y2="190" class="flow s-alien" stroke-width="2"/><line x1="480" y1="120" x2="570" y2="270" class="flow s-alien" stroke-width="2"/><line x1="480" y1="190" x2="570" y2="190" class="flow s-alien" stroke-width="2"/><line x1="480" y1="190" x2="570" y2="270" class="flow s-alien" stroke-width="2"/><line x1="480" y1="260" x2="570" y2="190" class="flow s-alien" stroke-width="2"/><line x1="480" y1="260" x2="570" y2="270" class="flow s-alien" stroke-width="2"/><line x1="480" y1="330" x2="570" y2="190" class="flow s-alien" stroke-width="2"/><line x1="480" y1="330" x2="570" y2="270" class="flow s-alien" stroke-width="2"/><circle cx="390" cy="150" r="13" class="f-acc kid-node" style="animation-delay:0.00s"/><circle cx="390" cy="230" r="13" class="f-acc kid-node" style="animation-delay:0.12s"/><circle cx="390" cy="310" r="13" class="f-acc kid-node" style="animation-delay:0.24s"/><circle cx="480" cy="120" r="13" class="f-acc kid-node" style="animation-delay:0.35s"/><circle cx="480" cy="190" r="13" class="f-acc kid-node" style="animation-delay:0.47s"/><circle cx="480" cy="260" r="13" class="f-acc kid-node" style="animation-delay:0.59s"/><circle cx="480" cy="330" r="13" class="f-acc kid-node" style="animation-delay:0.71s"/><circle cx="570" cy="190" r="13" class="f-acc kid-node" style="animation-delay:0.70s"/><circle cx="570" cy="270" r="13" class="f-acc kid-node" style="animation-delay:0.82s"/>
+ <g class="kid-float"><circle cx="600" cy="110" r="22" class="f-sig"/><text x="600" y="117" text-anchor="middle" class="kid-big">AI</text></g>
+ <g class="kid-spark"><path d="M330 120 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" class="f-alien"/></g>
+ <g transform="translate(170 392)"><g class="kid-boy">
+  <ellipse cx="0" cy="2" rx="62" ry="9" class="f-planet2"/>
+  <rect x="-27" y="-74" width="18" height="66" rx="8" fill="#F2C38B"/><rect x="9" y="-74" width="18" height="66" rx="8" fill="#F2C38B"/>
+  <path d="M-38 -8 q0 -14 18 -14 h6 q8 0 8 14 z" fill="#fff"/><path d="M38 -8 q0 -14 -18 -14 h-6 q-8 0 -8 14 z" fill="#fff"/>
+  <rect x="-40" y="-10" width="36" height="8" rx="4" class="f-sig"/><rect x="4" y="-10" width="36" height="8" rx="4" class="f-sig"/>
+  <path d="M-34 -104 h68 l4 40 h-30 l-4 -12 l-4 12 h-38 z" class="f-acc"/>
+  <path d="M-40 -178 q40 -16 80 0 l2 78 h-84 z" class="f-sig"/>
+  <path d="M6 -160 l-16 26 h12 l-8 22 l22 -30 h-12 l10 -18 z" class="f-bg"/>
+  <rect x="-9" y="-190" width="18" height="16" fill="#F2C38B"/>
+  <path d="M-36 -168 q-22 30 -14 62" stroke="#F2C38B" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <g class="kid-point"><path d="M36 -168 q34 -14 62 -48" stroke="#F2C38B" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="100" cy="-219" r="10" fill="#F2C38B"/><path d="M104 -224 l14 -12" stroke="#F2C38B" stroke-width="7" stroke-linecap="round"/></g>
+  <circle cx="-38" cy="-168" r="12" class="f-sig"/><circle cx="38" cy="-168" r="12" class="f-sig"/>
+  <g class="kid-head">
+    <circle cx="-52" cy="-226" r="11" fill="#F2C38B"/><circle cx="52" cy="-226" r="11" fill="#F2C38B"/>
+    <circle cx="0" cy="-230" r="52" fill="#F2C38B"/>
+    <path d="M-52 -238 q-6 -36 18 -52 q-4 -14 12 -18 q8 -12 26 -6 q14 -10 28 4 q18 0 20 20 q14 12 2 52 q-8 -26 -22 -30 q-10 10 -26 2 q-14 10 -30 0 q-12 12 -28 28 z" fill="#2B1B12"/>
+    <path class="kid-tuft" d="M6 -284 q-4 -26 14 -34 q-2 16 10 20 q-14 2 -24 14 z" fill="#2B1B12"/>
+    <rect x="-50" y="-262" width="100" height="9" rx="4" class="f-metal2"/>
+    <circle cx="-20" cy="-258" r="13" class="f-glass s-metal" stroke-width="4"/><circle cx="20" cy="-258" r="13" class="f-glass s-metal" stroke-width="4"/>
+    <path d="M-30 -240 q10 -8 20 -2" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M10 -244 q10 -2 20 4" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="kid-eyes"><ellipse cx="-19" cy="-224" rx="6.5" ry="8.5" fill="#1B1B22"/><ellipse cx="19" cy="-224" rx="6.5" ry="8.5" fill="#1B1B22"/>
+      <circle cx="-17" cy="-227" r="2.2" fill="#fff"/><circle cx="21" cy="-227" r="2.2" fill="#fff"/></g>
+    <circle cx="-33" cy="-207" r="7" fill="#F28C8C" opacity=".5"/><circle cx="33" cy="-207" r="7" fill="#F28C8C" opacity=".5"/>
+    <g fill="#B5784A"><circle cx="-28" cy="-214" r="1.6"/><circle cx="-23" cy="-210" r="1.6"/><circle cx="23" cy="-210" r="1.6"/><circle cx="28" cy="-214" r="1.6"/></g>
+    <path d="M-18 -200 q20 22 38 -4 q-18 6 -38 4 z" fill="#7A2E2E"/><path d="M-10 -199 h14 v5 h-14 z" fill="#fff"/>
+  </g>
+</g></g>
+</g><g class="kid-sc" data-k="1">
+ <g transform="translate(320 270)"><path class="kid-wave" d="M0 0 q14 -14 0 -28" stroke-width="4" fill="none"/><path class="kid-wave w2" d="M14 6 q24 -20 0 -40" stroke-width="4" fill="none"/><path class="kid-wave w3" d="M28 12 q34 -26 0 -52" stroke-width="4" fill="none"/></g>
+ <g class="kid-rove"><g transform="translate(470 250)">
+   <line x1="0" y1="-74" x2="0" y2="-50" class="s-fg" stroke-width="4"/><circle cx="0" cy="-78" r="7" class="f-sig kid-blink"/>
+   <rect x="-44" y="-52" width="88" height="62" rx="14" class="f-fg"/>
+   <rect x="-30" y="-38" width="22" height="20" rx="6" class="f-bg kid-eye2"/><rect x="8" y="-38" width="22" height="20" rx="6" class="f-bg kid-eye2"/>
+   <rect x="-16" y="-8" width="32" height="6" rx="3" class="f-sig"/>
+   <rect x="-56" y="14" width="112" height="56" rx="12" class="f-acc"/>
+   <text x="0" y="50" text-anchor="middle" class="kid-big" style="fill:var(--accent-ink)">ROBO</text>
+   <g class="kid-wavearm"><rect x="54" y="18" width="12" height="40" rx="6" class="f-fg"/><circle cx="60" cy="16" r="9" class="f-sig"/></g>
+   <rect x="-68" y="22" width="12" height="36" rx="6" class="f-fg"/>
+   <g transform="translate(-30 82)"><g class="spin"><circle r="20" class="f-fg"/><rect x="-3" y="-17" width="6" height="34" class="f-bg"/></g></g>
+   <g transform="translate(30 82)"><g class="spin"><circle r="20" class="f-fg"/><rect x="-3" y="-17" width="6" height="34" class="f-bg"/></g></g>
+ </g></g>
+ <text x="470" y="390" text-anchor="middle" class="kid-lab">ĐIỀU KHIỂN ROBOT</text>
+ <g transform="translate(170 392)"><g class="kid-boy">
+  <ellipse cx="0" cy="2" rx="62" ry="9" class="f-planet2"/>
+  <rect x="-27" y="-74" width="18" height="66" rx="8" fill="#F2C38B"/><rect x="9" y="-74" width="18" height="66" rx="8" fill="#F2C38B"/>
+  <path d="M-38 -8 q0 -14 18 -14 h6 q8 0 8 14 z" fill="#fff"/><path d="M38 -8 q0 -14 -18 -14 h-6 q-8 0 -8 14 z" fill="#fff"/>
+  <rect x="-40" y="-10" width="36" height="8" rx="4" class="f-sig"/><rect x="4" y="-10" width="36" height="8" rx="4" class="f-sig"/>
+  <path d="M-34 -104 h68 l4 40 h-30 l-4 -12 l-4 12 h-38 z" class="f-acc"/>
+  <path d="M-40 -178 q40 -16 80 0 l2 78 h-84 z" class="f-sig"/>
+  <path d="M6 -160 l-16 26 h12 l-8 22 l22 -30 h-12 l10 -18 z" class="f-bg"/>
+  <rect x="-9" y="-190" width="18" height="16" fill="#F2C38B"/>
+  <path d="M-36 -168 q-10 34 16 44" stroke="#F2C38B" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <path d="M36 -168 q10 34 -16 44" stroke="#F2C38B" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <circle cx="-38" cy="-168" r="12" class="f-sig"/><circle cx="38" cy="-168" r="12" class="f-sig"/>
+  <g transform="translate(0 -126)"><rect x="-34" y="-12" width="68" height="26" rx="12" class="f-fg"/>
+    <circle cx="-18" cy="1" r="5" class="f-bg"/><circle cx="16" cy="-3" r="3.5" class="f-sig"/><circle cx="24" cy="4" r="3.5" class="f-alien"/>
+    <line x1="22" y1="-12" x2="30" y2="-34" class="s-fg" stroke-width="3"/><circle cx="30" cy="-36" r="4" class="f-sig kid-blink"/></g>
+  <g class="kid-head">
+    <circle cx="-52" cy="-226" r="11" fill="#F2C38B"/><circle cx="52" cy="-226" r="11" fill="#F2C38B"/>
+    <circle cx="0" cy="-230" r="52" fill="#F2C38B"/>
+    <path d="M-52 -238 q-6 -36 18 -52 q-4 -14 12 -18 q8 -12 26 -6 q14 -10 28 4 q18 0 20 20 q14 12 2 52 q-8 -26 -22 -30 q-10 10 -26 2 q-14 10 -30 0 q-12 12 -28 28 z" fill="#2B1B12"/>
+    <path class="kid-tuft" d="M6 -284 q-4 -26 14 -34 q-2 16 10 20 q-14 2 -24 14 z" fill="#2B1B12"/>
+    <rect x="-50" y="-262" width="100" height="9" rx="4" class="f-metal2"/>
+    <circle cx="-20" cy="-258" r="13" class="f-glass s-metal" stroke-width="4"/><circle cx="20" cy="-258" r="13" class="f-glass s-metal" stroke-width="4"/>
+    <path d="M-30 -240 q10 -8 20 -2" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M10 -244 q10 -2 20 4" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="kid-eyes"><ellipse cx="-19" cy="-224" rx="6.5" ry="8.5" fill="#1B1B22"/><ellipse cx="19" cy="-224" rx="6.5" ry="8.5" fill="#1B1B22"/>
+      <circle cx="-17" cy="-227" r="2.2" fill="#fff"/><circle cx="21" cy="-227" r="2.2" fill="#fff"/></g>
+    <circle cx="-33" cy="-207" r="7" fill="#F28C8C" opacity=".5"/><circle cx="33" cy="-207" r="7" fill="#F28C8C" opacity=".5"/>
+    <g fill="#B5784A"><circle cx="-28" cy="-214" r="1.6"/><circle cx="-23" cy="-210" r="1.6"/><circle cx="23" cy="-210" r="1.6"/><circle cx="28" cy="-214" r="1.6"/></g>
+    <path d="M-18 -200 q20 22 38 -4 q-18 6 -38 4 z" fill="#7A2E2E"/><path d="M-10 -199 h14 v5 h-14 z" fill="#fff"/>
+  </g>
+</g></g>
+</g><g class="kid-sc" data-k="2">
+ <rect x="350" y="230" width="170" height="112" rx="10" fill="#0F7F8A"/>
+ <g fill="#0B5E66"><rect x="362" y="238" width="7" height="10"/><rect x="374" y="238" width="7" height="10"/><rect x="386" y="238" width="7" height="10"/><rect x="398" y="238" width="7" height="10"/><rect x="410" y="238" width="7" height="10"/><rect x="422" y="238" width="7" height="10"/><rect x="434" y="238" width="7" height="10"/><rect x="446" y="238" width="7" height="10"/><rect x="458" y="238" width="7" height="10"/><rect x="470" y="238" width="7" height="10"/><rect x="482" y="238" width="7" height="10"/><rect x="494" y="238" width="7" height="10"/><rect x="362" y="324" width="7" height="10"/><rect x="374" y="324" width="7" height="10"/><rect x="386" y="324" width="7" height="10"/><rect x="398" y="324" width="7" height="10"/><rect x="410" y="324" width="7" height="10"/><rect x="422" y="324" width="7" height="10"/><rect x="434" y="324" width="7" height="10"/><rect x="446" y="324" width="7" height="10"/><rect x="458" y="324" width="7" height="10"/><rect x="470" y="324" width="7" height="10"/><rect x="482" y="324" width="7" height="10"/><rect x="494" y="324" width="7" height="10"/></g>
+ <rect x="410" y="268" width="56" height="34" rx="4" class="f-fg"/><text x="438" y="290" text-anchor="middle" class="kid-chip">UNO</text>
+ <rect x="354" y="262" width="22" height="26" rx="3" class="f-metal"/>
+ <circle cx="500" cy="262" r="4" fill="#4CD97B" class="led"/>
+ <path d="M520 254 C 545 254, 540 180, 560 180" class="flow s-sig" stroke-width="3"/>
+ <path d="M520 288 C 548 288, 540 220, 560 220" class="flow s-alien" stroke-width="3" style="animation-delay:.3s"/>
+ <path d="M520 318 C 550 318, 540 260, 560 260" class="flow s-acc" stroke-width="3" style="animation-delay:.6s"/>
+ <circle cx="560" cy="180" r="11" fill="#FF5A5A" class="led" style="animation-delay:0.00s"/><line x1="560" y1="191" x2="560" y2="204" class="s-metal" stroke-width="3"/><circle cx="560" cy="220" r="11" fill="#FFD23F" class="led" style="animation-delay:0.45s"/><line x1="560" y1="231" x2="560" y2="244" class="s-metal" stroke-width="3"/><circle cx="560" cy="260" r="11" fill="#4CD97B" class="led" style="animation-delay:0.90s"/><line x1="560" y1="271" x2="560" y2="284" class="s-metal" stroke-width="3"/>
+ <g transform="translate(410 150)"><g class="spin" style="animation-duration:4s"><circle r="26" class="f-metal2"/><rect x="-6" y="-36" width="12" height="14" rx="2" class="f-metal2" transform="rotate(0)"/><rect x="-6" y="-36" width="12" height="14" rx="2" class="f-metal2" transform="rotate(45)"/><rect x="-6" y="-36" width="12" height="14" rx="2" class="f-metal2" transform="rotate(90)"/><rect x="-6" y="-36" width="12" height="14" rx="2" class="f-metal2" transform="rotate(135)"/><rect x="-6" y="-36" width="12" height="14" rx="2" class="f-metal2" transform="rotate(180)"/><rect x="-6" y="-36" width="12" height="14" rx="2" class="f-metal2" transform="rotate(225)"/><rect x="-6" y="-36" width="12" height="14" rx="2" class="f-metal2" transform="rotate(270)"/><rect x="-6" y="-36" width="12" height="14" rx="2" class="f-metal2" transform="rotate(315)"/><circle r="9" class="f-bg"/></g></g>
+ <g transform="translate(600 110)"><circle r="6" class="f-sig"/><g class="orbit"><ellipse rx="34" ry="12" class="nofill s-acc" stroke-width="2.5"/><circle cx="34" cy="0" r="4" class="f-acc"/></g><g class="orbit" style="animation-duration:5s;animation-direction:reverse"><ellipse rx="34" ry="12" class="nofill s-alien" stroke-width="2.5" transform="rotate(60)"/></g></g>
+ <g class="kid-lens"><path d="M300 214 L280 220" class="s-fg" stroke-width="10" stroke-linecap="round"/><circle cx="322" cy="196" r="30" class="f-glass s-fg" stroke-width="6"/><circle cx="314" cy="188" r="8" fill="#fff" opacity=".45"/></g>
+ <text x="455" y="372" text-anchor="middle" class="kid-lab">ARDUINO · STEM</text>
+ <g transform="translate(170 392)"><g class="kid-boy">
+  <ellipse cx="0" cy="2" rx="62" ry="9" class="f-planet2"/>
+  <rect x="-27" y="-74" width="18" height="66" rx="8" fill="#F2C38B"/><rect x="9" y="-74" width="18" height="66" rx="8" fill="#F2C38B"/>
+  <path d="M-38 -8 q0 -14 18 -14 h6 q8 0 8 14 z" fill="#fff"/><path d="M38 -8 q0 -14 -18 -14 h-6 q-8 0 -8 14 z" fill="#fff"/>
+  <rect x="-40" y="-10" width="36" height="8" rx="4" class="f-sig"/><rect x="4" y="-10" width="36" height="8" rx="4" class="f-sig"/>
+  <path d="M-34 -104 h68 l4 40 h-30 l-4 -12 l-4 12 h-38 z" class="f-acc"/>
+  <path d="M-40 -178 q40 -16 80 0 l2 78 h-84 z" class="f-sig"/>
+  <path d="M6 -160 l-16 26 h12 l-8 22 l22 -30 h-12 l10 -18 z" class="f-bg"/>
+  <rect x="-9" y="-190" width="18" height="16" fill="#F2C38B"/>
+  <path d="M-36 -168 q-22 30 -14 62" stroke="#F2C38B" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <path d="M36 -168 q40 0 70 -6" stroke="#F2C38B" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <circle cx="-38" cy="-168" r="12" class="f-sig"/><circle cx="38" cy="-168" r="12" class="f-sig"/>
+  <g class="kid-head">
+    <circle cx="-52" cy="-226" r="11" fill="#F2C38B"/><circle cx="52" cy="-226" r="11" fill="#F2C38B"/>
+    <circle cx="0" cy="-230" r="52" fill="#F2C38B"/>
+    <path d="M-52 -238 q-6 -36 18 -52 q-4 -14 12 -18 q8 -12 26 -6 q14 -10 28 4 q18 0 20 20 q14 12 2 52 q-8 -26 -22 -30 q-10 10 -26 2 q-14 10 -30 0 q-12 12 -28 28 z" fill="#2B1B12"/>
+    <path class="kid-tuft" d="M6 -284 q-4 -26 14 -34 q-2 16 10 20 q-14 2 -24 14 z" fill="#2B1B12"/>
+    <rect x="-50" y="-262" width="100" height="9" rx="4" class="f-metal2"/>
+    <circle cx="-20" cy="-258" r="13" class="f-glass s-metal" stroke-width="4"/><circle cx="20" cy="-258" r="13" class="f-glass s-metal" stroke-width="4"/>
+    <path d="M-30 -240 q10 -8 20 -2" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M10 -244 q10 -2 20 4" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="kid-eyes"><ellipse cx="-19" cy="-224" rx="6.5" ry="8.5" fill="#1B1B22"/><ellipse cx="19" cy="-224" rx="6.5" ry="8.5" fill="#1B1B22"/>
+      <circle cx="-17" cy="-227" r="2.2" fill="#fff"/><circle cx="21" cy="-227" r="2.2" fill="#fff"/></g>
+    <circle cx="-33" cy="-207" r="7" fill="#F28C8C" opacity=".5"/><circle cx="33" cy="-207" r="7" fill="#F28C8C" opacity=".5"/>
+    <g fill="#B5784A"><circle cx="-28" cy="-214" r="1.6"/><circle cx="-23" cy="-210" r="1.6"/><circle cx="23" cy="-210" r="1.6"/><circle cx="28" cy="-214" r="1.6"/></g>
+    <path d="M-18 -200 q20 22 38 -4 q-18 6 -38 4 z" fill="#7A2E2E"/><path d="M-10 -199 h14 v5 h-14 z" fill="#fff"/>
+  </g>
+</g></g>
+</g><g class="kid-sc" data-k="3">
+ <g class="f-planet2" opacity=".8"><ellipse cx="420" cy="120" rx="46" ry="16"/><ellipse cx="450" cy="108" rx="28" ry="16"/><ellipse cx="580" cy="200" rx="40" ry="14"/><ellipse cx="560" cy="190" rx="24" ry="14"/></g>
+ <g class="kid-fly"><g transform="translate(480 170)">
+   <line x1="-58" y1="-10" x2="58" y2="-10" class="s-fg" stroke-width="6" stroke-linecap="round"/>
+   <rect x="-30" y="-20" width="60" height="26" rx="10" class="f-fg"/>
+   <circle cx="0" cy="12" r="9" class="f-acc"/><circle cx="0" cy="12" r="4" class="f-bg"/>
+   <circle cx="18" cy="-8" r="3" class="f-sig kid-blink"/>
+   <ellipse cx="-58" cy="-16" rx="26" ry="4" class="f-metal rotor"/><ellipse cx="58" cy="-16" rx="26" ry="4" class="f-metal rotor"/>
+   <path d="M-10 22 L-60 120 L60 120 L10 22 Z" class="f-glass kid-flash" />
+ </g></g>
+ <g transform="translate(320 250)"><path class="kid-wave" d="M0 0 q14 -14 0 -28" stroke-width="4" fill="none"/><path class="kid-wave w2" d="M14 6 q24 -20 0 -40" stroke-width="4" fill="none"/><path class="kid-wave w3" d="M28 12 q34 -26 0 -52" stroke-width="4" fill="none"/></g>
+ <text x="480" y="372" text-anchor="middle" class="kid-lab">BAY FLYCAM</text>
+ <g transform="translate(170 392)"><g class="kid-boy">
+  <ellipse cx="0" cy="2" rx="62" ry="9" class="f-planet2"/>
+  <rect x="-27" y="-74" width="18" height="66" rx="8" fill="#F2C38B"/><rect x="9" y="-74" width="18" height="66" rx="8" fill="#F2C38B"/>
+  <path d="M-38 -8 q0 -14 18 -14 h6 q8 0 8 14 z" fill="#fff"/><path d="M38 -8 q0 -14 -18 -14 h-6 q-8 0 -8 14 z" fill="#fff"/>
+  <rect x="-40" y="-10" width="36" height="8" rx="4" class="f-sig"/><rect x="4" y="-10" width="36" height="8" rx="4" class="f-sig"/>
+  <path d="M-34 -104 h68 l4 40 h-30 l-4 -12 l-4 12 h-38 z" class="f-acc"/>
+  <path d="M-40 -178 q40 -16 80 0 l2 78 h-84 z" class="f-sig"/>
+  <path d="M6 -160 l-16 26 h12 l-8 22 l22 -30 h-12 l10 -18 z" class="f-bg"/>
+  <rect x="-9" y="-190" width="18" height="16" fill="#F2C38B"/>
+  <path d="M-36 -168 q-10 34 16 44" stroke="#F2C38B" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <path d="M36 -168 q10 34 -16 44" stroke="#F2C38B" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <circle cx="-38" cy="-168" r="12" class="f-sig"/><circle cx="38" cy="-168" r="12" class="f-sig"/>
+  <g transform="translate(0 -126)"><rect x="-34" y="-12" width="68" height="26" rx="12" class="f-fg"/>
+    <circle cx="-18" cy="1" r="5" class="f-bg"/><circle cx="16" cy="-3" r="3.5" class="f-sig"/><circle cx="24" cy="4" r="3.5" class="f-alien"/>
+    <line x1="22" y1="-12" x2="30" y2="-34" class="s-fg" stroke-width="3"/><circle cx="30" cy="-36" r="4" class="f-sig kid-blink"/></g>
+  <g class="kid-head">
+    <circle cx="-52" cy="-226" r="11" fill="#F2C38B"/><circle cx="52" cy="-226" r="11" fill="#F2C38B"/>
+    <circle cx="0" cy="-230" r="52" fill="#F2C38B"/>
+    <path d="M-52 -238 q-6 -36 18 -52 q-4 -14 12 -18 q8 -12 26 -6 q14 -10 28 4 q18 0 20 20 q14 12 2 52 q-8 -26 -22 -30 q-10 10 -26 2 q-14 10 -30 0 q-12 12 -28 28 z" fill="#2B1B12"/>
+    <path class="kid-tuft" d="M6 -284 q-4 -26 14 -34 q-2 16 10 20 q-14 2 -24 14 z" fill="#2B1B12"/>
+    <rect x="-50" y="-262" width="100" height="9" rx="4" class="f-metal2"/>
+    <circle cx="-20" cy="-258" r="13" class="f-glass s-metal" stroke-width="4"/><circle cx="20" cy="-258" r="13" class="f-glass s-metal" stroke-width="4"/>
+    <path d="M-30 -240 q10 -8 20 -2" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M10 -244 q10 -2 20 4" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="kid-eyes"><ellipse cx="-19" cy="-224" rx="6.5" ry="8.5" fill="#1B1B22"/><ellipse cx="19" cy="-224" rx="6.5" ry="8.5" fill="#1B1B22"/>
+      <circle cx="-17" cy="-227" r="2.2" fill="#fff"/><circle cx="21" cy="-227" r="2.2" fill="#fff"/></g>
+    <circle cx="-33" cy="-207" r="7" fill="#F28C8C" opacity=".5"/><circle cx="33" cy="-207" r="7" fill="#F28C8C" opacity=".5"/>
+    <g fill="#B5784A"><circle cx="-28" cy="-214" r="1.6"/><circle cx="-23" cy="-210" r="1.6"/><circle cx="23" cy="-210" r="1.6"/><circle cx="28" cy="-214" r="1.6"/></g>
+    <path d="M-18 -200 q20 22 38 -4 q-18 6 -38 4 z" fill="#7A2E2E"/><path d="M-10 -199 h14 v5 h-14 z" fill="#fff"/>
+  </g>
+</g></g>
+</g><g class="kid-sc" data-k="4">
+ <rect x="372" y="196" width="190" height="108" rx="10" class="f-fg"/><rect x="380" y="204" width="174" height="92" rx="6" class="f-bg"/>
+ <rect x="392" y="216" width="70" height="7" rx="3" class="f-sig kid-type" style="animation-delay:0.0s"/><rect x="406" y="232" width="96" height="7" rx="3" class="f-acc kid-type" style="animation-delay:0.5s"/><rect x="420" y="248" width="60" height="7" rx="3" class="f-alien kid-type" style="animation-delay:1.0s"/><rect x="406" y="264" width="84" height="7" rx="3" class="f-acc kid-type" style="animation-delay:1.5s"/><rect x="392" y="280" width="40" height="7" rx="3" class="f-sig kid-type" style="animation-delay:2.0s"/>
+ <rect x="384" y="285" width="8" height="10" class="f-alien kid-blink"/>
+ <path d="M352 304 h230 l-16 22 h-198 z" class="f-metal2"/>
+ <g class="kid-rocket"><g transform="translate(600 300)"><path d="M0 -40 q14 16 10 40 h-20 q-4 -24 10 -40 z" class="f-metal"/><circle cx="0" cy="-16" r="5" class="f-acc"/><path d="M-10 0 l-8 10 h8 z M10 0 l8 10 h-8 z" class="f-sig"/><path d="M-6 4 q6 18 12 0 z" class="f-sig kid-blink"/></g></g>
+ <g class="kid-float"><text x="380" y="150" class="kid-sym">&lt;/&gt;</text></g>
+ <g class="kid-float" style="animation-delay:1.2s"><text x="520" y="132" class="kid-sym">{ }</text></g>
+ <text x="467" y="372" text-anchor="middle" class="kid-lab">LẬP TRÌNH</text>
+ <g transform="translate(170 392)"><g class="kid-boy">
+  <ellipse cx="0" cy="2" rx="62" ry="9" class="f-planet2"/>
+  <rect x="-27" y="-74" width="18" height="66" rx="8" fill="#F2C38B"/><rect x="9" y="-74" width="18" height="66" rx="8" fill="#F2C38B"/>
+  <path d="M-38 -8 q0 -14 18 -14 h6 q8 0 8 14 z" fill="#fff"/><path d="M38 -8 q0 -14 -18 -14 h-6 q-8 0 -8 14 z" fill="#fff"/>
+  <rect x="-40" y="-10" width="36" height="8" rx="4" class="f-sig"/><rect x="4" y="-10" width="36" height="8" rx="4" class="f-sig"/>
+  <path d="M-34 -104 h68 l4 40 h-30 l-4 -12 l-4 12 h-38 z" class="f-acc"/>
+  <path d="M-40 -178 q40 -16 80 0 l2 78 h-84 z" class="f-sig"/>
+  <path d="M6 -160 l-16 26 h12 l-8 22 l22 -30 h-12 l10 -18 z" class="f-bg"/>
+  <rect x="-9" y="-190" width="18" height="16" fill="#F2C38B"/>
+  <path d="M-36 -168 q-22 30 -14 62" stroke="#F2C38B" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <g class="kid-point"><path d="M36 -168 q34 -14 62 -48" stroke="#F2C38B" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="100" cy="-219" r="10" fill="#F2C38B"/><path d="M104 -224 l14 -12" stroke="#F2C38B" stroke-width="7" stroke-linecap="round"/></g>
+  <circle cx="-38" cy="-168" r="12" class="f-sig"/><circle cx="38" cy="-168" r="12" class="f-sig"/>
+  <g class="kid-head">
+    <circle cx="-52" cy="-226" r="11" fill="#F2C38B"/><circle cx="52" cy="-226" r="11" fill="#F2C38B"/>
+    <circle cx="0" cy="-230" r="52" fill="#F2C38B"/>
+    <path d="M-52 -238 q-6 -36 18 -52 q-4 -14 12 -18 q8 -12 26 -6 q14 -10 28 4 q18 0 20 20 q14 12 2 52 q-8 -26 -22 -30 q-10 10 -26 2 q-14 10 -30 0 q-12 12 -28 28 z" fill="#2B1B12"/>
+    <path class="kid-tuft" d="M6 -284 q-4 -26 14 -34 q-2 16 10 20 q-14 2 -24 14 z" fill="#2B1B12"/>
+    <rect x="-50" y="-262" width="100" height="9" rx="4" class="f-metal2"/>
+    <circle cx="-20" cy="-258" r="13" class="f-glass s-metal" stroke-width="4"/><circle cx="20" cy="-258" r="13" class="f-glass s-metal" stroke-width="4"/>
+    <path d="M-30 -240 q10 -8 20 -2" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M10 -244 q10 -2 20 4" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="kid-eyes"><ellipse cx="-19" cy="-224" rx="6.5" ry="8.5" fill="#1B1B22"/><ellipse cx="19" cy="-224" rx="6.5" ry="8.5" fill="#1B1B22"/>
+      <circle cx="-17" cy="-227" r="2.2" fill="#fff"/><circle cx="21" cy="-227" r="2.2" fill="#fff"/></g>
+    <circle cx="-33" cy="-207" r="7" fill="#F28C8C" opacity=".5"/><circle cx="33" cy="-207" r="7" fill="#F28C8C" opacity=".5"/>
+    <g fill="#B5784A"><circle cx="-28" cy="-214" r="1.6"/><circle cx="-23" cy="-210" r="1.6"/><circle cx="23" cy="-210" r="1.6"/><circle cx="28" cy="-214" r="1.6"/></g>
+    <path d="M-18 -200 q20 22 38 -4 q-18 6 -38 4 z" fill="#7A2E2E"/><path d="M-10 -199 h14 v5 h-14 z" fill="#fff"/>
+  </g>
+</g></g>
+</g>
+  </svg>
+  <div class="kid-bar"><div class="kid-chips" role="group" aria-label="Chọn chủ đề hoạt hình"><button type="button" class="kid-chip-btn" data-k="0" aria-pressed="true">AI</button><button type="button" class="kid-chip-btn" data-k="1" aria-pressed="false">Robot</button><button type="button" class="kid-chip-btn" data-k="2" aria-pressed="false">STEM · Arduino</button><button type="button" class="kid-chip-btn" data-k="3" aria-pressed="false">Flycam</button><button type="button" class="kid-chip-btn" data-k="4" aria-pressed="false">Lập trình</button></div><p class="kid-cap" id="kidCap" aria-live="polite">Dạy máy tính biết học, biết nhìn, biết nghe.</p></div>
+</div>
       <div class="role-row" style="display:grid;gap:20px;">
         <span class="role">Giáo viên Tin học THPT</span>
         <p class="intro">Dạy Tin học ở THPT Hữu Nghị 80, chủ tịch câu lạc bộ robot, quay flycam và làm video cho nhà trường.</p>
@@ -892,6 +1155,20 @@ svg text { text-rendering: geometricPrecision; }
   b.addEventListener('click', function (e) { e.stopPropagation(); set(!dd.classList.contains('open')); });
   document.addEventListener('click', function (e) { if (!dd.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
+})();
+
+/* hero: đổi cảnh hoạt hình của cậu bé, tự chạy 6 giây một cảnh; bấm chủ đề thì dừng tự chạy */
+(function () {
+  var sc = document.querySelectorAll('.kid-sc'), bt = document.querySelectorAll('.kid-chip-btn'), cap = document.getElementById('kidCap');
+  if (!sc.length) return;
+  var CAP = ["Dạy máy tính biết học, biết nhìn, biết nghe.", "Lắp, lập trình và điều khiển robot.", "Mạch điện, cảm biến, đèn LED và bánh răng.", "Bay flycam, quay phim từ trên cao.", "Viết code, làm trò chơi và trang web."];
+  var k = 0, auto = true, tm = 0;
+  function show(i) { k = i; sc.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+    bt.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); }); if (cap) cap.textContent = CAP[i]; }
+  bt.forEach(function (b, j) { b.addEventListener('click', function () { auto = false; clearInterval(tm); show(j); }); });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  show(0);
+  if (!reduce) tm = setInterval(function () { if (auto && !document.hidden) show((k + 1) % sc.length); }, 6000);
 })();
 </script>
 

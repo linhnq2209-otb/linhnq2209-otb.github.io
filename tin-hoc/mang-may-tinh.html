@@ -117,8 +117,8 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a href="../">← Trang chủ · Ngô Quang Linh</a><a href="./">Các chủ đề Tin học THPT</a></div></div>
-<style>.sitebar{background:#0d1530;color:#eaf0ff}.sitebar .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 16px}.sitebar a{color:#eaf0ff;text-decoration:none;font-weight:600;font-size:14px;min-height:36px;display:inline-flex;align-items:center}.sitebar a:hover{text-decoration:underline}</style>
+<div class="sitebar"><div class="wrap"><a href="../">← Trang chủ · Ngô Quang Linh</a><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a href="./">Các chủ đề</a><a href="../cang-goi-tin/">🎮 Về Game</a><span id="otAuth"></span></span></div></div>
+<style>.sitebar{background:#0d1530;color:#eaf0ff}.sitebar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px}.sitebar a{color:#eaf0ff;text-decoration:none;font-weight:600;font-size:14px;min-height:36px;display:inline-flex;align-items:center}.sitebar a:hover{text-decoration:underline}</style>
 <header class="hero">
  <div class="wrap">
   <h1>Ôn tập Mạng máy tính</h1>
@@ -461,5 +461,6 @@ document.getElementById('kw').innerHTML=[
  ['"kết nối nhiều máy trong cùng mạng LAN", "thiết bị trung tâm LAN có dây"','Switch'],['"định tuyến", "nối các mạng khác nhau", "cấp phát địa chỉ IP"','Router'],['"chuyển đổi tín hiệu số ⇄ tương tự"','Modem'],['"kết nối không dây", "điểm truy cập", "Wi-Fi"','Access Point'],['"router + switch + điểm truy cập trong một thiết bị"','Router Wi-Fi'],['"đường truyền dữ liệu giữa các thành phần"','Cáp mạng'],['"tin cậy", "đánh số thứ tự", "gửi lại gói mất", "chia nhỏ gói tin"','TCP'],['"địa chỉ", "định tuyến gói tin"','IP'],['"dịch tên miền thành địa chỉ IP"','DNS'],['"tự động cấp địa chỉ IP"','DHCP'],['"gửi thư tới máy chủ thư"','SMTP'],['"web bảo mật, mã hoá đường truyền"','HTTPS (TLS)'],['"số bit của IPv4"','32 bit'],['"một số trong IPv4 lớn hơn 255"','Không hợp lệ'],['"tìm thấy các máy khác trong mạng"','Network discovery'],['"chỉ cho xem, không cho sửa"','Quyền Read'],['"mạng trong một nhà, một toà nhà"','LAN (không phải WAN)'],['"kiểm tra máy có phản hồi"','ping']
 ].map(r=>`<div>${r[0]}</div><div class="a">${r[1]}</div>`).join('');
 </script>
+<script src="ontap.js"></script>
 </body>
 </html>
