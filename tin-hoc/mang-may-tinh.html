@@ -113,6 +113,30 @@ h3{margin:0 0 8px;font-size:19px}
 footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
 .p1{background:var(--green2);color:var(--green)}.p2{background:var(--blue2);color:var(--blue)}.p3{background:var(--violet2);color:var(--violet)}
+
+/* 30/12: màu theo phần + mũi tên vị trí trên thanh mục lục */
+#so-do,nav.top a.c1,.steps a[href="#so-do"]{--sc:#2f6fe0;--sc2:#e7efff}
+#minh-hoa,nav.top a.c2,.steps a[href="#minh-hoa"]{--sc:#0f9aa0;--sc2:#e0f6f6}
+#bai-tap,nav.top a.c3,.steps a[href="#bai-tap"]{--sc:#7b5cd6;--sc2:#efeaff}
+#meo,nav.top a.c4,.steps a[href="#meo"]{--sc:#e08a00;--sc2:#fff3dc}
+section[id] > h2{color:var(--sc);border-left:6px solid var(--sc);padding-left:12px}
+section[id] > h2 .n{background:var(--sc)}
+#minh-hoa .card > h3{color:var(--sc)}
+#minh-hoa .card{border-top:4px solid var(--sc)}
+.steps a b{background:var(--sc)!important;color:#fff!important}
+nav.top .wrap{padding:8px 16px 14px;scroll-behavior:smooth}
+nav.top a{position:relative;display:inline-flex;align-items:center;gap:6px;border:1.5px solid transparent;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+nav.top a b{font-size:12px;color:var(--sc);font-weight:800}
+nav.top a:hover{background:var(--sc2)}
+nav.top a.c1+a.c2,nav.top a.c2+a.c3,nav.top a.c3+a.c4{margin-left:10px}
+nav.top a.c1+a.c2::before,nav.top a.c2+a.c3::before,nav.top a.c3+a.c4::before{content:"";position:absolute;left:-9px;top:20%;height:60%;border-left:1.5px solid var(--line)}
+nav.top a.on{background:var(--sc);color:#fff;border-color:var(--sc);box-shadow:0 3px 10px color-mix(in srgb,var(--sc) 35%,transparent)}
+nav.top a.on b{color:#fff}
+nav.top a.on::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--sc);border-bottom:0}
+.nav-prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--pc,#2f6fe0);transition:width .15s linear,background .3s}
+nav.top{position:sticky}
+.nav-here{scroll-margin-top:70px}
+[id]{scroll-margin-top:64px}
 @media print{nav.top,.stepper,.ipbox,.tabs{display:none}.q{break-inside:avoid}}
 </style>
 </head>
@@ -131,9 +155,9 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
   </div>
  </div>
 </header>
-<nav class="top" aria-label="Mục lục"><div class="wrap">
- <a href="#so-do">Sơ đồ tư duy</a><a href="#ban-do">Mạng trường em</a><a href="#web">Mở một trang web</a><a href="#tcp">TCP giao hàng</a><a href="#ip">Địa chỉ IP</a><a href="#thiet-bi">4 thiết bị</a><a href="#may-in">Chia sẻ máy in</a><a href="#cong">Đếm cổng Switch</a><a href="#bai-tap">Bài tập</a><a href="#meo">Mẹo</a>
-</div></nav>
+<nav class="top" aria-label="Mục lục"><div class="wrap" id="navWrap">
+ <a href="#so-do" class="c1" data-t="so-do"><b>1</b>Sơ đồ tư duy</a><a href="#ban-do" class="c2" data-t="ban-do"><b>2.1</b>Mạng trường em</a><a href="#web" class="c2" data-t="web"><b>2.2</b>Mở một trang web</a><a href="#tcp" class="c2" data-t="tcp"><b>2.3</b>TCP giao hàng</a><a href="#ip" class="c2" data-t="ip"><b>2.4</b>Địa chỉ IP</a><a href="#thiet-bi" class="c2" data-t="thiet-bi"><b>2.5</b>4 thiết bị</a><a href="#may-in" class="c2" data-t="may-in"><b>2.6</b>Chia sẻ máy in</a><a href="#cong" class="c2" data-t="cong"><b>2.7</b>Đếm cổng Switch</a><a href="#bai-tap" class="c3" data-t="bai-tap"><b>3</b>Bài tập</a><a href="#meo" class="c4" data-t="meo"><b>4</b>Mẹo</a>
+</div><i class="nav-prog" id="navProg"></i></nav>
 
 <main class="wrap">
 
@@ -460,6 +484,19 @@ tabs();render();
 document.getElementById('kw').innerHTML=[
  ['"kết nối nhiều máy trong cùng mạng LAN", "thiết bị trung tâm LAN có dây"','Switch'],['"định tuyến", "nối các mạng khác nhau", "cấp phát địa chỉ IP"','Router'],['"chuyển đổi tín hiệu số ⇄ tương tự"','Modem'],['"kết nối không dây", "điểm truy cập", "Wi-Fi"','Access Point'],['"router + switch + điểm truy cập trong một thiết bị"','Router Wi-Fi'],['"đường truyền dữ liệu giữa các thành phần"','Cáp mạng'],['"tin cậy", "đánh số thứ tự", "gửi lại gói mất", "chia nhỏ gói tin"','TCP'],['"địa chỉ", "định tuyến gói tin"','IP'],['"dịch tên miền thành địa chỉ IP"','DNS'],['"tự động cấp địa chỉ IP"','DHCP'],['"gửi thư tới máy chủ thư"','SMTP'],['"web bảo mật, mã hoá đường truyền"','HTTPS (TLS)'],['"số bit của IPv4"','32 bit'],['"một số trong IPv4 lớn hơn 255"','Không hợp lệ'],['"tìm thấy các máy khác trong mạng"','Network discovery'],['"chỉ cho xem, không cho sửa"','Quyền Read'],['"mạng trong một nhà, một toà nhà"','LAN (không phải WAN)'],['"kiểm tra máy có phản hồi"','ping']
 ].map(r=>`<div>${r[0]}</div><div class="a">${r[1]}</div>`).join('');
+</script>
+<script>
+/* 30/12: đánh dấu mục đang xem, thanh mục lục tự cuộn theo */
+(function(){const nav=document.querySelector('nav.top'),wrap=document.getElementById('navWrap'),prog=document.getElementById('navProg');
+const L=[...wrap.querySelectorAll('a[data-t]')].map(a=>({a,el:document.getElementById(a.dataset.t)})).filter(x=>x.el);
+let cur=null,tk=0;
+function upd(){tk=0;const off=nav.getBoundingClientRect().bottom+innerHeight*.3;let pick=L[0];for(const x of L){if(x.el.getBoundingClientRect().top<=off)pick=x}
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)pick=L[L.length-1];
+ if(pick!==cur){if(cur)cur.a.classList.remove('on'),cur.a.removeAttribute('aria-current');cur=pick;cur.a.classList.add('on');cur.a.setAttribute('aria-current','location');
+  const a=cur.a,w=wrap,target=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2;w.scrollTo({left:Math.max(0,target),behavior:'smooth'});
+  prog.style.setProperty('--pc',getComputedStyle(a).getPropertyValue('--sc'))}
+ const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'}
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 <script src="ontap.js"></script>
 </body>
