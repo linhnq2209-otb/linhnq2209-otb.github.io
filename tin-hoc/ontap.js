@@ -11,7 +11,7 @@
   var GAME = base + 'cang-goi-tin/';
   function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   var sess = ls('cgt-sync'), ten = ls('cgt-ten'), vt = ls('cgt-vt');
-  var staff = ['chu', 'gv'].indexOf(vt) >= 0;
+  var staff = ['chu', 'gv'].indexOf(vt) >= 0, gvk = ls('cgt-tk93') === 'gvk';
   var relay = '';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   function phut(s) { s = +s || 0; if (s < 60) return s + ' giây'; var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return (h ? h + ' giờ ' : '') + m + ' phút'; }
@@ -27,7 +27,10 @@
     document.head.appendChild(s);
   });
   window.otApi = function (op, data) { return ready.then(function () { if (!relay) throw new Error('relay'); return api(op, data); }); };
-  window.otInfo = function () { return { sess: sess, ten: ten, vt: vt, staff: staff, game: GAME }; };
+    /* 02/01/2027 mục 100: ghi kết quả "Tự xếp chu trình" (đúng hoàn toàn mới được điểm, trạm tính điểm giảm dần, tối đa 3 điểm mỗi chu trình) */
+  window.otCC = function (c, n, ok, sec, rel) { return ready.then(function () { if (!sess || !relay) return null; return api('onTapGhi', { ev: [{ t: 'cc', p: page, c: String(c).slice(0, 60), n: String(n || '').slice(0, 120), ok: ok ? 1 : 0, sec: Math.round(sec) || 0, rel: +rel || 0 }] }); }); };
+  window.otCCInfo = function () { return ready.then(function () { if (!sess || !relay) return null; return api('onTapCuaToi'); }); };
+  window.otInfo = function () { return { sess: sess, ten: ten, vt: vt, staff: staff, gvk: gvk, game: GAME }; };
 
   /* ---------- ô chào ---------- */
   var css = document.createElement('style');
@@ -50,7 +53,7 @@
     box.innerHTML = '<button type="button" class="ot-pill" id="otMe" aria-expanded="false"><span class="ot-av">' + esc(first) + '</span><span class="ot-nm">' + esc(ten ? 'Chào ' + ten.split(' ').slice(-1)[0] : 'Đã đăng nhập') + '</span></button>' +
       '<div class="ot-pop" id="otPop" hidden><p><b>' + esc(ten || 'Tài khoản game') + '</b><br><span class="ot-s">Đang dùng tài khoản của game Vua Tin Học.</span></p>' +
       '<p class="ot-s" id="otMine">Đang tải…</p>' +
-      (staff ? '<a href="' + base + 'tin-hoc/thong-ke.html">📊 Thống kê ôn tập theo lớp (thầy cô)</a>' : '') +
+      ((staff || gvk) ? '<a href="' + base + 'tin-hoc/dieu-hanh.html">🎛 Điều hành lớp (thầy cô)</a>' : '') + (staff ? '<a href="' + base + 'tin-hoc/thong-ke.html">📊 Thống kê ôn tập theo lớp</a>' : '') +
       '<a href="' + GAME + '">🎮 Về Game</a></div>';
     var b = box.querySelector('#otMe'), pop = box.querySelector('#otPop');
     b.onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; b.setAttribute('aria-expanded', String(!pop.hidden)); if (!pop.hidden) mine(); };
@@ -68,7 +71,7 @@
   draw();
 
   /* ---------- ghi thống kê ---------- */
-  var on = !!sess && !/thong-ke\.html$/.test(page);
+  var on = !!sess && !/(thong-ke|dieu-hanh)\.html$/.test(page);
   var Q = [], acc = 0, lastAct = Date.now(), lastLab = '', lastLabT = 0;
   function push(ev) { if (!on) return; Q.push(ev); if (Q.length > 200) Q.shift(); }
   function active() { lastAct = Date.now(); }
@@ -87,7 +90,16 @@
       .catch(function () { Q = ev.filter(function (x) { return x.t !== 'time'; }).concat(Q); });
   }
   window.otFlush = flush;
+  /* 31/12 mục 92: học sinh mở lý thuyết từ một câu hỏi trong game */
+  window.otVap = function (g, c) { if (!on) return; push({ t: 'vap', p: page, n: title, g: String(g || '').slice(0, 60), c: String(c || '').slice(0, 60) }); setTimeout(function () { flush(false); }, 1500); };
   setInterval(function () { flush(false); }, 60000);
+  /* 02/01/2027 mục 99: nhịp tim "đang ôn tập" cho trang Điều hành lớp của thầy cô (30 giây, chỉ khi trang đang mở) */
+  var beatOff = false;
+  function beat(roi) { if (!on || staff || beatOff || (!roi && document.visibilityState !== 'visible')) return;
+    ready.then(function () { if (!relay) return; fetch(relay, { method: 'POST', keepalive: !!roi, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ op: 'dhNhip', session: sess, k: 'ontap', r: roi ? 1 : 0, s: 'Ôn tập: ' + title }) })
+      .then(function (r) { return r.json(); }).then(function (r) { if (r && (r.err === 'op' || r.err === 'session' || r.theoDoi === false)) beatOff = true; }).catch(function () {}); }); }
+  setTimeout(beat, 2500); setInterval(beat, 30000);
+  document.addEventListener('visibilitychange', function () { beat(document.visibilityState === 'hidden'); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(true); });
   addEventListener('pagehide', function () { flush(true); });
   function label(el) {

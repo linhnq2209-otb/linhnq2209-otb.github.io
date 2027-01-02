@@ -26,14 +26,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tr.chua td{color:#8a93ad}
 .bar{height:8px;border-radius:4px;background:#2f6fe0;min-width:2px}
 .note{font-size:14px;color:#5b6482}
-</style></head><body>
+.rg{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #1c2340;vertical-align:middle}</style></head><body>
 <div class="sitebar"><div class="wrap"><a href="./">← Các chủ đề Tin học THPT</a><div id="otAuth"></div></div></div>
 <main class="wrap">
  <h1>Thống kê ôn tập theo lớp</h1>
  <p class="sub">Dữ liệu từ học sinh đọc tài liệu ôn tập khi đã đăng nhập trong game Vua Tin Học. Thời gian đọc chỉ tính khi trang đang mở, đang được xem và có thao tác trong 60 giây gần nhất.</p>
  <div class="msg" id="msg">Đang kiểm tra đăng nhập…</div>
  <div id="dash" hidden>
-  <div class="tools"><select id="lop" aria-label="Chọn lớp"></select><input id="q" type="search" placeholder="Tìm tên…" aria-label="Tìm học sinh"><select id="sort" aria-label="Sắp xếp"><option value="s">Theo số thứ tự</option><option value="giay">Thời gian đọc nhiều nhất</option><option value="doc">Mở tài liệu nhiều nhất</option><option value="tt">Tương tác nhiều nhất</option><option value="it">Đọc ít nhất (cần nhắc)</option></select><button class="btn pr" id="reload" type="button">Tải lại</button><button class="btn" id="csv" type="button">Sao chép bảng (dán vào Excel)</button></div>
+  <div class="tools"><select id="lop" aria-label="Chọn lớp"></select><input id="q" type="search" placeholder="Tìm tên…" aria-label="Tìm học sinh"><select id="sort" aria-label="Sắp xếp"><option value="s">Theo số thứ tự</option><option value="giay">Thời gian đọc nhiều nhất</option><option value="diem">Điểm chu trình nhiều nhất</option><option value="ccd">Chu trình đúng nhiều nhất</option><option value="doc">Mở tài liệu nhiều nhất</option><option value="tt">Tương tác nhiều nhất</option><option value="it">Đọc ít nhất (cần nhắc)</option></select><button class="btn pr" id="reload" type="button">Tải lại</button><button class="btn" id="csv" type="button">Sao chép bảng (dán vào Excel)</button></div>
   <div class="tiles" id="tiles"></div>
   <div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
   <p class="note" id="luc"></p>
@@ -47,6 +47,11 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const ph=s=>window.otPhut?otPhut(s):s+' giây';
 const TEN={'/tin-hoc/mang-may-tinh.html':'Mạng máy tính','/tin-hoc/':'Danh sách chủ đề'};
 let R=null,PAGES=[];
+const CYC=[["may:18ng061", "Mở một chương trình"], ["may:2gkix1", "Khởi động máy tính"], ["may:l3racs", "Học máy khép kín có nhánh kiểm tra"], ["mang:1c7fhhf", "Mở một trang web"], ["mang:t8jmiy", "Tra tên miền DNS"], ["mang:pcu98e", "TCP giao hàng"], ["luutru:uicxqq", "Chia sẻ tệp trên ổ đĩa trực tuyến"], ["luutru:94op4o", "Tìm kiếm thông tin trên Internet có nhánh đánh giá nguồn"], ["luutru:n6gs5p", "Gửi và nhận thư điện tử"], ["daoduc:31xfo4", "Xử lí thông tin đáng ngờ"], ["daoduc:ubzo2f", "Xử lí tin nhắn lạ nghi lừa đảo"], ["ungdung:1cf35bz", "Trình duyệt hiển thị một trang web"], ["ungdung:l069qz", "Tạo và xuất bản một website bằng phần mềm tạo trang web"], ["gqvd:1egk0kn", "Thực hiện truy vấn SQL"], ["daoduc:phan-loai", "Phân loại hành vi trên mạng"]];
+const CC=x=>x.cc||{};const ccDone=x=>CYC.filter(c=>CC(x)[c[0]]&&CC(x)[c[0]].ok>0).length;const ccDiem=x=>Math.round(Object.keys(CC(x)).reduce((a,k)=>a+(CC(x)[k].diem||0),0)*100)/100;const ccLan=x=>Object.keys(CC(x)).reduce((a,k)=>a+(CC(x)[k].ok||0)+(CC(x)[k].sai||0),0);
+const f1=v=>String(v).replace('.',',');
+const ring=x=>{const f=+x.vong;if(!f)return'—';const g=Math.round(360*Math.min(1,Math.max(.1,(1.75-f)/1.2)));return'<span class="rg" style="background:conic-gradient(#e59a10 '+g+'deg,#fff 0)" title="'+(f<.85?'Vòng ngắn: em làm nhanh và chắc':f>1.2?'Vòng dài: em cần thêm thời gian':'Vòng vừa')+' (hệ số '+f1(f)+')"></span>'};
+const ccTip=x=>CYC.map(c=>{const r=CC(x)[c[0]];return c[1]+': '+(r?'đúng '+r.ok+' lần, sai '+r.sai+' lần, '+f1(r.diem)+'/3 điểm'+(r.cuoi?' (lần cuối '+new Date(r.cuoi).toLocaleString('vi-VN')+')':''):'chưa làm')}).join('&#10;');
 function need(h){$('msg').hidden=false;$('msg').innerHTML=h;$('dash').hidden=true}
 async function init(){const I=otInfo();
  if(!I.sess){need('Thầy cô cần <a href="'+I.game+'">đăng nhập trong game</a> trên trình duyệt này trước, rồi mở lại trang.');return}
@@ -63,18 +68,19 @@ async function load(){const l=$('lop').value;try{localStorage.setItem('ot-lop',l
   const P={};r.ds.forEach(x=>Object.keys(x.p||{}).forEach(p=>{P[p]=(P[p]||0)+(x.p[p].giay||0);if(!TEN[p]&&x.p[p].n)TEN[p]=x.p[p].n.split('–')[0].replace(/^Chủ đề \d+ · /,'').trim()}));
   PAGES=Object.keys(P).sort((a,b)=>P[b]-P[a]).slice(0,6);draw()}
  catch(e){$('tb').innerHTML='<tr><td>Không kết nối được trạm.</td></tr>'}}
+const VAP=x=>Object.entries(x.vap||{}).sort((a,b)=>b[1]-a[1]);const vapTxt=x=>VAP(x).slice(0,2).map(([g,n])=>g.replace(' trong LAN','').replace(' và xử lí sự cố','')+' ('+n+')').join(', ');
 function draw(){if(!R)return;const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
  const T=x=>x.tong||{doc:0,giay:0,tt:0};
  let L=R.ds.filter(x=>!q||x.t.toLowerCase().includes(q));
- L.sort((a,b)=>s==='s'?a.s-b.s:s==='it'?T(a).giay-T(b).giay:T(b)[s]-T(a)[s]);
+ L.sort((a,b)=>s==='s'?a.s-b.s:s==='it'?T(a).giay-T(b).giay:s==='diem'?ccDiem(b)-ccDiem(a):s==='ccd'?ccDone(b)-ccDone(a):T(b)[s]-T(a)[s]);
  const co=R.ds.filter(x=>x.tong&&x.tong.doc),sum=k=>R.ds.reduce((a,x)=>a+T(x)[k],0);
- $('tiles').innerHTML=[[co.length+'/'+R.ds.length,'học sinh đã ôn'],[sum('doc'),'lượt mở tài liệu'],[ph(sum('giay')),'tổng thời gian đọc'],[co.length?ph(Math.round(sum('giay')/co.length)):'0 giây','trung bình mỗi em đã ôn'],[sum('tt'),'lượt tương tác']].map(t=>`<div class="tile"><b>${esc(t[0])}</b><span>${t[1]}</span></div>`).join('');
- $('th').innerHTML=`<tr><th class="n">STT</th><th>Học sinh</th><th class="n">Mở tài liệu</th><th class="n">Thời gian đọc</th><th class="n">Tương tác</th>${PAGES.map(p=>`<th class="n">${esc(TEN[p]||p)}</th>`).join('')}<th>Lần cuối</th></tr>`;
+ $('tiles').innerHTML=[[co.length+'/'+R.ds.length,'học sinh đã ôn'],[sum('doc'),'lượt mở tài liệu'],[ph(sum('giay')),'tổng thời gian đọc'],[co.length?ph(Math.round(sum('giay')/co.length)):'0 giây','trung bình mỗi em đã ôn'],[sum('tt'),'lượt tương tác'],...(()=>{const G={};R.ds.forEach(x=>VAP(x).forEach(([g,n])=>G[g]=(G[g]||0)+n));const t=Object.entries(G).sort((a,b)=>b[1]-a[1])[0];return t?[[t[0],'nhóm lớp hay mở lý thuyết từ câu sai nhất ('+t[1]+' lần)']]:[]})()].map(t=>`<div class="tile"><b>${esc(t[0])}</b><span>${t[1]}</span></div>`).join('');
+ $('th').innerHTML=`<tr><th class="n">STT</th><th>Học sinh</th><th class="n">Mở tài liệu</th><th class="n">Thời gian đọc</th><th class="n">Tương tác</th><th class="n" title="Số chu trình, bài xếp loại đã làm đúng hoàn toàn trên tổng số">Chu trình đúng</th><th class="n" title="Tổng điểm chu trình (mỗi chu trình tối đa 3 điểm, làm lại nhiều lần điểm giảm dần)">Điểm chu trình</th><th class="n" title="Vòng tròn thời gian tối ưu của từng học sinh: đầy hơn là vòng ngắn hơn">Vòng</th>${PAGES.map(p=>`<th class="n">${esc(TEN[p]||p)}</th>`).join('')}<th title="Nhóm kiến thức em mở lý thuyết từ câu hỏi trong game nhiều nhất">Hay vấp</th><th>Lần cuối</th></tr>`;
  const mx=Math.max(1,...R.ds.map(x=>T(x).giay));
- $('tb').innerHTML=L.map(x=>{const t=T(x);return`<tr class="${t.doc?'':'chua'}"><td class="n">${x.s}</td><td><b>${esc(x.t)}</b>${x.xac_thuc?'':' <span class="note">(chưa xác nhận tài khoản)</span>'}</td><td class="n">${t.doc}</td><td class="n">${esc(ph(t.giay))}<div class="bar" style="width:${(t.giay/mx*100).toFixed(0)}%"></div></td><td class="n">${t.tt}</td>${PAGES.map(p=>`<td class="n">${x.p&&x.p[p]?esc(ph(x.p[p].giay)):'—'}</td>`).join('')}<td>${x.cuoi?esc(new Date(x.cuoi).toLocaleString('vi-VN')):'chưa ôn'}</td></tr>`}).join('')||'<tr><td>Không có học sinh.</td></tr>';
+ $('tb').innerHTML=L.map(x=>{const t=T(x);return`<tr class="${t.doc?'':'chua'}"><td class="n">${x.s}</td><td><b>${esc(x.t)}</b>${x.xac_thuc?'':' <span class="note">(chưa xác nhận tài khoản)</span>'}</td><td class="n">${t.doc}</td><td class="n">${esc(ph(t.giay))}<div class="bar" style="width:${(t.giay/mx*100).toFixed(0)}%"></div></td><td class="n">${t.tt}</td><td class="n" title="${ccTip(x)}">${ccDone(x)}/${CYC.length}</td><td class="n">${f1(ccDiem(x))}</td><td class="n">${ring(x)}</td>${PAGES.map(p=>`<td class="n">${x.p&&x.p[p]?esc(ph(x.p[p].giay)):'—'}</td>`).join('')}<td>${esc(vapTxt(x))||'—'}</td><td>${x.cuoi?esc(new Date(x.cuoi).toLocaleString('vi-VN')):'chưa ôn'}</td></tr>`}).join('')||'<tr><td>Không có học sinh.</td></tr>';
  $('luc').textContent='Lớp '+R.lop+' · cập nhật '+new Date(R.luc).toLocaleString('vi-VN')+'. Số liệu cập nhật ngay khi học sinh đọc (gửi mỗi phút).'}
 $('lop').onchange=load;$('reload').onclick=load;$('q').oninput=draw;$('sort').onchange=draw;
-$('csv').onclick=()=>{if(!R)return;const T=x=>x.tong||{doc:0,giay:0,tt:0};const rows=[['Lớp','STT','Họ tên','Mở tài liệu','Thời gian đọc (phút)','Tương tác'].concat(PAGES.map(p=>TEN[p]||p)).concat(['Lần cuối'])].concat(R.ds.map(x=>[R.lop,x.s,x.t,T(x).doc,(T(x).giay/60).toFixed(1).replace('.',','),T(x).tt].concat(PAGES.map(p=>x.p&&x.p[p]?(x.p[p].giay/60).toFixed(1).replace('.',','):'')).concat([x.cuoi||''])));
+$('csv').onclick=()=>{if(!R)return;const T=x=>x.tong||{doc:0,giay:0,tt:0};const rows=[['Lớp','STT','Họ tên','Mở tài liệu','Thời gian đọc (phút)','Tương tác','Chu trình đúng','Điểm chu trình','Hệ số vòng'].concat(PAGES.map(p=>TEN[p]||p)).concat(['Hay vấp','Lần cuối'])].concat(R.ds.map(x=>[R.lop,x.s,x.t,T(x).doc,(T(x).giay/60).toFixed(1).replace('.',','),T(x).tt,ccDone(x)+'/'+CYC.length,f1(ccDiem(x)),x.vong?f1(x.vong):''].concat(PAGES.map(p=>x.p&&x.p[p]?(x.p[p].giay/60).toFixed(1).replace('.',','):'')).concat([vapTxt(x),x.cuoi||''])));
  const txt=rows.map(r=>r.join('\t')).join('\n'),b=$('csv');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='Đã sao chép ✓';setTimeout(()=>b.textContent='Sao chép bảng (dán vào Excel)',2000)}).catch(()=>{b.textContent='Không sao chép được'})};
 init();
 }

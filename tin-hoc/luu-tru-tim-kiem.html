@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chủ đề 3 · Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin – Ôn thi Tin học THPT</title>
+<meta name="xep-theme" content="luutru">
+<style>
+:root{color-scheme:light;--ink:#1c2340;--muted:#5b6482;--line:#dfe5f2;--bg:#f5f7fc;--card:#fff;--blue:#2f6fe0;--blue2:#e7efff;--green:#1f9d63;--green2:#e3f6ec;--red:#d64545;--red2:#fde8e8;--amber:#e59a10;--amber2:#fff3dc;--violet:#7b5cd6;--violet2:#efeaff;--teal:#0f9aa0;--teal2:#e0f6f6;--pink:#d64f8f;--pink2:#fde8f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.hero{background:linear-gradient(135deg,#1f3f8f,#2f6fe0 55%,#3db3c9);color:#fff;padding:34px 0 26px}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4.2vw,40px);line-height:1.15;letter-spacing:-.5px}
+.hero p{margin:0;max-width:720px;opacity:.95}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.steps a{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.steps a b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#1f3f8f;font-size:13px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+nav.top a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+nav.top a:hover{background:var(--blue2)}
+section{padding:30px 0 8px}
+h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;letter-spacing:-.3px}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;font-size:18px;margin-right:10px;vertical-align:2px}
+.lead{color:var(--muted);margin:0 0 16px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+h3{margin:0 0 8px;font-size:19px}
+.small{font-size:14px;color:var(--muted)}
+/* mind map */
+.mm-scroll{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:#fff}
+.mm-scroll svg{display:block;min-width:960px;width:100%;height:auto}
+.mm-node{cursor:pointer}
+.mm-node:focus{outline:none}
+.mm-node:focus rect,.mm-node:hover rect{stroke-width:3}
+.mm-hint{font-size:14px;color:var(--muted);margin:8px 2px 0}
+.branch{border-left:6px solid var(--c);scroll-margin-top:70px}
+.branch h3{color:var(--c)}
+.branch ul{margin:6px 0 0;padding-left:20px}
+.branch li{margin:4px 0}
+.branch.flash{animation:flash 1.2s}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--c)}30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--blue2);color:var(--blue);margin:0 4px 4px 0}
+/* figures */
+.fig svg{width:100%;height:auto;display:block}
+.dev{cursor:pointer}
+.dev:hover .devbox,.dev.on .devbox{stroke:#2f6fe0;stroke-width:3}
+.info{margin-top:12px;padding:14px;border-radius:12px;background:var(--blue2);min-height:84px}
+.info b{color:#1f3f8f}
+.flow-line{stroke-dasharray:8 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.flow-line{animation:none}}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer;background:#e9edf6;color:var(--ink)}
+.btn.pr{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:10px;height:10px;border-radius:50%;background:#cfd7ea;display:block}
+.dots i.on{background:var(--blue)}
+.stepbox{margin-top:12px;padding:14px;border-radius:12px;background:#f7f9ff;border:1px solid var(--line);min-height:92px}
+.stepbox h4{margin:0 0 4px;font-size:17px}
+.kw{display:grid;grid-template-columns:1fr auto;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kw div{padding:9px 12px;border-bottom:1px solid var(--line);background:#fff}
+.kw div:nth-child(4n+3),.kw div:nth-child(4n+4){background:#f8faff}
+.kw .a{font-weight:700;color:#1f3f8f;text-align:right;white-space:nowrap}
+.ipbox{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ipbox input{flex:1 1 200px;font:600 18px/1 ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border:2px solid var(--line);border-radius:10px}
+.ipres{margin-top:10px;padding:12px;border-radius:10px;background:#f7f9ff;min-height:48px}
+.octs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.oct{flex:1 1 110px;border-radius:10px;padding:8px;text-align:center;background:var(--teal2);border:1px solid #bfe9ea}
+.oct b{display:block;font:700 22px/1.2 ui-monospace,Menlo,monospace}
+.oct small{font:500 12px/1.3 ui-monospace,Menlo,monospace;color:#246;letter-spacing:.5px}
+.range{width:100%}
+.big{font-size:32px;font-weight:800;color:var(--blue)}
+/* quiz */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.tab{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font:600 15px/1.25 inherit;font-family:inherit;color:var(--ink);text-align:left}
+.tab small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.tab[aria-selected="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.lvl-intro{border-radius:14px;padding:14px 16px;margin-bottom:14px;background:color-mix(in srgb,var(--c) 9%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff)}
+.lvl-intro b{color:var(--c)}
+.score{font-weight:700}
+.grp-h{margin:22px 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+.grp-h span{font-size:13px;color:var(--muted);font-weight:500}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.q .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.q .meta .no{font-weight:800;color:var(--ink);font-size:15px}
+.q .stem{font-weight:600;white-space:pre-line;margin-bottom:8px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:#fafbff;border-radius:10px;padding:9px 12px;margin:6px 0;font:500 15px/1.45 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.opt b{flex:0 0 auto;color:var(--blue)}
+.opt:hover{border-color:#a9c0ef}
+.opt.ok{border-color:var(--green);background:var(--green2)}
+.opt.bad{border-color:var(--red);background:var(--red2)}
+.opt:disabled{cursor:default}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px dashed var(--line);padding:9px 0}
+.tfrow:first-of-type{border-top:0}
+.tfrow .s{white-space:pre-line}
+.tfbtns{display:flex;gap:6px}
+.tfbtns button{width:44px;height:38px;border-radius:9px;border:2px solid var(--line);background:#fff;font:700 15px/1 inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.tfbtns button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue2)}
+.tfrow.ok .tfbtns button[aria-pressed="true"]{border-color:var(--green);background:var(--green2)}
+.tfrow.bad .tfbtns button[aria-pressed="true"]{border-color:var(--red);background:var(--red2)}
+.expl{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;background:#f4f7ff;border-left:4px solid var(--blue);white-space:pre-line;font-size:15px}
+.expl.show{display:block}
+.expl .verdict{font-weight:800;display:block;margin-bottom:2px}
+.expl.good{border-left-color:var(--green);background:var(--green2)}
+.expl.badx{border-left-color:var(--red);background:#fff5f5}
+.hint{font-size:14px;color:var(--muted);margin-top:6px}
+.hint button{border:0;background:none;color:var(--blue);font:600 14px/1 inherit;font-family:inherit;cursor:pointer;padding:0}
+footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.p1{background:var(--green2);color:var(--green)}.p2{background:var(--blue2);color:var(--blue)}.p3{background:var(--violet2);color:var(--violet)}
+
+/* 30/12: màu theo phần + mũi tên vị trí trên thanh mục lục */
+#so-do,nav.top a.c1,.steps a[href="#so-do"]{--sc:#2f6fe0;--sc2:#e7efff}
+#minh-hoa,nav.top a.c2,.steps a[href="#minh-hoa"]{--sc:#0f9aa0;--sc2:#e0f6f6}
+#bai-tap,nav.top a.c3,.steps a[href="#bai-tap"]{--sc:#7b5cd6;--sc2:#efeaff}
+#meo,nav.top a.c4,.steps a[href="#meo"]{--sc:#e08a00;--sc2:#fff3dc}
+section[id] > h2{color:var(--sc);border-left:6px solid var(--sc);padding-left:12px}
+section[id] > h2 .n{background:var(--sc)}
+#minh-hoa .card > h3{color:var(--sc)}
+#minh-hoa .card{border-top:4px solid var(--sc)}
+.steps a b{background:var(--sc)!important;color:#fff!important}
+nav.top .wrap{padding:8px 16px 14px;scroll-behavior:smooth}
+nav.top a{position:relative;display:inline-flex;align-items:center;gap:6px;border:1.5px solid transparent;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+nav.top a b{font-size:12px;color:var(--sc);font-weight:800}
+nav.top a:hover{background:var(--sc2)}
+nav.top a.c1+a.c2,nav.top a.c2+a.c3,nav.top a.c3+a.c4{margin-left:10px}
+nav.top a.c1+a.c2::before,nav.top a.c2+a.c3::before,nav.top a.c3+a.c4::before{content:"";position:absolute;left:-9px;top:20%;height:60%;border-left:1.5px solid var(--line)}
+nav.top a.on{background:var(--sc);color:#fff;border-color:var(--sc);box-shadow:0 3px 10px color-mix(in srgb,var(--sc) 35%,transparent)}
+nav.top a.on b{color:#fff}
+nav.top a.on::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--sc);border-bottom:0}
+.nav-prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--pc,#2f6fe0);transition:width .15s linear,background .3s}
+nav.top{position:sticky}
+.nav-here{scroll-margin-top:70px}
+[id]{scroll-margin-top:64px}
+
+/* 31/12 mục 92: nút sang game theo nhóm kiến thức, quay lại câu hỏi */
+.g92{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.g92 a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--c,var(--sc,#2f6fe0));color:var(--c,var(--sc,#2f6fe0));background:#fff}
+.g92 a.choi{background:var(--c,var(--sc,#2f6fe0));color:#fff}
+.g92 a:hover{filter:brightness(.95);transform:translateY(-1px)}
+.fig .g92,.card .g92{justify-content:flex-start}
+.branch.tu92{outline:3px solid var(--c);outline-offset:3px}
+.ve92{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:min(680px,calc(100% - 20px));padding:10px 12px 10px 16px;border-radius:16px;background:#1c2340;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px}
+.ve92 span{flex:1 1 220px}.ve92 b{color:#ffd66b}
+.ve92 button{border:0;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;background:#ffd66b;color:#1c2340;font-size:14px}
+.ve92 .x{background:transparent;color:#cfd6f0;padding:9px 8px}
+@media print{.g92,.ve92{display:none}}
+@media print{nav.top,.stepper,.ipbox,.tabs{display:none}.q{break-inside:avoid}}
+
+.fltabs{display:flex;gap:8px;flex-wrap:wrap}.fltab{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 13px;cursor:pointer;font:700 14.5px/1.25 system-ui,sans-serif;color:var(--ink)}.fltab.on{border-color:var(--amber);background:var(--amber2)}
+.flow svg{width:100%;height:auto;display:block;max-height:520px}
+.flow .fn rect,.flow .fn polygon{fill:#fff;stroke:#b9c4de;stroke-width:2.2;transition:fill .25s,stroke .25s}
+.flow .fn text{font:700 17px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.flow .fn text.s{font:600 13.5px system-ui,sans-serif;fill:var(--muted)}
+.flow .fn{cursor:pointer}
+.flow .fn.done rect,.flow .fn.done polygon{fill:var(--green2);stroke:var(--green)}
+.flow .fn.on rect,.flow .fn.on polygon{fill:#fff3c4;stroke:var(--amber);stroke-width:3.6;filter:drop-shadow(0 0 7px rgba(229,154,16,.65))}
+.flow .fn.on text{fill:#5a3b00}
+.flow .fe{fill:none;stroke:#b9c4de;stroke-width:3;transition:stroke .25s}
+.flow .fe.done{stroke:var(--green)}
+.flow .fe.hot{stroke:var(--amber);stroke-width:4.2}
+.flow .fl{font:700 13.5px system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.flow .pk{fill:var(--amber);stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 6px rgba(229,154,16,.9))}
+.flow .strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.flow .chip{font:700 12.5px system-ui,sans-serif;padding:5px 9px;border-radius:999px;background:#eef1f8;color:var(--muted);border:1px solid var(--line);cursor:pointer}
+.flow .chip.done{background:var(--green2);color:var(--green);border-color:#bfe6d0}
+.flow .chip.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+.flow .where{margin-top:10px;font:700 14px system-ui,sans-serif;color:var(--muted)}
+.flow .where b{color:var(--amber)}
+.flow .bar{height:7px;border-radius:9px;background:#e6ebf6;margin-top:8px;overflow:hidden}.flow .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .3s}
+.flow .vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.flow .vars span{font:700 14px ui-monospace,Consolas,monospace;padding:4px 9px;border-radius:8px;background:#0f172a;color:#a7f3d0}
+.flow .vars span.ch{background:#7c2d12;color:#fed7aa}
+.flow .xtra{margin-top:10px;overflow:auto}
+.flow .xtra table{border-collapse:collapse;font-size:14px;width:100%}.flow .xtra td,.flow .xtra th{border:1px solid var(--line);padding:4px 8px;text-align:left}.flow .xtra th{background:#f0f4ff}
+.flow .xtra tr.hi td{background:var(--green2)}.flow .xtra tr.lo td{background:var(--red2);color:var(--muted);text-decoration:line-through}
+.flow .sp{margin-left:auto;font:600 13px system-ui,sans-serif;color:var(--muted);display:flex;align-items:center;gap:6px}
+.flow .stepper{flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){.flow .pk{display:none}}
+
+.qcode{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.qnote{display:block;color:var(--muted);font-size:12.5px;margin-top:-4px}
+.bitb{flex:1 1 60px;min-width:56px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 4px;cursor:pointer;font-family:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
+.bitb small{color:var(--muted);font-size:12.5px;font-weight:700}.bitb b{font:800 26px/1 ui-monospace,Menlo,monospace}
+.bitb.on{background:var(--blue);border-color:var(--blue);color:#fff}.bitb.on small{color:#dbe7ff}
+.ladder{display:grid;gap:6px}.rung{width:var(--w);min-width:200px;background:linear-gradient(90deg,#e7efff,#efeaff);border:1px solid var(--line);border-radius:10px;padding:7px 12px;display:flex;justify-content:space-between;gap:10px;font-size:15px}.rung b{color:#1f3f8f}
+.swlist{display:flex;flex-wrap:wrap;gap:10px}.swc{display:flex;flex-direction:column;gap:6px}
+.swn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:700 15px/1 inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.swc.sel .swn{border-color:var(--blue);background:var(--blue2)}.swc.ok .swn{border-color:var(--green);background:var(--green2);color:var(--green)}
+.swb{display:flex;flex-direction:column;gap:4px}.swb button{border:0;border-radius:9px;padding:8px 10px;background:#eef1f8;font:600 13.5px/1.2 inherit;font-family:inherit;cursor:pointer;color:var(--ink);text-align:left}.swb button:hover{background:var(--blue2)}
+.tg{display:inline-block;padding:1px 7px;border-radius:6px;background:#eef1f8;font:700 13px ui-monospace,Menlo,monospace}
+
+.qtab{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}.qtab th,.qtab td{border:1px solid var(--line);padding:7px 9px;text-align:center}.qtab th:first-child,.qtab td:first-child{text-align:left}.qtab th{background:#f0f4ff}.qtab td.y{color:var(--green);font-weight:800}.qtab td.n{color:#b0b7cc}.qtab th.on,.qtab td.on{background:var(--amber2)}
+.qbox{margin-top:10px;padding:12px 14px;border-radius:12px;background:#0f172a;color:#a7f3d0;font:700 17px ui-monospace,Consolas,monospace;word-break:break-word}
+.mailbox{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;margin:8px 0 10px;line-height:1.7}
+.swbtn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:700 14.5px/1.2 system-ui,sans-serif;color:var(--ink)}.swbtn.on{background:var(--amber2);border-color:var(--amber)}
+
+.fltabs{display:flex;gap:8px;flex-wrap:wrap}.fltab{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 13px;cursor:pointer;font:700 14.5px/1.25 system-ui,sans-serif;color:var(--ink)}.fltab.on{border-color:var(--amber);background:var(--amber2)}
+.flow svg{width:100%;height:auto;display:block;max-height:520px}
+.flow .fn rect,.flow .fn polygon{fill:#fff;stroke:#b9c4de;stroke-width:2.2;transition:fill .25s,stroke .25s}
+.flow .fn text{font:700 17px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.flow .fn text.s{font:600 13.5px system-ui,sans-serif;fill:var(--muted)}
+.flow .fn{cursor:pointer}
+.flow .fn.done rect,.flow .fn.done polygon{fill:var(--green2);stroke:var(--green)}
+.flow .fn.on rect,.flow .fn.on polygon{fill:#fff3c4;stroke:var(--amber);stroke-width:3.6;filter:drop-shadow(0 0 7px rgba(229,154,16,.65))}
+.flow .fn.on text{fill:#5a3b00}
+.flow .fe{fill:none;stroke:#b9c4de;stroke-width:3;transition:stroke .25s}
+.flow .fe.done{stroke:var(--green)}
+.flow .fe.hot{stroke:var(--amber);stroke-width:4.2}
+.flow .fl{font:700 13.5px system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.flow .pk{fill:var(--amber);stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 6px rgba(229,154,16,.9))}
+.flow .strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.flow .chip{font:700 12.5px system-ui,sans-serif;padding:5px 9px;border-radius:999px;background:#eef1f8;color:var(--muted);border:1px solid var(--line);cursor:pointer}
+.flow .chip.done{background:var(--green2);color:var(--green);border-color:#bfe6d0}
+.flow .chip.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+.flow .where{margin-top:10px;font:700 14px system-ui,sans-serif;color:var(--muted)}
+.flow .where b{color:var(--amber)}
+.flow .bar{height:7px;border-radius:9px;background:#e6ebf6;margin-top:8px;overflow:hidden}.flow .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .3s}
+.flow .vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.flow .vars span{font:700 14px ui-monospace,Consolas,monospace;padding:4px 9px;border-radius:8px;background:#0f172a;color:#a7f3d0}
+.flow .vars span.ch{background:#7c2d12;color:#fed7aa}
+.flow .xtra{margin-top:10px;overflow:auto}
+.flow .xtra table{border-collapse:collapse;font-size:14px;width:100%}.flow .xtra td,.flow .xtra th{border:1px solid var(--line);padding:4px 8px;text-align:left}.flow .xtra th{background:#f0f4ff}
+.flow .xtra tr.hi td{background:var(--green2)}.flow .xtra tr.lo td{background:var(--red2);color:var(--muted);text-decoration:line-through}
+.flow .sp{margin-left:auto;font:600 13px system-ui,sans-serif;color:var(--muted);display:flex;align-items:center;gap:6px}
+.flow .stepper{flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){.flow .pk{display:none}}
+
+.xp-btn{white-space:nowrap}
+.xp-ov{position:fixed;inset:0;z-index:2000;overflow:auto;background:#070a1c;-webkit-overflow-scrolling:touch;color:#1c2340}
+.xp-ov[hidden]{display:none}
+.xp-scene{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.xp-vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(7,10,28,0) 30%,rgba(7,10,28,.55) 100%)}
+.xp-wrap{position:relative;max-width:640px;margin:0 auto;padding:18px 14px 40px}
+.xp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:#eaf0ff;font:700 14px system-ui}
+.xp-top button{border:2px solid rgba(255,255,255,.6);background:rgba(10,15,44,.6);color:#fff;border-radius:10px;min-height:42px;padding:0 14px;font:700 14px system-ui;cursor:pointer}
+.xp-task{position:relative;border-radius:20px;padding:18px;border:3px solid #1c2340;overflow:hidden;--a:0deg;--c:#ffe2a8;background:conic-gradient(from 0deg at 50% 50%,var(--c) var(--a),#ffffff 0);transition:--c .6s,box-shadow .6s;box-shadow:0 0 0 3px rgba(255,214,120,.55),0 0 42px 6px rgba(255,214,120,.35)}
+.xp-task.late{--c:#ffc9c2}.xp-task.done{background:#e3f6ec;border-color:#1f9d63}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.xp-task>*{position:relative;z-index:1}.xp-task canvas{position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.xp-task.beat{animation:xpbeat var(--bp,2.2s) ease-in-out infinite}
+@keyframes xpbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.009)}28%{transform:scale(1)}42%{transform:scale(1.006)}56%{transform:scale(1)}}
+.xp-task h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px;line-height:1.3}.xp-task p{margin:0 0 12px;color:#344064;font-size:14.5px}
+.xp-ico{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#1c2340;font-size:16px;flex:none}
+.xp-steps{display:flex;flex-direction:column;gap:9px}
+.xp-st{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;text-align:left;border:2px solid #1c2340;background:rgba(255,255,255,.92);border-radius:12px;padding:10px 12px;font:600 16px/1.35 system-ui;color:#1c2340;cursor:pointer;min-height:50px;width:100%}
+.xp-st .n{flex:none;width:28px;height:28px;border-radius:50%;border:2px dashed #9aa7c4;display:grid;place-items:center;font-weight:800;font-size:14px}
+.xp-st .i{flex:none;font-size:18px;width:24px;text-align:center}
+.xp-st small{display:block;font-weight:500;font-size:13px;color:#56618a}
+.xp-st.p{background:#dde8ff}.xp-st.p .n{border:2px solid #2f6fe0;background:#2f6fe0;color:#fff}
+.xp-st.ok{background:#c9f0dc}.xp-st.bad{background:#ffd3cf}
+.xp-orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.xp-orb rect{fill:none;stroke-linecap:round}
+.xp-orb .t{stroke:hsla(var(--oh,40),95%,52%,.85);stroke-width:2.4;stroke-dasharray:22 78;animation:xporb var(--od,2.6s) linear infinite;filter:drop-shadow(0 0 3px hsla(var(--oh,40),100%,55%,.8))}
+.xp-orb .h{stroke:#fff;stroke-width:4.5;stroke-dasharray:.6 99.4;animation:xporbH var(--od,2.6s) linear infinite;filter:drop-shadow(0 0 4px hsla(var(--oh,40),100%,60%,1))}
+.xp-st.p .xp-orb{--od:1.3s}
+@keyframes xporb{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes xporbH{from{stroke-dashoffset:78.6}to{stroke-dashoffset:-21.4}}
+.xp-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.xp-b{border-radius:10px;min-height:46px;padding:0 18px;font:700 15px system-ui;cursor:pointer;background:#fff;border:2px solid #1c2340;color:#1c2340}.xp-b.pr{background:#2f6fe0;border-color:#2f6fe0;color:#fff}
+.xp-msg{margin-top:12px;min-height:48px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #d5dcee;font:15px/1.5 system-ui}
+.xp-tw{animation:xptw 3s ease-in-out infinite}@keyframes xptw{0%,100%{opacity:.25}50%{opacity:1}}
+.xp-fl{animation:xpfl 6s ease-in-out infinite}@keyframes xpfl{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.xp-dash{stroke-dasharray:6 8;animation:xpdsh 2.4s linear infinite}@keyframes xpdsh{to{stroke-dashoffset:-56}}
+@media (prefers-reduced-motion:reduce){.xp-task.beat,.xp-orb .t,.xp-orb .h,.xp-ov *{animation:none!important}.xp-orb .h{display:none}}
+</style>
+</head>
+<body>
+<body>
+<div class="sitebar"><div class="wrap"><a href="../">← Trang chủ · Ngô Quang Linh</a><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a href="./">Các chủ đề</a><a href="../cang-goi-tin/">🎮 Về Game</a><span id="otAuth"></span></span></div></div>
+<style>.sitebar{background:#0d1530;color:#eaf0ff}.sitebar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px}.sitebar a{color:#eaf0ff;text-decoration:none;font-weight:600;font-size:14px;min-height:36px;display:inline-flex;align-items:center}.sitebar a:hover{text-decoration:underline}</style>
+<header class="hero">
+ <div class="wrap">
+  <h1>Ôn tập Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin</h1>
+  <p>Tin học THPT · THPT Hữu Nghị 80. Lưu trữ trực tuyến, chia sẻ và phân quyền, tìm kiếm thông tin, thư điện tử, mạng xã hội, tổ chức và sao lưu tệp. Câu hỏi lọc từ đề thi chính thức, đề thi thử và sách giáo khoa Kết nối tri thức.</p>
+  <div class="steps"><a href="#so-do"><b>1</b>Sơ đồ tư duy</a><a href="#minh-hoa"><b>2</b>Hình minh hoạ</a><a href="#bai-tap"><b>3</b>Bài tập theo mức</a><a href="#meo"><b>4</b>Mẹo nhận diện từ khoá</a></div>
+ </div>
+</header>
+<nav class="top" aria-label="Mục lục"><div class="wrap" id="navWrap">
+ <a href="#so-do" class="c1" data-t="so-do"><b>1</b>Sơ đồ tư duy</a><a href="#chu-trinh" class="c2" data-t="chu-trinh"><b>▶</b>Chu trình động</a><a href="#quyen" class="c2" data-t="quyen"><b>2.1</b>Quyền chia sẻ</a><a href="#tim" class="c2" data-t="tim"><b>2.2</b>Dấu lệnh tìm kiếm</a><a href="#thu" class="c2" data-t="thu"><b>2.3</b>Thư điện tử</a><a href="#bai-tap" class="c3" data-t="bai-tap"><b>3</b>Bài tập</a><a href="#meo" class="c4" data-t="meo"><b>4</b>Mẹo</a>
+</div><i class="nav-prog" id="navProg"></i></nav>
+
+<main class="wrap">
+
+<section id="so-do">
+ <h2><span class="n">1</span>Sơ đồ tư duy</h2>
+ <p class="lead">Sáu nhánh lớn của chủ đề. Bấm vào một nhánh để nhảy tới phần ghi nhớ chi tiết của nhánh đó. Trên điện thoại, vuốt ngang để xem hết sơ đồ.</p>
+ <div class="mm-scroll"><svg id="mm" viewBox="0 0 1100 760" role="img" aria-label="Sơ đồ tư duy Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin với sáu nhánh"></svg></div>
+ <p class="mm-hint">Mẹo học: che phần chữ nhỏ, nhìn tên nhánh rồi tự nói lại các ý con trước khi mở ra xem.</p>
+ <div class="grid g2" style="margin-top:16px" id="branches"></div>
+</section>
+
+<section id="minh-hoa">
+ <h2><span class="n">2</span>Hình minh hoạ và chu trình</h2>
+ <p class="lead">Mỗi hình trả lời một câu đề thi hay hỏi. Bấm, kéo, bấm nút Tiếp để tự thử.</p>
+
+ <div class="card fig" id="chu-trinh">
+  <h3>▶ Chu trình chạy thời gian thực</h3>
+  <p class="small">Chọn một chu trình, bấm <b>Chạy</b>: hạt sáng đi dọc mũi tên, ô đang xử lí <b>nhấp nháy vàng</b>, ô đã qua chuyển <b>xanh</b>. Bấm vào ô bất kì để nhảy tới giai đoạn đó.</p>
+  <div class="fltabs" id="ct3Tabs" style="margin:6px 0 10px"></div>
+  <div id="ct3"></div>
+ </div>
+
+ <div class="card fig" id="quyen" style="margin-top:14px">
+  <h3>2.1 · Chọn quyền chia sẻ cho đúng</h3>
+  <p class="small">Chọn một tình huống, rồi chọn quyền phù hợp. Bảng bên dưới cho thấy mỗi quyền làm được gì.</p>
+  <div class="swlist" id="qSc"></div>
+  <div class="swlist" id="qRole" style="margin-top:8px"></div>
+  <div class="info" id="qInfo" style="min-height:64px">Chọn một tình huống ở trên.</div>
+  <table class="qtab" id="qTab"></table>
+ </div>
+
+ <div class="card fig" id="tim" style="margin-top:14px">
+  <h3>2.2 · Dựng câu tìm kiếm bằng dấu lệnh</h3>
+  <p class="small">Chọn từ khoá gốc, rồi bật từng dấu lệnh để xem câu tìm kiếm thay đổi và kết quả thu hẹp thế nào.</p>
+  <div class="swlist" id="sKw"></div>
+  <div class="swlist" id="sOp" style="margin-top:8px"></div>
+  <div class="qbox" id="sOut"></div>
+  <div class="info" id="sInfo" style="min-height:64px"></div>
+ </div>
+
+ <div class="card fig" id="thu" style="margin-top:14px">
+  <h3>2.3 · To, Cc, Bcc: ai nhìn thấy gì?</h3>
+  <p class="small">Thư được gửi đến An (To), Bình (Cc), Chi và Dũng (Bcc). Bấm tên từng người để xem thư trên màn hình của họ.</p>
+  <div class="mailbox"><div><b>To:</b> An</div><div><b>Cc:</b> Bình</div><div><b>Bcc:</b> Chi, Dũng</div><div><b>Tiêu đề:</b> Thông báo họp lớp</div></div>
+  <div class="swlist" id="mWho"></div>
+  <div class="info" id="mView" style="min-height:92px">Bấm một người nhận.</div>
+ </div>
+
+</section>
+
+<section id="bai-tap">
+ <h2><span class="n">3</span>Bài tập theo mức nhận thức</h2>
+ <p class="lead">Làm từ Mức 1 lên Mức 3. Chọn đáp án là biết đúng sai ngay, kèm lời giải thích và nguồn đề. Làm sai thì đọc giải thích, rồi quay lại phần hình minh hoạ tương ứng.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div id="lvl"></div>
+</section>
+
+<section id="meo">
+ <h2><span class="n">4</span>Mẹo nhận diện từ khoá</h2>
+ <p class="lead">Đọc đề, gạch chân cụm từ bên trái, đáp án gần như luôn là chữ bên phải.</p>
+ <div class="kw" id="kw"></div>
+</section>
+</main>
+<footer class="wrap">
+ <p><b>Nguồn câu hỏi:</b> đề thi tốt nghiệp THPT chính thức 2025 và 2026 (Bộ GD&amp;ĐT); đề thi thử, khảo sát 2026 của Bắc Ninh, Hà Nội, Hà Tĩnh, Ninh Bình, Phú Thọ, Sơn La, Thái Nguyên; đề HSG Ninh Bình, Nghệ An 2026; SGK Tin học Kết nối tri thức; các đề luyện trong app Vua Tin Học. Bài "Vận dụng tự luyện" và các hình minh hoạ do thầy cô soạn theo dạng đề.</p>
+ <p>© Ngô Quang Linh – THPT Hữu Nghị 80 · dùng cho học tập, phi thương mại.</p>
+</footer>
+<script>
+const Q=[{"c": "2026-TT-S-HANOI-L1-3201-P1-C03", "t": "MT", "m": "Nhận biết", "ty": "mc", "p": "Phương án nào dưới đây là đúng về các quyền khi chia sẻ tệp/thư mục trên ổ đĩa trực tuyến?", "o": ["Khách, thành viên, quản trị.", "Chỉ đọc, ghi, toàn quyền.", "Xem, nhận xét, chỉnh sửa.", "Công khai, riêng tư, ẩn danh."], "a": 2, "e": "", "h": "Nhớ thứ tự đơn vị và các bước chia sẻ tài nguyên: mở trình quản lí tệp → chọn → chọn người → đặt quyền.", "s": "Thi thử Hà Nội 2026"}, {"c": "2026-TT-S-HATINH-0501-P2-C01", "t": "MT", "m": "Thông hiểu", "ty": "tf", "p": "Không chỉ có máy tính PC và máy in, nhiều thiết bị số với những chức năng khác nhau cũng được kết nối mạng. Smartphone giúp chúng ta truy cập mạng Internet mọi lúc mọi nơi. Internet of Things (IoT) trang bị cảm biến (sensor) và năng lực trí tuệ nhân tạo (AI) cho những đồ vật thông thường xung quanh chúng ta, biến chúng thành những thiết bị thông minh có khả năng kết nối với nhau qua mạng Internet để tạo thành một hệ thống nhất và tự động.<br>Sau khi đọc nhận xét trên, một số bạn đã đưa ra các phát biểu sau:", "o": ["Mạng máy tính chỉ bao gồm các máy tính được kết nối với nhau.", "Mạng máy tính giúp các máy tính có thể trao đổi dữ liệu và dùng chung tài nguyên mạng khác, chẳng hạn như máy in.", "Giống như máy tính PC, Smartphone cũng có thể kết nối Internet qua mạng không dây.", "IoT là hệ thống bao gồm các đồ vật được trang bị sensor và năng lực tự hoạt động, có thể được kết nối với nhau qua mạng hoặc không."], "a": "SĐĐS", "e": "a) Mạng máy tính chỉ bao gồm các máy tính được kết nối với nhau. → Sai. Mạng máy tính hiện nay bao gồm rất nhiều loại thiết bị số khác nhau như: máy in, điện thoại thông minh, máy quét, và cả các thiết bị IoT.<br>b) Mạng máy tính giúp các máy tính có thể trao đổi dữ liệu và dùng chung tài nguyên mạng khác, chẳng hạn như máy in. → Đúng. Lợi ích cơ bản nhất của mạng máy tính: chia sẻ dữ liệu và phần cứng.<br>c) Giống như máy tính PC, Smartphone cũng có thể kết nối Internet qua mạng không dây. → Đúng. Smartphone kết nối Internet linh hoạt qua Wi-Fi hoặc mạng dữ liệu di động, tương tự như cách các laptop hoặc PC có card mạng không dây thực hiện.<br>d) IoT là hệ thống bao gồm các đồ vật được trang bị sensor và năng lực tự hoạt động, có thể được kết nối với nhau qua mạng hoặc không. → Sai. Điểm mấu chốt của IoT là các thiết bị bắt buộc phải có khả năng kết nối mạng Internet để trao đổi dữ liệu và tạo thành một hệ thống thống nhất.", "h": "Nhớ thứ tự đơn vị và các bước chia sẻ tài nguyên: mở trình quản lí tệp → chọn → chọn người → đặt quyền.", "s": "Thi thử Hà Tĩnh 2026"}, {"c": "2026-KS-S-NINHBINH-L1-P1-C01", "t": "MT", "m": "Nhận biết", "ty": "mc", "p": "Để chia sẻ một thư mục ở chế độ chỉ xem cho nhân viên, cần đặt quyền truy cập nào sau đây?", "o": ["Full Control.", "Write.", "Change.", "Read."], "a": 3, "e": "", "h": "Nhớ thứ tự đơn vị và các bước chia sẻ tài nguyên: mở trình quản lí tệp → chọn → chọn người → đặt quyền.", "s": "Khảo sát Ninh Bình 2026"}, {"c": "2026-KS-S-PHUTHO-L1-P1-C10", "t": "MT", "m": "Nhận biết", "ty": "mc", "p": "Trong hệ điều hành Windows, để máy tính có thể tự động tìm kiếm và hiển thị danh sách các thiết bị khác đang kết nối trong mạng nội bộ, người dùng cần kích hoạt tính năng nào?", "o": ["Remote Desktop.", "Airplane mode.", "File and Printer Sharing.", "Network discovery."], "a": 3, "e": "", "h": "Nhớ thứ tự đơn vị và các bước chia sẻ tài nguyên: mở trình quản lí tệp → chọn → chọn người → đặt quyền.", "s": "Khảo sát Phú Thọ 2026"}, {"c": "2026-CT-BGD-0526-P1-C02", "t": "MT", "m": "Thông hiểu", "ty": "mc", "p": "Việc chia sẻ một thư mục trên máy tính với quyền đọc cho một hoặc một nhóm người dùng trên các máy tính khác trong cùng mạng LAN có các thao tác sau:<br>1. Thiết lập quyền đọc cho người dùng.<br>2. Tìm và chọn thư mục cần chia sẻ trên máy tính.<br>3. Mở ứng dụng quản lí tệp.<br>4. Chọn tên một hoặc nhóm người dùng cần được chia sẻ. Phương án nào sau đây nêu đúng thứ tự thực hiện các thao tác trên?", "o": ["(3), (2), (4), (1).", "(3), (1), (2), (4).", "(1), (2), (3), (4).", "(1), (4), (2), (3)."], "a": 0, "e": "Muốn chia sẻ thư mục, trước hết cần mở ứng dụng quản lí tệp, sau đó<br>tìm và chọn thư mục cần chia sẻ, tiếp theo chọn người hoặc nhóm người dùng được<br>chia sẻ, cuối cùng thiết lập quyền đọc. Do đó thứ tự đúng là (3), (2), (4), (1).", "h": "Nhớ thứ tự đơn vị và các bước chia sẻ tài nguyên: mở trình quản lí tệp → chọn → chọn người → đặt quyền.", "s": "Đề chính thức 2026"}, {"c": "SGK-K10B-01", "t": "K10B", "m": "Nhận biết", "ty": "mc", "p": "Mạng LAN là mạng như thế nào?", "o": ["Mạng nối các máy ở gần nhau, ví dụ một trường học", "Chỉ là Internet", "Mạng điện thoại bàn", "Mạng nối nhiều quốc gia"], "a": 0, "e": "LAN là mạng cục bộ, phạm vi nhỏ: phòng máy, toà nhà, trường học.", "h": "LAN = Local Area Network.", "s": "Tin 10 · Bài 8. Mạng máy tính trong cuộc sống hiện đại"}, {"c": "SGK-K10B-02", "t": "K10B", "m": "Thông hiểu", "ty": "mc", "p": "Internet vạn vật (IoT) là gì?", "o": ["Các đồ vật như camera, cảm biến được nối Internet để trao đổi dữ liệu", "Một mạng xã hội", "Một trang web bán hàng", "Một loại máy tính"], "a": 0, "e": "IoT nối đồ vật thường ngày vào Internet để đo, báo, điều khiển tự động.", "h": "\"Vạn vật\" là mọi đồ vật.", "s": "Tin 10 · Bài 8. Mạng máy tính trong cuộc sống hiện đại"}, {"c": "SGK-K10B-03", "t": "K10B", "m": "Thông hiểu", "ty": "mc", "p": "Dịch vụ nào là điện toán đám mây?", "o": ["In tài liệu ra giấy", "Lưu tệp trên Google Drive", "Lưu tệp trên USB", "Ghi đĩa CD"], "a": 1, "e": "Đám mây là dùng máy chủ ở xa qua Internet để lưu trữ, xử lí.", "h": "Tệp không nằm trong máy của em.", "s": "Tin 10 · Bài 8. Mạng máy tính trong cuộc sống hiện đại"}, {"c": "SGK-K10B-07", "t": "K10B", "m": "Nhận biết", "ty": "mc", "p": "Để tìm tài liệu trên Internet, em dùng gì?", "o": ["Máy tìm kiếm như Google", "Phần mềm soạn thảo", "Máy in", "Bàn phím"], "a": 0, "e": "Máy tìm kiếm giúp tìm trang web theo từ khoá.", "h": "Gõ từ khoá vào đâu?", "s": "Tin 10 · Bài 10. Thực hành khai thác tài nguyên trên Internet"}, {"c": "SGK-K10B-08", "t": "K10B", "m": "Thông hiểu", "ty": "mc", "p": "Tìm kiếm \"Hữu Nghị 80\" trong dấu ngoặc kép có tác dụng gì?", "o": ["Tìm đúng cụm từ đó", "Tìm tất cả trang có số 80", "Chỉ tìm hình ảnh", "Không có tác dụng"], "a": 0, "e": "Dấu ngoặc kép yêu cầu kết quả chứa đúng cụm từ, đúng thứ tự.", "h": "Dấu \" \" giữ cụm từ đi liền nhau.", "s": "Tin 10 · Bài 10. Thực hành khai thác tài nguyên trên Internet"}, {"c": "SGK-K11C-01", "t": "K11C", "m": "Nhận biết", "ty": "mc", "p": "Google Drive, OneDrive là dịch vụ gì?", "o": ["Lưu trữ tệp trực tuyến (đám mây)", "Hệ điều hành", "Mạng xã hội", "Trò chơi"], "a": 0, "e": "Tệp lưu trên máy chủ, mở được từ nhiều thiết bị và chia sẻ cho người khác.", "h": "Lưu trên mây.", "s": "Tin 11 · Bài 6. Lưu trữ và chia sẻ tệp tin trên Internet"}, {"c": "SGK-K11C-02", "t": "K11C", "m": "Thông hiểu", "ty": "mc", "p": "Muốn bạn chỉ xem được tài liệu mà không sửa, em cấp quyền gì?", "o": ["Người chỉnh sửa (Editor)", "Không cấp quyền", "Người xem (Viewer)", "Chủ sở hữu"], "a": 2, "e": "Quyền xem chỉ cho đọc; quyền chỉnh sửa cho phép sửa nội dung.", "h": "Chỉ xem.", "s": "Tin 11 · Bài 6. Lưu trữ và chia sẻ tệp tin trên Internet"}, {"c": "SGK-K11C-03", "t": "K11C", "m": "Vận dụng", "ty": "mc", "p": "Lớp em làm chung một bài thuyết trình. Cách nào hợp lí?", "o": ["Chỉ một bạn làm", "Mỗi bạn làm một tệp rồi gửi qua lại nhiều lần", "In ra giấy rồi sửa", "Tạo tệp trên đám mây, chia sẻ quyền chỉnh sửa cho cả nhóm"], "a": 3, "e": "Làm chung trên đám mây giúp mọi người cùng sửa một bản, không lẫn phiên bản.", "h": "Một tệp, nhiều người cùng sửa.", "s": "Tin 11 · Bài 6. Lưu trữ và chia sẻ tệp tin trên Internet"}, {"c": "SGK-K11C-04", "t": "K11C", "m": "Thông hiểu", "ty": "mc", "p": "Muốn tìm tệp PDF về \"an toàn mạng\", em gõ gì vào Google?", "o": ["filetype an toàn", "an toàn mạng pdf.exe", "pdf pdf pdf", "an toàn mạng filetype:pdf"], "a": 3, "e": "filetype:pdf lọc kết quả là tệp PDF.", "h": "Lọc theo loại tệp.", "s": "Tin 11 · Bài 7. Thực hành tìm kiếm thông tin trên Internet"}, {"c": "SGK-K11C-05", "t": "K11C", "m": "Thông hiểu", "ty": "mc", "p": "Nguồn nào đáng tin hơn khi tìm thông tin về tuyển sinh?", "o": ["Bình luận ẩn danh", "Tin nhắn chuyển tiếp không rõ nguồn", "Trang web chính thức của Bộ GD&ĐT hoặc trường đại học", "Video chế"], "a": 2, "e": "Ưu tiên trang chính thức (.gov.vn, .edu.vn) và đối chiếu nhiều nguồn.", "h": "Tìm trang của cơ quan chính thức.", "s": "Tin 11 · Bài 7. Thực hành tìm kiếm thông tin trên Internet"}, {"c": "SGK-K11C-06", "t": "K11C", "m": "Nhận biết", "ty": "mc", "p": "Trong thư điện tử, ô BCC dùng để làm gì?", "o": ["Đính kèm tệp", "Gửi cho người nhận mà những người khác không thấy địa chỉ của họ", "Xoá thư", "Đặt tiêu đề"], "a": 1, "e": "CC: người khác thấy địa chỉ. BCC: gửi ẩn, người khác không thấy.", "h": "B là \"blind\" (ẩn).", "s": "Tin 11 · Bài 8. Thực hành nâng cao sử dụng thư điện tử và mạng xã hội"}, {"c": "SGK-K11C-08", "t": "K11C", "m": "Thông hiểu", "ty": "mc", "p": "Chế độ \"Bạn bè\" khi đăng bài trên mạng xã hội nghĩa là?", "o": ["Ai cũng thấy", "Chỉ người trong danh sách bạn bè thấy bài", "Bài bị xoá", "Chỉ mình em thấy"], "a": 1, "e": "Chọn đúng người xem giúp bảo vệ quyền riêng tư.", "h": "Phạm vi người xem.", "s": "Tin 11 · Bài 8. Thực hành nâng cao sử dụng thư điện tử và mạng xã hội"}, {"c": "SGK-K11C-11", "t": "K11C", "m": "Thông hiểu", "ty": "mc", "p": "Người lạ trên mạng xin ảnh riêng tư và hẹn gặp. Em nên làm gì?", "o": ["Từ chối, chặn tài khoản và báo bố mẹ, thầy cô", "Đi gặp một mình", "Giữ bí mật với mọi người", "Gửi ảnh cho vui"], "a": 0, "e": "Không gửi thông tin, ảnh riêng tư; báo người lớn tin cậy.", "h": "An toàn là trên hết.", "s": "Tin 11 · Bài 9. Giao tiếp an toàn trên Internet"}, {"c": "AI20-DE03-P1-C20", "t": "MT", "m": "Nhận biết", "ty": "mc", "p": "Thư mục tài liệu chỉ cho học sinh đọc và tải về. Quyền nào phù hợp nhất?", "o": ["Write", "Read", "Full Control", "Quyền thay đổi chủ sở hữu"], "a": 1, "e": "Quyền đọc đáp ứng yêu cầu mà không cho sửa nội dung.", "h": "Kiểm tra thiết lập chia sẻ và quyền (Read, Write) của thư mục, máy in.", "s": "Đề luyện AI soạn · Đề 03"}, {"c": "AI20-DE04-P1-C08", "t": "MT", "m": "Nhận biết", "ty": "mc", "p": "Hai máy trong cùng LAN không thể chia sẻ tệp dù vẫn truy cập Internet. Nên kiểm tra điều gì liên quan trực tiếp nhất?", "o": ["Phông chữ mặc định", "Độ sáng màn hình", "Thiết lập chia sẻ và quyền truy cập thư mục", "Mức âm lượng loa"], "a": 2, "e": "Kết nối Internet không đồng nghĩa đã bật chia sẻ tệp đúng quyền.", "h": "Kiểm tra thiết lập chia sẻ và quyền (Read, Write) của thư mục, máy in.", "s": "Đề luyện AI soạn · Đề 04"}, {"c": "AI20-DE05-P1-C19", "t": "MT", "m": "Nhận biết", "ty": "mc", "p": "Trước khi chia sẻ máy in qua mạng, thao tác nào là phù hợp?", "o": ["Cài đặt máy in và bật chia sẻ với quyền phù hợp", "Công khai mật khẩu quản trị cho cả lớp", "Xóa trình điều khiển máy in", "Tắt mọi biện pháp bảo vệ vĩnh viễn"], "a": 0, "e": "Máy in cần được cài đặt và cấu hình chia sẻ.", "h": "Kiểm tra thiết lập chia sẻ và quyền (Read, Write) của thư mục, máy in.", "s": "Đề luyện AI soạn · Đề 05"}];
+const MAN=[{"c": "TL3-1", "ty": "mc", "p": "Cả nhóm cùng viết một bài thuyết trình trên ổ đĩa trực tuyến. Cách chia sẻ nào phù hợp nhất?", "o": ["Gửi tệp qua thư cho từng bạn, mỗi người sửa một bản rồi ghép lại", "Chia sẻ một tệp và cấp cho các bạn quyền chỉnh sửa", "Chia sẻ tệp với quyền chỉ xem cho tất cả", "Chụp ảnh từng trang gửi cho các bạn"], "a": 1, "e": "Làm việc nhóm cùng lúc cần cả nhóm cùng sửa <b>một tệp</b>, nên cấp quyền <b>chỉnh sửa</b>. Quyền chỉ xem không cho sửa; gửi nhiều bản rất dễ lẫn phiên bản. Xem hình 2.1."}, {"c": "TL3-2", "ty": "mc", "p": "Cô giáo chỉ cần đọc bài và góp ý bằng bình luận, không được đổi nội dung. Nên cấp cho cô quyền nào?", "o": ["Chỉnh sửa", "Nhận xét", "Chủ sở hữu", "Không cấp quyền nào"], "a": 1, "e": "Quyền <b>nhận xét</b> cho phép xem và bình luận nhưng không sửa nội dung, đúng với yêu cầu “đọc và góp ý”. Xem hình 2.1."}, {"c": "TL3-3", "ty": "mc", "p": "Em muốn tìm đúng cụm “bảo mật thông tin”, không muốn máy tìm kiếm tách từng từ. Em nên gõ thế nào?", "o": ["bảo mật thông tin", "\"bảo mật thông tin\"", "bảo - mật - thông - tin", "site:bảo mật thông tin"], "a": 1, "e": "Đặt cụm từ trong <b>dấu ngoặc kép</b> để tìm đúng cụm nguyên văn. Xem hình 2.2."}, {"c": "TL3-4", "ty": "mc", "p": "Em tìm thông tin về ngôn ngữ lập trình Python nhưng kết quả lẫn nhiều trang nói về loài rắn. Cách nào giúp loại bớt các trang đó?", "o": ["python rắn", "python -rắn", "\"python rắn\"", "filetype:rắn python"], "a": 1, "e": "Dấu <b>trừ</b> đặt ngay trước từ cần loại: python -rắn. Xem hình 2.2."}, {"c": "TL3-5", "ty": "mc", "p": "Cô giáo gửi thông báo cho cả lớp nhưng không muốn các bạn thấy địa chỉ thư của nhau. Cô nên đặt địa chỉ các bạn vào ô nào?", "o": ["To", "Cc", "Bcc", "Tiêu đề"], "a": 2, "e": "<b>Bcc</b> (bản sao kín): người nhận không thấy địa chỉ của những người khác. Ở ô Cc thì ai cũng thấy. Xem hình 2.3."}, {"c": "TL3-6", "ty": "mc", "p": "Nhà trường lưu sổ điểm trên ổ cứng của một máy tính duy nhất. Theo quy tắc sao lưu 3-2-1, việc nào nên làm thêm?", "o": ["Xoá bớt tệp cũ", "Lưu thêm bản sao trên thiết bị khác và một bản ở nơi khác (ví dụ lưu trực tuyến)", "Đổi tên thư mục", "Chỉ cần đặt mật khẩu cho máy"], "a": 1, "e": "Quy tắc 3-2-1: có <b>3</b> bản, trên <b>2</b> loại thiết bị, <b>1</b> bản ở <b>nơi khác</b>. Mật khẩu bảo vệ truy cập nhưng không thay được bản sao lưu."}];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function wrapText(s,max){const w=s.split(' ');const out=[];let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>max){if(cur)out.push(cur);cur=x}else cur=(cur+' '+x).trim()});if(cur)out.push(cur);return out}
+
+
+/* 1. MIND MAP */
+const BR=[{"id": "b1", "t": "Lưu trữ trực tuyến", "c": "#1f9d63", "bg": "#e3f6ec", "items": ["Ổ đĩa trực tuyến: Google Drive, OneDrive", "Dữ liệu lưu trên máy chủ Internet", "Truy cập từ nhiều thiết bị", "Đồng bộ tự động khi có mạng", "Cần Internet, phụ thuộc nhà cung cấp", "Điện toán đám mây"], "more": ["<b>Ổ đĩa trực tuyến</b> (Google Drive, OneDrive, Dropbox…) lưu tệp trên <b>máy chủ ở Internet</b>, khác với ổ cứng trong máy của em.", "Ưu điểm: <b>truy cập từ nhiều thiết bị</b> ở bất cứ đâu có Internet, tệp được <b>đồng bộ</b>, dễ chia sẻ và làm việc nhóm.", "Nhược điểm: cần <b>Internet</b> để truy cập, phụ thuộc nhà cung cấp, có nguy cơ lộ dữ liệu nếu tài khoản bị chiếm.", "<b>Điện toán đám mây</b>: dùng tài nguyên (lưu trữ, phần mềm) do nhà cung cấp cho thuê qua Internet thay vì tự mua và cài trên máy. Google Drive, OneDrive là ví dụ."]}, {"id": "b2", "t": "Chia sẻ và phân quyền", "c": "#2f6fe0", "bg": "#e7efff", "items": ["Quyền xem: chỉ đọc, không sửa", "Quyền nhận xét: xem và góp ý", "Quyền chỉnh sửa: xem và sửa", "Chia sẻ bằng email hoặc liên kết", "Cấp quyền tối thiểu cần thiết", "Làm việc nhóm cùng lúc"], "more": ["Ba mức quyền thường gặp: <b>xem</b> (chỉ đọc, tải về), <b>nhận xét</b> (thêm bình luận, không sửa nội dung), <b>chỉnh sửa</b> (thay đổi nội dung).", "Nguyên tắc: <b>cấp quyền tối thiểu</b> đủ để làm việc. Thư mục tài liệu cho học sinh đọc và tải về thì cấp quyền <b>chỉ xem</b>.", "Làm chung một bài thuyết trình: chia sẻ cho các bạn quyền <b>chỉnh sửa</b> trên cùng một tệp, thay vì gửi từng bản qua lại rồi ghép.", "Chia sẻ thư mục trong mạng LAN cũng có quyền <b>đọc</b> hoặc <b>đọc và ghi</b>; hai máy trong LAN không chia sẻ được tệp thì kiểm tra cài đặt chia sẻ và tường lửa."]}, {"id": "b3", "t": "Tìm kiếm thông tin", "c": "#0f9aa0", "bg": "#e0f6f6", "items": ["Máy tìm kiếm: Google, Bing…", "Từ khoá ngắn gọn, đúng ý", "\"Cụm chính xác\" trong ngoặc kép", "Dấu trừ: loại kết quả không cần", "site: và filetype: thu hẹp kết quả", "Đánh giá độ tin cậy của nguồn"], "more": ["<b>Máy tìm kiếm</b> quét và lập chỉ mục các trang web; em nhập <b>từ khoá</b> để nhận danh sách kết quả.", "<b>\"Cụm chính xác\"</b> đặt trong dấu ngoặc kép: chỉ tìm đúng cụm từ nguyên văn, không tách từ. Ví dụ \"Hữu Nghị 80\".", "Dấu <b>trừ</b> loại kết quả chứa từ đó: python -rắn. <b>site:</b> tìm trong một trang web; <b>filetype:pdf</b> chỉ lấy tệp PDF.", "Không tin kết quả đầu tiên chỉ vì nó ở đầu: phân biệt <b>quảng cáo</b>, kiểm tra tác giả, ngày đăng, so sánh nhiều nguồn. Thông tin tuyển sinh thì tin <b>trang chính thức của trường, của Bộ</b>."]}, {"id": "b4", "t": "Thư điện tử", "c": "#7b5cd6", "bg": "#efeaff", "items": ["Địa chỉ: tên@tên-miền", "To: người nhận chính", "Cc: gửi bản sao, ai cũng thấy", "Bcc: gửi kín, không lộ địa chỉ", "Tệp đính kèm, tiêu đề rõ ràng", "Thư rác, thư lừa đảo"], "more": ["Địa chỉ thư điện tử có dạng <b>tên@tên-miền</b>. Thư được gửi qua máy chủ thư rồi về hộp thư của người nhận.", "<b>To</b>: người nhận chính. <b>Cc</b>: bản sao, mọi người đều thấy địa chỉ của nhau. <b>Bcc</b>: bản sao <b>kín</b>, người nhận không thấy địa chỉ của những người khác trong Bcc.", "Viết <b>tiêu đề</b> rõ ràng, nội dung lịch sự, ghi rõ tệp đính kèm; kiểm tra người nhận trước khi gửi.", "Thư lạ có tệp đính kèm hoặc đường liên kết, yêu cầu mật khẩu, tiền thì <b>không mở, không bấm</b>, báo thư rác/lừa đảo."]}, {"id": "b5", "t": "Mạng xã hội và giao tiếp", "c": "#e59a10", "bg": "#fff3dc", "items": ["Mạng xã hội: Facebook, Zalo, TikTok…", "Nhắn tin, gọi, họp trực tuyến", "Đồng bộ và không đồng bộ", "Chế độ hiển thị: công khai, bạn bè", "Bảo vệ tài khoản", "Tin nhắn lạ, mượn tiền gấp"], "more": ["<b>Mạng xã hội</b> cho phép kết nối, đăng bài, nhắn tin. Chọn <b>chế độ hiển thị</b> phù hợp: “Bạn bè” nghĩa là chỉ những người trong danh sách bạn bè xem được bài.", "Giao tiếp <b>đồng bộ</b> (gọi, họp trực tuyến, diễn ra cùng lúc) khác giao tiếp <b>không đồng bộ</b> (thư điện tử, để lại tin nhắn, trả lời sau).", "Bảo vệ tài khoản: mật khẩu mạnh, xác thực hai lớp, không chia sẻ mã OTP; không đăng thông tin riêng tư.", "Bạn nhắn mượn tiền gấp: có thể tài khoản bị chiếm, <b>gọi điện xác minh</b> trước khi chuyển tiền."]}, {"id": "b6", "t": "Tổ chức và sao lưu tệp", "c": "#d64f8f", "bg": "#fde8f2", "items": ["Thư mục phân cấp rõ ràng", "Đặt tên tệp có nghĩa, có ngày", "Sao lưu định kì", "Quy tắc 3-2-1", "Mạng LAN, thiết bị kết nối", "IoT: đồ vật nối Internet"], "more": ["Tổ chức tệp theo <b>thư mục phân cấp</b> (môn → lớp → bài), đặt tên <b>có nghĩa</b>, có ngày để dễ tìm lại.", "<b>Sao lưu</b> là tạo bản sao dự phòng ở nơi khác để khôi phục khi mất dữ liệu. Quy tắc 3-2-1: <b>3</b> bản, trên <b>2</b> loại thiết bị, <b>1</b> bản để ở nơi khác (ví dụ lưu trực tuyến).", "<b>Mạng LAN</b>: mạng cục bộ nối các thiết bị trong phạm vi nhỏ (nhà, trường). Máy tính, máy in và nhiều thiết bị số cùng kết nối mạng để chia sẻ.", "<b>Internet vạn vật (IoT)</b>: các đồ vật (camera, đồng hồ, bóng đèn…) có cảm biến, được kết nối Internet để thu thập và trao đổi dữ liệu."]}];
+
+(function mind(){const s=document.getElementById('mm');
+ const cx=550,cy=380;
+ const pos=[[180,130],[550,100],[920,130],[920,560],[550,640],[180,560]];
+ // links
+ BR.forEach((b,i)=>{const [x,y]=pos[i];el('path',{d:`M${cx} ${cy} Q ${(cx+x)/2} ${cy} ${x} ${y}`,fill:'none',stroke:b.c,'stroke-width':6,'stroke-linecap':'round',opacity:.55},s)});
+ // center
+ const g0=el('g',{},s);el('circle',{cx,cy,r:92,fill:'#1f3f8f'},g0);el('circle',{cx,cy,r:80,fill:'none',stroke:'#fff','stroke-opacity':.35,'stroke-width':2},g0);
+ el('text',{x:cx,y:cy-6,'text-anchor':'middle',fill:'#fff','font-size':27,'font-weight':800},g0,'LƯU TRỮ');el('text',{x:cx,y:cy+26,'text-anchor':'middle',fill:'#fff','font-size':27,'font-weight':800},g0,'TÌM KIẾM');
+ // little globe icon
+ BR.forEach((b,i)=>{const [x,y]=pos[i];const W=320,lineH=21;const n=b.items.length;const H=48+n*lineH+10;
+  const g=el('g',{class:'mm-node',tabindex:0,role:'button','aria-label':'Nhánh '+b.t},s);
+  const left=x-W/2,top=y-H/2;
+  el('rect',{x:left,y:top,width:W,height:H,rx:16,fill:b.bg,stroke:b.c,'stroke-width':2},g);
+  el('rect',{x:left,y:top,width:W,height:40,rx:16,fill:b.c},g);el('rect',{x:left,y:top+24,width:W,height:16,fill:b.c},g);
+  el('text',{x,y:top+27,'text-anchor':'middle',fill:'#fff','font-size':18,'font-weight':800},g,(i+1)+'. '+b.t);
+  b.items.forEach((t,k)=>{el('circle',{cx:left+18,cy:top+58+k*lineH-5,r:4,fill:b.c},g);el('text',{x:left+30,y:top+58+k*lineH,'font-size':14.5,fill:'#1c2340'},g,t)});
+  const go=()=>{const c=document.getElementById(b.id);c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')};
+  g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+ document.getElementById('branches').innerHTML=BR.map((b,i)=>`<div class="card branch" id="${b.id}" style="--c:${b.c}"><h3>${i+1}. ${b.t}</h3><ul>${b.more.map(m=>`<li>${m}</li>`).join('')}</ul></div>`).join('');
+})();
+
+
+
+/* ===== Tự xếp chu trình (mục 100, 02/01/2027) ===== */
+const XEP=(function(){
+ const $$=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+ const THEME=(document.querySelector('meta[name="xep-theme"]')||{}).content||'mang';
+ const ICT={may:'💻',mang:'🌐',luutru:'☁️',daoduc:'🛡️',ungdung:'🖥️',gqvd:'💡'};
+ const SEG=[[.5,1],[.75,.5],[.875,.25],[.9375,.125],[1,.0625]],BEAT=[2.2,1.6,1.1,.75,.5];
+ const TOT=(()=>{let s=0,p=0;SEG.forEach(x=>{s+=(x[0]-p)/x[1];p=x[0]});return s})();
+ function angleAt(u){let t=u*TOT,p=0;for(let i=0;i<SEG.length;i++){const d=(SEG[i][0]-p)/SEG[i][1];if(t<=d)return{a:p+(SEG[i][0]-p)*(t/d),seg:i};t-=d;p=SEG[i][0]}return{a:1,seg:4}}
+ const pts=n=>n===1?1:n===2?.5:n===3?.2:Math.round(.1*Math.pow(.85,n-4)*100)/100;
+ const fmt=x=>String(Math.round(x*100)/100).replace('.',',');
+ function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
+ const strip=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
+ const ICO=[[/dấu hiệu|đáng ngờ|cảnh giác/,'⚠️'],[/chia sẻ/,'📣'],[/trình duyệt|url|địa chỉ trang|web/,'🌐'],[/dns|tên miền|tra /,'🔎'],[/yêu cầu|gói tin|gửi gói/,'📨'],[/máy chủ|server/,'🗄️'],[/html|css|áp dụng|đọc tệp/,'🧩'],[/hiển thị|màn hình|hiện trên/,'🖥️'],[/tải .*lên|đăng tải/,'📤'],[/quyền|khoá|mật khẩu|otp/,'🔐'],[/liên kết|link/,'🔗'],[/mở tệp|xem tệp|mở/,'📂'],[/nhóm|cùng làm/,'👥'],[/lịch sử|phiên bản|khôi phục/,'🕘'],[/kiểm chứng|nguồn|đánh giá/,'🔍'],[/dừng|không bấm/,'✋'],[/báo cáo|báo /,'📣'],[/chặn|lưu bằng chứng/,'🚫'],[/chọn mẫu|giao diện|thiết kế/,'🎨'],[/xuất bản/,'🚀'],[/thư|mail|soạn/,'✉️'],[/mục tiêu|nhu cầu|xác định/,'🎯'],[/từ khoá|tìm kiếm|tìm /,'🔎'],[/cpu|xử lí|tính toán|thực hiện lệnh/,'⚙️'],[/ram|bộ nhớ|nạp/,'🧠'],[/hệ điều hành/,'🧭'],[/dữ liệu|csdl|sql|bảng|truy vấn/,'🗃️'],[/lưu đồ|so sánh|nếu |điều kiện|đúng hay sai|kết luận/,'⚖️'],[/kết quả|in ra|xuất|đầu ra/,'🏁'],[/học máy|huấn luyện|dự đoán|mô hình|ai /,'🤖'],[/nhập|nhận|đầu vào|bắt đầu|khởi động|bật/,'📥'],[/chỉnh sửa|sửa|lặp/,'🛠️'],[/ghép|xếp lại/,'🧷'],[/tin nhắn|tin giật gân|nhận tin/,'🔔'],[/tích|lưu/,'💾']];
+ function ico1(t){t=String(t||'').toLowerCase();for(const r of ICO)if(r[0].test(t))return r[1];return null}
+ function ico(a,b,c,i){return ico1(a)||ico1(b)||ico1(c)||['🔹','🔸','🔷','🔶'][i%4]}
+ function items(cfg){const nm={};cfg.nodes.forEach(n=>nm[n.id]=n);const cnt={};const L=cfg.steps.map((s,i)=>{const n=nm[s.n],t=n?(n.chip||n.t.replace(/\|/g,' ')):'',x=strip(s.x);cnt[t]=(cnt[t]||0)+1;return{i:i,t:t,sub:n&&n.s||'',x:x}});
+  L.forEach(o=>{const dup=!o.t||cnt[o.t]>1;const sn=o.x.split(/(?<=[.!?])\s/)[0];o.main=dup?(sn.length>88?sn.slice(0,85)+'…':sn):o.t;o.sub2=dup?'':o.sub;o.ic=ico(o.t,o.main,o.x,o.i)});return L}
+ /* phong cảnh theo chủ đề */
+ function rnd(seed){let x=seed;return()=>{x=(x*9301+49297)%233280;return x/233280}}
+ function stars(n,seed,col){const r=rnd(seed);let o='';for(let i=0;i<n;i++)o+='<circle class="xp-tw" cx="'+(r()*400).toFixed(0)+'" cy="'+(r()*800).toFixed(0)+'" r="'+(.6+r()*1.4).toFixed(1)+'" fill="'+col+'" style="animation-delay:'+(r()*3).toFixed(1)+'s"/>';return o}
+ const bg=(id,a,b)=>'<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="400" height="800" fill="url(#'+id+')"/>';
+ const SC={
+  mang:()=>{const P=[[60,120],[150,70],[260,110],[340,60],[90,260],[320,240],[40,420],[370,400],[120,560],[300,600],[200,700],[60,720],[350,730]];let ln='';[[0,1],[1,2],[2,3],[0,4],[2,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,10],[8,11],[9,12],[4,5]].forEach(([a,b])=>{ln+='<line class="xp-dash" x1="'+P[a][0]+'" y1="'+P[a][1]+'" x2="'+P[b][0]+'" y2="'+P[b][1]+'" stroke="#4aa8ff" stroke-opacity=".55" stroke-width="1.4"/>'});
+   return bg('xg1','#071a45','#0a0f2c')+stars(50,3,'#bfe0ff')+ln+P.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#0a0f2c" stroke="#6cc1ff" stroke-width="2"/>').join('')+'<g transform="translate(200 400)"><g class="xp-fl"><circle r="120" fill="#0d2f6b" stroke="#4aa8ff" stroke-width="2.5" fill-opacity=".55"/><ellipse rx="120" ry="44" fill="none" stroke="#4aa8ff" stroke-opacity=".6" stroke-width="1.5"/><ellipse rx="60" ry="120" fill="none" stroke="#4aa8ff" stroke-opacity=".6" stroke-width="1.5"/><line x1="-120" x2="120" stroke="#4aa8ff" stroke-opacity=".6"/><line y1="-120" y2="120" stroke="#4aa8ff" stroke-opacity=".6"/></g></g>'},
+  luutru:()=>bg('xg2','#1d1650','#0a2a44')+stars(40,7,'#e0d4ff')+'<g transform="translate(200 330)"><g class="xp-fl"><path d="M-110 50 a55 55 0 0 1 20 -105 a80 80 0 0 1 150 -20 a60 60 0 0 1 40 125 z" fill="#3b3a8f" fill-opacity=".65" stroke="#a99bff" stroke-width="2.5"/><path d="M0 20 v-70 m-22 22 l22 -22 l22 22" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>'+[[70,560],[170,620],[290,570],[340,690],[90,700]].map((p,i)=>'<g transform="translate('+p[0]+' '+p[1]+')"><g class="xp-fl" style="animation-delay:'+i*.7+'s"><path d="M0 8 h18 l6 6 h30 v34 h-54z" fill="#f0b63a" fill-opacity=".55" stroke="#ffd777" stroke-width="2"/></g></g>').join('')+'<g transform="translate(300 130)"><g class="xp-fl"><circle r="26" fill="none" stroke="#6cd9ff" stroke-width="4"/><line x1="19" y1="19" x2="44" y2="44" stroke="#6cd9ff" stroke-width="6" stroke-linecap="round"/></g></g>',
+  daoduc:()=>bg('xg3','#062b3a','#0b1833')+stars(40,11,'#c9fff0')+'<g transform="translate(200 330)"><g class="xp-fl"><path d="M0 -130 L105 -90 V10 C105 80 55 120 0 145 C-55 120 -105 80 -105 10 V-90 Z" fill="#0f5a5c" fill-opacity=".6" stroke="#46e0c0" stroke-width="3"/><path d="M-42 5 l30 32 l58 -70" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(95 610)"><g class="xp-fl" style="animation-delay:1s" stroke="#ffd777" stroke-width="3" fill="none" stroke-linecap="round"><line y1="-50" y2="40"/><line x1="-50" x2="50" y1="-35" y2="-35"/><path d="M-50 -35 l-20 50 h40 z M50 -35 l-20 50 h40 z"/><line x1="-25" x2="25" y1="40" y2="40"/></g></g><g transform="translate(310 650)"><g class="xp-fl" style="animation-delay:.5s"><rect x="-24" y="-8" width="48" height="38" rx="6" fill="none" stroke="#46e0c0" stroke-width="3"/><path d="M-14 -8 v-14 a14 14 0 0 1 28 0 v14" fill="none" stroke="#46e0c0" stroke-width="3"/></g></g>',
+  ungdung:()=>bg('xg4','#1a1247','#2b0f3a')+stars(40,17,'#ffd9f0')+'<g transform="translate(200 300)"><g class="xp-fl"><rect x="-130" y="-90" width="260" height="190" rx="14" fill="#2a2470" fill-opacity=".7" stroke="#ff8fd0" stroke-width="2.5"/><line x1="-130" x2="130" y1="-55" y2="-55" stroke="#ff8fd0" stroke-width="2"/><circle cx="-108" cy="-72" r="5" fill="#ff8fd0"/><circle cx="-90" cy="-72" r="5" fill="#ffd777"/><circle cx="-72" cy="-72" r="5" fill="#6cd9ff"/><text x="0" y="45" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="60" font-weight="800" fill="#fff" fill-opacity=".9">&lt;/&gt;</text></g></g>'+[['#ff8fd0',70,560],['#ffd777',150,640],['#6cd9ff',250,580],['#8dffb0',330,680]].map((c,i)=>'<g class="xp-fl" style="animation-delay:'+i*.6+'s"><circle cx="'+c[1]+'" cy="'+c[2]+'" r="22" fill="'+c[0]+'" fill-opacity=".55" stroke="'+c[0]+'" stroke-width="2.5"/></g>').join(''),
+  may:()=>{let tr='';const r=rnd(5);for(let i=0;i<14;i++){const y=60+i*52,x=(r()*300+20)|0;tr+='<polyline class="xp-dash" fill="none" stroke="#3ddc97" stroke-opacity=".5" stroke-width="1.6" points="0,'+y+' '+x+','+y+' '+(x+40)+','+(y+26)+' 400,'+(y+26)+'"/>'}
+   return bg('xg5','#04211e','#08132b')+stars(30,21,'#b8ffe4')+tr+'<g transform="translate(200 390)"><g class="xp-fl"><rect x="-95" y="-95" width="190" height="190" rx="18" fill="#0b3a3a" fill-opacity=".75" stroke="#3ddc97" stroke-width="3"/><rect x="-50" y="-50" width="100" height="100" rx="10" fill="none" stroke="#7dffc6" stroke-width="2.5"/><text y="12" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="34" font-weight="800" fill="#d9fff0">CPU</text>'+[-60,-20,20,60].map(v=>'<line x1="'+v+'" x2="'+v+'" y1="-95" y2="-120" stroke="#3ddc97" stroke-width="3"/><line x1="'+v+'" x2="'+v+'" y1="95" y2="120" stroke="#3ddc97" stroke-width="3"/><line y1="'+v+'" y2="'+v+'" x1="-95" x2="-120" stroke="#3ddc97" stroke-width="3"/><line y1="'+v+'" y2="'+v+'" x1="95" x2="120" stroke="#3ddc97" stroke-width="3"/>').join('')+'</g></g>'},
+  gqvd:()=>bg('xg6','#2a1a05','#1a0d2e')+stars(35,31,'#ffe9b0')+'<g transform="translate(200 300)"><g class="xp-fl"><path d="M0 -120 a70 70 0 0 1 40 128 v30 h-80 v-30 a70 70 0 0 1 40 -128z" fill="#7a5a10" fill-opacity=".6" stroke="#ffd777" stroke-width="3"/><line x1="-28" x2="28" y1="60" y2="60" stroke="#ffd777" stroke-width="4"/><line x1="-20" x2="20" y1="78" y2="78" stroke="#ffd777" stroke-width="4"/></g></g><g transform="translate(90 610)"><g class="xp-fl" style="animation-delay:.6s"><rect x="-40" y="-20" width="80" height="40" rx="8" fill="none" stroke="#ff9f6b" stroke-width="3"/></g></g><g transform="translate(210 640)"><g class="xp-fl" style="animation-delay:1.1s"><polygon points="0,-34 50,0 0,34 -50,0" fill="none" stroke="#ff9f6b" stroke-width="3"/></g></g><g transform="translate(320 610)"><g class="xp-fl" style="animation-delay:.2s"><rect x="-40" y="-20" width="80" height="40" rx="20" fill="none" stroke="#ff9f6b" stroke-width="3"/></g></g><line class="xp-dash" x1="130" y1="610" x2="160" y2="640" stroke="#ffd777" stroke-width="2"/><line class="xp-dash" x1="260" y1="640" x2="280" y2="610" stroke="#ffd777" stroke-width="2"/>'};
+ /* trạng thái chung */
+ let ov,scene,task,cv,cx,stepsEl,msgEl,titleEl,icoEl,chkB,rstB;
+ let cur=null,info=null,infoP=null,localCC={},vong=1;
+ function loadInfo(force){if(infoP&&!force)return infoP;infoP=(window.otCCInfo?otCCInfo():Promise.resolve(null)).then(r=>{if(r&&r.ok){info=r;vong=+r.vong||1}return r}).catch(()=>null);return infoP}
+ function ccOf(id){return (info&&info.cc&&info.cc[id])||localCC[id]||null}
+ function build(){if(ov)return;ov=$$('div','xp-ov');ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML='<svg class="xp-scene" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 800" aria-hidden="true"></svg><div class="xp-vig"></div><div class="xp-wrap"><div class="xp-top"><span>Chế độ tập trung</span><button type="button" data-x="out">✕ Thoát</button></div><div class="xp-task"><canvas></canvas><h2><span class="xp-ico"></span><span class="xp-title"></span></h2><p>Bấm các bước theo đúng thứ tự. Bấm lại một bước để bỏ chọn. Đồng hồ chỉ để nhắc nhở, hết vòng không bị trừ điểm.</p><div class="xp-steps"></div><div class="xp-row"><button type="button" class="xp-b pr" data-x="chk">Kiểm tra</button><button type="button" class="xp-b" data-x="rst">Làm lại từ đầu</button><button type="button" class="xp-b" data-x="skip" hidden style="border-style:dashed">⏭ Bỏ qua (thầy cô)</button></div></div><div class="xp-msg"></div></div>';
+  document.body.appendChild(ov);scene=ov.querySelector('.xp-scene');task=ov.querySelector('.xp-task');cv=task.querySelector('canvas');cx=cv.getContext('2d');stepsEl=ov.querySelector('.xp-steps');msgEl=ov.querySelector('.xp-msg');titleEl=ov.querySelector('.xp-title');icoEl=ov.querySelector('.xp-ico');
+  ov.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;const a=x.dataset.x;if(a==='out')close();else if(a==='chk')check();else if(a==='rst')newRound();else if(a==='skip')skip()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov&&!ov.hidden)close()})}
+ function shuffle(n){const a=[...Array(n).keys()];for(let t=0;t<20;t++){for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.some((v,i)=>v!==i))break}return a}
+ function stop(){cancelAnimationFrame(cur.raf);cur.t0=null;cur.hist=[];cx&&cx.clearRect(0,0,cv.width,cv.height)}
+ function size(){const r=task.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);return r}
+ function edge(a,W,H){const th=a*2*Math.PI,dx=Math.sin(th),dy=-Math.cos(th),t=Math.min(Math.abs(dx)>1e-6?(W/2-4)/Math.abs(dx):1e9,Math.abs(dy)>1e-6?(H/2-4)/Math.abs(dy):1e9);return[W/2+dx*t,H/2+dy*t]}
+ function paint(a){const r=size(),W=r.width,H=r.height;cx.clearRect(0,0,W,H);const [x,y]=edge(a,W,H),h=cur.hist;h.push([x,y]);if(h.length>46)h.shift();cx.lineCap='round';cx.lineJoin='round';
+  for(let i=1;i<h.length;i++){const k=i/h.length;cx.strokeStyle='hsla('+(38-18*(1-k))+',96%,50%,'+(k*.9)+')';cx.lineWidth=1+k*4;cx.shadowColor='rgba(255,170,30,.8)';cx.shadowBlur=6*k;cx.beginPath();cx.moveTo(h[i-1][0],h[i-1][1]);cx.lineTo(h[i][0],h[i][1]);cx.stroke()}
+  cx.shadowColor='rgba(255,190,60,1)';cx.shadowBlur=14;cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,4.6,0,7);cx.fill();cx.shadowBlur=0}
+ function frame(now){if(!cur)return;if(cur.t0==null)cur.t0=now;const u=Math.min(1,(now-cur.t0)/1000/cur.T),s=angleAt(u);
+  task.style.setProperty('--a',(s.a*360)+'deg');task.classList.toggle('late',s.a>=.75);task.style.setProperty('--bp',BEAT[s.seg]+'s');paint(s.a);
+  if(u>=1){cur.ended=true;msgEl.innerHTML='⏰ Hết một vòng. Đồng hồ chỉ để nhắc nhở: em vẫn làm tiếp và vẫn được điểm nếu đúng hoàn toàn.';return}
+  cur.raf=requestAnimationFrame(frame)}
+ function start(){if(cur.t0==null&&!cur.ended){cur.startAt=performance.now();task.classList.add('beat');cur.raf=requestAnimationFrame(frame)}}
+ function render(res){stepsEl.innerHTML='';cur.order.forEach((ix,k)=>{const o=cur.items[ix],b=$$('button','xp-st');b.type='button';const idx=cur.pick.indexOf(ix);if(idx>=0)b.classList.add('p');
+   b.innerHTML='<span class="n">'+(idx>=0?idx+1:'')+'</span><span class="i">'+o.ic+'</span><span>'+o.main+(o.sub2?'<small>'+o.sub2+'</small>':'')+'</span>';
+   b.style.setProperty('--oh',(k*53+30)%360);
+   const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','xp-orb');sv.innerHTML='<rect class="t" pathLength="100" x="1" y="1" rx="12"/><rect class="h" pathLength="100" x="1" y="1" rx="12"/>';b.appendChild(sv);
+   if(res&&idx>=0)b.classList.add(cur.pick[idx]===idx?'ok':'bad');
+   b.onclick=()=>{if(res||cur.done)return;if(idx>=0)cur.pick.splice(idx,1);else cur.pick.push(ix);start();render()};stepsEl.appendChild(b);
+   const w=b.offsetWidth,h=b.offsetHeight;sv.querySelectorAll('rect').forEach(q=>{q.setAttribute('width',w-2);q.setAttribute('height',h-2)});sv.style.setProperty('--od',(1.6+(w+h)/260).toFixed(2)+'s')})}
+ function newRound(){stop();cur.ended=false;cur.done=false;cur.pick=[];cur.order=shuffle(cur.items.length);cur.T=Math.max(15,(12+5*cur.items.length)*vong);task.classList.remove('done','late','beat');task.style.setProperty('--a','0deg');render();
+  const c=ccOf(cur.id);msgEl.innerHTML=(c?'Em đã xếp đúng <b>'+c.ok+'</b> lần, điểm chu trình này: <b>'+fmt(c.diem||0)+'/3</b>. ':'')+'Bấm bước đầu tiên để bắt đầu, đồng hồ chạy ngay.'+(isStaff()?'<br><span style="color:#8a5a00">Tài khoản thầy cô: làm thử không ghi điểm, có nút Bỏ qua.</span>':window.otInfo&&otInfo().sess?'':'<br><span style="color:#8a5a00">Em chưa đăng nhập trong game nên điểm chưa được lưu.</span>')}
+ const isStaff=()=>!!(window.otInfo&&otInfo().staff);
+ function skip(){if(!cur||!isStaff())return;stop();task.classList.remove('beat','late');cur.done=true;cur.pick=cur.items.map((o,i)=>i);render(true);task.classList.add('done');task.style.removeProperty('--a');msgEl.innerHTML='⏭ Thầy cô đã bỏ qua: đây là thứ tự đúng. <b>Không ghi điểm</b> cho tài khoản thầy cô.'}
+ function check(){if(cur.done)return;if(cur.pick.length<cur.items.length){msgEl.textContent='Em chưa xếp đủ '+cur.items.length+' bước.';return}
+  const good=cur.pick.every((v,i)=>v===i),sec=Math.round((performance.now()-(cur.startAt||performance.now()))/1000),rel=Math.min(2,sec/cur.T);stop();render(true);task.classList.remove('beat');
+  if(good){cur.done=true;task.classList.add('done');task.style.removeProperty('--a');msgEl.textContent='Đang ghi điểm…'}
+  else msgEl.innerHTML='❌ Chưa đúng hoàn toàn (ô đỏ là chưa đúng vị trí). Làm sai không bị trừ điểm. Bấm “Làm lại từ đầu”.';
+  const logged=window.otInfo&&otInfo().sess&&!isStaff();const fin=(r)=>{let add,rec;if(r&&r.ok&&r.cc){rec=r.cc;add=r.pts||0;if(info){info.cc=info.cc||{};info.cc[cur.id]=rec}if(r.vong)vong=+r.vong||vong}else{const c=localCC[cur.id]||(localCC[cur.id]={ok:0,sai:0,diem:0});if(good){c.ok++;add=Math.max(0,Math.min(pts(c.ok),3-c.diem));c.diem=Math.round((c.diem+add)*100)/100}else c.sai++;rec=c;add=add||0}
+   if(good)msgEl.innerHTML='✅ <b>Đúng hoàn toàn.</b> Lần đúng thứ '+rec.ok+': +'+fmt(add)+' điểm. Tổng chu trình này: <b>'+fmt(rec.diem||0)+'/3</b>.'+(logged?'':isStaff()?'<br><span style="color:#8a5a00">Tài khoản thầy cô: không ghi điểm.</span>':'<br><span style="color:#8a5a00">Chưa đăng nhập trong game nên điểm chưa được lưu lên hệ thống.</span>')+'<br>Làm lại để ôn thêm, nhưng mỗi lần đúng sau được ít điểm hơn.';
+   if(cur.btn)badge(cur.cfg,cur.btn)};
+  if(logged&&window.otCC)otCC(cur.id,cur.title,good,sec,rel).then(fin).catch(()=>fin(null));else fin(null)}
+ function open(cfg,btn){build();const id=THEME+':'+hash(cfg.aria||'');const its=items(cfg);cur={cfg:cfg,btn:btn,id:id,title:cfg.aria||'Chu trình',items:its,pick:[],order:[],hist:[],raf:0,t0:null,ended:false,done:false,T:40};
+  scene.innerHTML=(SC[THEME]||SC.mang)();icoEl.textContent=ICT[THEME]||'🌐';titleEl.textContent='Xếp đúng: '+(cfg.aria||'').replace(/^Chu trình\s*/i,'');
+  ov.hidden=false;ov.querySelector('[data-x=skip]').hidden=!isStaff();document.body.style.overflow='hidden';ov.scrollTop=0;newRound();loadInfo(true).then(()=>{if(cur&&cur.id===id&&!cur.pick.length&&!cur.done){cur.T=Math.max(15,(12+5*its.length)*vong);const c=ccOf(id);if(c)msgEl.innerHTML='Em đã xếp đúng <b>'+c.ok+'</b> lần, điểm chu trình này: <b>'+fmt(c.diem||0)+'/3</b>. Bấm bước đầu tiên để bắt đầu.'}})}
+ function close(){if(cur)stop();ov.hidden=true;document.body.style.overflow='';if(cur&&cur.btn)badge(cur.cfg,cur.btn);cur=null}
+ function badge(cfg,btn){if(!btn)return;const id=THEME+':'+hash(cfg.aria||'');const up=()=>{const c=ccOf(id);btn.textContent='🧩 Tự xếp'+(c&&c.ok?' · '+fmt(c.diem||0)+'/3':'')};up();loadInfo().then(up)}
+ return {open:open,badge:badge,theme:THEME,_cur:()=>cur}})();
+
+/* ===== Flow: sơ đồ chu trình động dùng chung ===== */
+function Flow(root,cfg){
+ const NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+ root.classList.add('flow');root.innerHTML='';
+ const svg=el('svg',{viewBox:'0 0 '+cfg.w+' '+cfg.h,role:'img','aria-label':cfg.aria||'Sơ đồ chu trình'});root.appendChild(svg);
+ const defs=el('defs',{},svg);const mk=(id,c)=>{const m=el('marker',{id:id,viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:c},m)};
+ const uid='fl'+Math.random().toString(36).slice(2,6);mk(uid+'g','#b9c4de');mk(uid+'h','#e59a10');mk(uid+'d','#1f9d63');
+ const E={},N={};
+ cfg.edges.forEach(e=>{const d='M'+e.p.map(q=>q.join(' ')).join(' L');const g=el('g',{},svg);const p=el('path',{d:d,class:'fe','marker-end':'url(#'+uid+'g)'},g);E[e.id]={p:p,g:g,d:d};
+  if(e.l){const m=e.p[Math.floor((e.p.length-1)/2)],n=e.p[Math.floor((e.p.length-1)/2)+1],lx=(m[0]+n[0])/2,ly=(m[1]+n[1])/2;const t=el('text',{x:lx+(e.lx||0),y:ly+(e.ly||-7),class:'fl'},g);t.textContent=e.l}});
+ cfg.nodes.forEach(n=>{const g=el('g',{class:'fn',tabindex:'0',role:'button','aria-label':n.t},svg);
+  if(n.k==='d'){const cx=n.x+n.w/2,cy=n.y+n.h/2;el('polygon',{points:[[cx,n.y],[n.x+n.w,cy],[cx,n.y+n.h],[n.x,cy]].map(q=>q.join(',')).join(' ')},g)}else el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:n.k==='r'?n.h/2:12},g);
+  const lines=n.t.split('|'),cy0=n.y+n.h/2-(lines.length-1)*10+(n.s?-8:0);lines.forEach((ln,i)=>{const t=el('text',{x:n.x+n.w/2,y:cy0+i*20+6},g);t.textContent=ln});
+  if(n.s){const t=el('text',{x:n.x+n.w/2,y:n.y+n.h-13,class:'s'},g);t.textContent=n.s}
+  N[n.id]={g:g};g.addEventListener('click',()=>jump(n.id));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();jump(n.id)}})});
+ const pk=el('circle',{r:'9',class:'pk',cx:'-50',cy:'-50'},svg);
+ const where=document.createElement('div');where.className='where';root.appendChild(where);
+ const bar=document.createElement('div');bar.className='bar';bar.innerHTML='<i></i>';root.appendChild(bar);
+ const strip=document.createElement('div');strip.className='strip';root.appendChild(strip);
+ const vars=document.createElement('div');vars.className='vars';root.appendChild(vars);
+ const note=document.createElement('div');note.className='stepbox';note.style.minHeight='84px';root.appendChild(note);
+ const xtra=document.createElement('div');xtra.className='xtra';root.appendChild(xtra);
+ const ctl=document.createElement('div');ctl.className='stepper';ctl.innerHTML='<button class="btn" data-a="prev">◀ Lùi</button><button class="btn pr" data-a="next">Tiếp ▶</button><button class="btn" data-a="play">▶ Chạy</button><button class="btn" data-a="reset">↺ Làm lại</button><button class="btn xp-btn" data-a="xep">🧩 Tự xếp</button><label class="sp">Tốc độ <select data-a="spd"><option value="2600">Chậm</option><option value="1700" selected>Vừa</option><option value="900">Nhanh</option></select></label>';root.appendChild(ctl);
+ let S=cfg.steps,i=-1,timer=0,anim=0,spd=1700;
+ function buildStrip(){strip.innerHTML='';cfg.nodes.forEach(n=>{if(n.nochip)return;const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=n.chip||n.t.replace(/\|/g,' ');c.dataset.id=n.id;c.onclick=()=>jump(n.id);strip.appendChild(c)})}
+ buildStrip();
+ function clear(){Object.values(N).forEach(n=>n.g.classList.remove('on','done'));Object.values(E).forEach(e=>{e.p.classList.remove('hot','done');e.p.setAttribute('marker-end','url(#'+uid+'g)')});strip.querySelectorAll('.chip').forEach(c=>c.classList.remove('on','done'))}
+ function paint(k,animate){clear();cancelAnimationFrame(anim);pk.setAttribute('cx',-50);
+  for(let j=0;j<k;j++){const s=S[j];N[s.n]&&(N[s.n].g.classList.add('done'),strip.querySelector('[data-id="'+s.n+'"]')?.classList.add('done'));s.e&&E[s.e]&&(E[s.e].p.classList.add('done'),E[s.e].p.setAttribute('marker-end','url(#'+uid+'d)'))}
+  if(k<0||k>=S.length){where.innerHTML='Bấm <b>Tiếp</b> hoặc <b>Chạy</b> để bắt đầu.';note.innerHTML=cfg.intro||'';vars.innerHTML='';xtra.innerHTML='';bar.firstChild.style.width='0';return}
+  const s=S[k];const act=()=>{Object.values(N).forEach(n=>n.g.classList.remove('on'));strip.querySelectorAll('.chip.on').forEach(c=>c.classList.remove('on'));if(N[s.n]){N[s.n].g.classList.add('on');strip.querySelector('[data-id="'+s.n+'"]')?.classList.remove('done');strip.querySelector('[data-id="'+s.n+'"]')?.classList.add('on')}};
+  if(s.e&&E[s.e]){E[s.e].p.classList.add('hot');E[s.e].p.setAttribute('marker-end','url(#'+uid+'h)')}
+  const nm=cfg.nodes.filter(n=>n.id===s.n)[0];
+  where.innerHTML='Bước <b>'+(k+1)+'/'+S.length+'</b> · Đang ở: <b>'+(nm?(nm.chip||nm.t.replace(/\|/g,' ')):'')+'</b>';
+  bar.firstChild.style.width=((k+1)/S.length*100)+'%';
+  note.innerHTML=(s.h?'<h4>'+s.h+'</h4>':'')+s.x;
+  vars.innerHTML=s.v?Object.keys(s.v).map(q=>'<span'+(s.c&&s.c.indexOf(q)>=0?' class="ch"':'')+'>'+q+' = '+s.v[q]+'</span>').join(''):'';
+  xtra.innerHTML=s.html||'';
+  if(animate&&s.e&&E[s.e]&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const P=E[s.e].p,L=P.getTotalLength(),t0=performance.now(),dur=Math.min(900,spd*.5);
+   const fr=t=>{const u=Math.min(1,(t-t0)/dur),q=P.getPointAtLength(L*u);pk.setAttribute('cx',q.x);pk.setAttribute('cy',q.y);if(u<1)anim=requestAnimationFrame(fr);else{pk.setAttribute('cx',-50);act()}};anim=requestAnimationFrame(fr)}
+  else act()}
+ function go(k,animate){i=Math.max(-1,Math.min(S.length-1,k));paint(i,animate)}
+ function next(){if(i>=S.length-1){if(cfg.loop&&timer){go(0,true);return}stop();return}go(i+1,true)}
+ function stop(){clearInterval(timer);timer=0;ctl.querySelector('[data-a=play]').textContent='▶ Chạy'}
+ function play(){if(timer){stop();return}if(i>=S.length-1)go(-1);ctl.querySelector('[data-a=play]').textContent='⏸ Dừng';next();timer=setInterval(next,spd)}
+ function jump(id){stop();for(let j=0;j<S.length;j++)if(S[j].n===id){go(j,false);return}}
+ ctl.addEventListener('click',ev=>{const a=ev.target.dataset&&ev.target.dataset.a;if(!a||a==='spd')return;if(a==='next'){stop();next()}else if(a==='prev'){stop();go(i-1)}else if(a==='play')play();else if(a==='reset'){stop();go(-1)}else if(a==='xep'){stop();XEP.open(cfg,ev.target)}});
+ ctl.querySelector('[data-a=spd]').onchange=function(){spd=+this.value;if(timer){clearInterval(timer);timer=setInterval(next,spd)}};
+ paint(-1);
+ {const xb=ctl.querySelector('[data-a=xep]');if(typeof XEP==='undefined'||S.length>12||S.length<3)xb.style.display='none';else XEP.badge(cfg,xb)}
+ return {setSteps(s){stop();S=s;go(-1)},go:go,get i(){return i},get len(){return S.length}}}
+/* cấu hình khung 2 cột (vòng khép kín) dùng chung */
+const FC={l:[20],r:[320]},FW=220,FH=70,FY=[20,165,310];
+function fnode(id,col,row,t,s,k){return {id:id,x:FC[col][0],y:FY[row],w:FW,h:FH,t:t,s:s,k:k}}
+
+
+/* ---------- chu trình động ---------- */
+(function(){
+ const ND=(id,col,row,t,s,k)=>fnode(id,col,row,t,s,k);
+ const SH={w:560,h:400,loop:false,aria:'Chu trình chia sẻ tệp trên ổ đĩa trực tuyến',intro:'Từ lúc tải tệp lên đến khi cả nhóm cùng làm việc. Bấm Chạy để xem.',
+  nodes:[ND('up','l',0,'Tải tệp lên','ổ đĩa trực tuyến'),ND('qn','r',0,'Đặt quyền','xem / nhận xét / sửa'),ND('lk','r',1,'Gửi liên kết','hoặc mời bằng email'),ND('mo','l',1,'Bạn mở tệp','đúng quyền được cấp'),ND('cs','l',2,'Cùng làm việc','đồng bộ cho mọi người'),ND('vs','r',2,'Lịch sử phiên bản','khôi phục khi sửa nhầm')],
+  edges:[{id:'e1',p:[[240,55],[320,55]]},{id:'e2',p:[[430,90],[430,165]]},{id:'e3',p:[[320,200],[240,200]]},{id:'e4',p:[[130,235],[130,310]]},{id:'e5',p:[[240,345],[320,345]]}],
+  steps:[
+   {n:'up',x:'Em <b>tải tệp lên</b> ổ đĩa trực tuyến (Google Drive, OneDrive…). Tệp nằm trên máy chủ Internet, không chỉ trên máy em.'},
+   {n:'qn',e:'e1',x:'Chọn <b>quyền</b> cho người nhận: <b>xem</b> (chỉ đọc), <b>nhận xét</b> (góp ý), <b>chỉnh sửa</b> (sửa nội dung). Cấp quyền <b>tối thiểu</b> cần thiết.'},
+   {n:'lk',e:'e2',x:'Gửi <b>liên kết</b> hoặc mời trực tiếp qua địa chỉ thư điện tử.'},
+   {n:'mo',e:'e3',x:'Bạn nhận liên kết và mở tệp, làm được đúng những việc quyền cho phép.'},
+   {n:'cs',e:'e4',x:'Nhiều người cùng làm trên <b>một tệp</b>, thay đổi được <b>đồng bộ</b> ngay, không phải ghép nhiều bản.'},
+   {n:'vs',e:'e5',x:'Nếu ai sửa nhầm, mở <b>lịch sử phiên bản</b> để khôi phục bản trước đó.'}]};
+ const SE={w:560,h:400,loop:false,aria:'Chu trình tìm kiếm thông tin trên Internet có nhánh đánh giá nguồn',intro:'Tìm được kết quả chưa phải là xong: phải <b>đánh giá nguồn</b>. Bấm Chạy để xem cả hai nhánh.',
+  nodes:[ND('nc','l',0,'Nêu nhu cầu','em cần tìm gì?'),ND('tk','r',0,'Tìm bằng từ khoá','máy tìm kiếm trả kết quả'),ND('dt','r',1,'Nguồn đáng tin?',null,'d'),ND('dg','r',2,'Dùng thông tin','ghi rõ nguồn'),ND('ng','l',2,'Lưu lại','thư mục, đánh dấu'),ND('dk','l',1,'Đổi từ khoá','thêm dấu lệnh')],
+  edges:[{id:'e1',p:[[240,55],[320,55]]},{id:'e2',p:[[430,90],[430,165]]},{id:'e3',l:'Tin cậy',lx:30,ly:4,p:[[430,235],[430,310]]},{id:'e4',l:'Chưa',p:[[320,200],[240,200]]},{id:'e5',p:[[320,345],[240,345]]},{id:'e6',p:[[130,165],[130,90]]}],
+  steps:[
+   {n:'nc',x:'Xác định rõ <b>cần tìm gì</b>: tuyển sinh năm nay, tệp PDF về an toàn mạng…'},
+   {n:'tk',e:'e1',x:'Gõ <b>từ khoá</b> ngắn gọn vào máy tìm kiếm. Máy trả về danh sách trang web (có cả quảng cáo).'},
+   {n:'dt',e:'e2',h:'Lần 1',x:'Xem <b>nguồn</b>: ai đăng, khi nào, có trang chính thức không? Kết quả đầu tiên là một trang không rõ tác giả.'},
+   {n:'dk',e:'e4',x:'Chưa tin cậy → <b>đổi từ khoá</b>, thu hẹp bằng dấu lệnh: "cụm chính xác", site:, filetype:.'},
+   {n:'nc',e:'e6',x:'Quay lại bước tìm kiếm với từ khoá tốt hơn.'},
+   {n:'tk',e:'e1',x:'Tìm lại: lần này có kết quả từ trang chính thức của trường.'},
+   {n:'dt',e:'e2',h:'Lần 2',x:'Nguồn rõ ràng, thông tin mới: <b>tin cậy</b>.'},
+   {n:'dg',e:'e3',x:'Dùng thông tin và <b>ghi rõ nguồn</b> khi trích dẫn.'},
+   {n:'ng',e:'e5',x:'Lưu tệp vào thư mục đặt tên có nghĩa để tìm lại.'}]};
+ const ML={w:560,h:400,loop:false,aria:'Chu trình gửi và nhận thư điện tử',intro:'Một bức thư đi từ máy em đến hộp thư của người nhận như thế nào? Bấm Chạy.',
+  nodes:[ND('so','l',0,'Soạn thư','To, Cc, Bcc, tiêu đề'),ND('m1','r',0,'Máy chủ thư của em','nhận và chuyển thư'),ND('m2','r',1,'Máy chủ thư người nhận','lưu vào hộp thư'),ND('hd','l',1,'Hộp thư đến','người nhận thấy thư'),ND('dr','l',2,'Đọc, trả lời','cảnh giác thư lạ')],
+  edges:[{id:'e1',p:[[240,55],[320,55]]},{id:'e2',l:'Internet',lx:38,ly:4,p:[[430,90],[430,165]]},{id:'e3',p:[[320,200],[240,200]]},{id:'e4',p:[[130,235],[130,310]]}],
+  steps:[
+   {n:'so',x:'Em <b>soạn thư</b>: điền người nhận ở To/Cc/Bcc, viết tiêu đề rõ ràng, đính kèm tệp nếu cần.'},
+   {n:'m1',e:'e1',x:'Bấm Gửi: thư được chuyển tới <b>máy chủ thư</b> của em.'},
+   {n:'m2',e:'e2',x:'Máy chủ thư chuyển thư qua <b>Internet</b> tới máy chủ thư của người nhận.'},
+   {n:'hd',e:'e3',x:'Thư nằm trong <b>hộp thư đến</b>. Người nhận có thể đọc bất cứ lúc nào, đó là giao tiếp <b>không đồng bộ</b>.'},
+   {n:'dr',e:'e4',x:'Người nhận đọc, trả lời. Thư lạ có tệp đính kèm hoặc đòi mật khẩu thì <b>không mở</b>, báo thư rác/lừa đảo.'}]};
+ const L=[['Chia sẻ tệp trực tuyến',SH],['Tìm kiếm thông tin',SE],['Gửi thư điện tử',ML]];
+ const tb=document.getElementById('ct3Tabs'),host=document.getElementById('ct3');
+ L.forEach((q,k)=>{const b=document.createElement('button');b.type='button';b.className='fltab'+(k?'':' on');b.textContent=q[0];b.onclick=()=>{tb.querySelectorAll('.fltab').forEach(x=>x.classList.remove('on'));b.classList.add('on');Flow(host,q[1])};tb.appendChild(b)});
+ Flow(host,L[0][1]);
+})();
+/* ---------- 2.1 quyền chia sẻ ---------- */
+(function(){
+ const R=['Xem','Nhận xét','Chỉnh sửa'],A=[['Đọc nội dung',[1,1,1]],['Thêm bình luận',[0,1,1]],['Sửa nội dung',[0,0,1]]];
+ const SC=[['Thầy giáo đưa tài liệu cho học sinh chỉ đọc',0],['Cô giáo chấm bài và ghi góp ý bằng bình luận',1],['Cả nhóm cùng soạn một báo cáo',2],['Chia sẻ bảng điểm cho phụ huynh xem kết quả',0]];
+ let sc=-1,role=-1;const $=id=>document.getElementById(id);
+ const mk=(el,arr,on,fn)=>{el.innerHTML='';arr.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='swbtn'+(on===i?' on':'');b.textContent=t;b.onclick=()=>fn(i);el.appendChild(b)})};
+ function tab(){$('qTab').innerHTML='<tr><th>Việc làm được</th>'+R.map((r,i)=>'<th class="'+(role===i?'on':'')+'">'+r+'</th>').join('')+'</tr>'+A.map(a=>'<tr><td>'+a[0]+'</td>'+a[1].map((v,i)=>'<td class="'+(v?'y':'n')+(role===i?' on':'')+'">'+(v?'✔':'✘')+'</td>').join('')+'</tr>').join('')}
+ function draw(){mk($('qSc'),SC.map(s=>s[0]),sc,i=>{sc=i;role=-1;draw()});mk($('qRole'),R,role,i=>{if(sc<0){$('qInfo').innerHTML='Hãy chọn một <b>tình huống</b> trước.';return}role=i;draw()});tab();
+  if(sc>=0&&role>=0){const ok=role===SC[sc][1];$('qInfo').innerHTML=ok?'✅ <b>Đúng.</b> Quyền <b>'+R[role]+'</b> vừa đủ cho việc này. Nguyên tắc: cấp <b>quyền tối thiểu</b> cần thiết.':'❌ Chưa phù hợp. Tình huống này cần quyền <b>'+R[SC[sc][1]]+'</b>: '+(SC[sc][1]===0?'chỉ cần đọc thì không cho sửa.':SC[sc][1]===1?'cần góp ý nhưng không được đổi nội dung.':'cả nhóm phải sửa được cùng một tệp.')}}
+ draw()})();
+/* ---------- 2.2 dấu lệnh tìm kiếm ---------- */
+(function(){
+ const KW=['an toàn mạng','Hữu Nghị 80','python'],OP=[['"Cụm chính xác"','Đặt cả cụm trong ngoặc kép: chỉ tìm đúng cụm nguyên văn, không tách từng từ.'],['Loại từ: -rắn','Dấu trừ trước một từ: bỏ các kết quả chứa từ đó.'],['Chỉ trong site:edu.vn','site: giới hạn kết quả trong một trang web hoặc tên miền.'],['Chỉ tệp PDF','filetype:pdf chỉ lấy các tệp PDF.']];
+ let kw=0,on=[0,0,0,0];const $=id=>document.getElementById(id);
+ function q(){let s=KW[kw];if(on[0])s='"'+s+'"';if(on[1])s+=' -rắn';if(on[2])s+=' site:edu.vn';if(on[3])s+=' filetype:pdf';return s}
+ function draw(){const a=$('sKw');a.innerHTML='';KW.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='swbtn'+(kw===i?' on':'');b.textContent=t;b.onclick=()=>{kw=i;draw()};a.appendChild(b)});
+  const o=$('sOp');o.innerHTML='';OP.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='swbtn'+(on[i]?' on':'');b.textContent=(on[i]?'✔ ':'')+t[0];b.onclick=()=>{on[i]=on[i]?0:1;draw()};o.appendChild(b)});
+  $('sOut').textContent=q();const act=OP.filter((t,i)=>on[i]);$('sInfo').innerHTML=act.length?act.map(t=>'<b>'+t[0]+'</b>: '+t[1]).join('<br>'):'Chưa bật dấu lệnh nào: máy tìm kiếm tách từng từ và cho rất nhiều kết quả. Bật thêm dấu lệnh để thu hẹp.'}
+ draw()})();
+/* ---------- 2.3 To / Cc / Bcc ---------- */
+(function(){
+ const P=['An (To)','Bình (Cc)','Chi (Bcc)','Dũng (Bcc)'],$=id=>document.getElementById(id);
+ const V=['Thấy: <b>To:</b> An · <b>Cc:</b> Bình. Không thấy Chi và Dũng (Bcc).','Thấy: <b>To:</b> An · <b>Cc:</b> Bình. Không thấy Chi và Dũng (Bcc).','Thấy: <b>To:</b> An · <b>Cc:</b> Bình. Chi <b>không thấy Dũng</b> được gửi bản sao kín, và An, Bình cũng không biết Chi nhận thư.','Thấy: <b>To:</b> An · <b>Cc:</b> Bình. Dũng <b>không thấy Chi</b>, và An, Bình không biết Dũng nhận thư.'];
+ const a=$('mWho');P.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='swbtn';b.textContent=t;b.onclick=()=>{a.querySelectorAll('.swbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('mView').innerHTML='<b>Màn hình của '+t.split(' ')[0]+':</b><br>'+V[i]+'<br><span class="small">Ghi nhớ: Cc ai cũng thấy; <b>Bcc là kín</b>.</span>'};a.appendChild(b)})})();
+
+
+const GR=[['luutru','Lưu trữ trực tuyến, điện toán đám mây'],['chiase','Chia sẻ và phân quyền'],['timkiem','Tìm kiếm thông tin'],['thu','Thư điện tử'],['mxh','Mạng xã hội và giao tiếp trực tuyến'],['tochuc','Tổ chức tệp, mạng và thiết bị']];
+function grp(q){const t=(q.p+' '+q.o.join(' ')).toLowerCase();
+ if(/quyền|chia sẻ|chỉ xem|chỉnh sửa|làm chung|cộng tác/.test(t))return'chiase';
+ if(/tìm kiếm|google|từ khoá|từ khóa|dấu ngoặc|tìm tài liệu|đáng tin/.test(t))return'timkiem';
+ if(/thư điện tử|email|bcc|thư rác/.test(t))return'thu';
+ if(/mạng xã hội|facebook|tin nhắn|bạn bè|đăng bài/.test(t))return'mxh';
+ if(/google drive|onedrive|đám mây|lưu trữ|ổ đĩa trực tuyến/.test(t))return'luutru';
+ return'tochuc'}
+
+const LV=[
+ {k:1,t:'Mức 1 · Nhận biết',d:'Nhớ đúng khái niệm, tên dịch vụ',c:'#1f9d63',intro:'<b>Nhận biết</b>: nhớ đúng tên dịch vụ và chức năng (ổ đĩa trực tuyến là gì, BCC dùng để làm gì, quyền chỉ xem nghĩa là gì). Mục tiêu: <b>đúng trên 90%</b>.'},
+ {k:2,t:'Mức 2 · Thông hiểu',d:'Giải thích, chọn quyền, chọn cách tìm',c:'#2f6fe0',intro:'<b>Thông hiểu</b>: giải thích vì sao chọn quyền đó, chọn dấu lệnh tìm kiếm phù hợp, đánh giá nguồn tin đáng tin hơn. Đọc kĩ yêu cầu: ai được làm gì với tệp.'},
+ {k:3,t:'Mức 3 · Vận dụng',d:'Tình huống làm việc nhóm, chia sẻ, tìm tin',c:'#7b5cd6',intro:'<b>Vận dụng</b>: xử lí tình huống thật (làm chung bài thuyết trình, chia sẻ thư mục cho học sinh, tìm đúng tệp PDF). Gồm câu tình huống và câu <b>tự luyện</b> do thầy soạn.'}
+];
+const L=['A','B','C','D','E','F'];
+const STATS={1:{ok:0,done:0,tot:0},2:{ok:0,done:0,tot:0},3:{ok:0,done:0,tot:0}};
+const ALL=Q.map(q=>Object.assign({},q,{lv:q.ty==='tf'||q.m==='Vận dụng'?3:(q.m==='Thông hiểu'?2:1),g:grp(q)})).concat(MAN.map(q=>Object.assign({},q,{lv:3,g:'tuluyen',man:1})));
+ALL.forEach(q=>STATS[q.lv].tot++);
+function shuffleIdx(n){const a=[...Array(n).keys()];return a}
+let cur=1;
+function tabs(){document.getElementById('tabs').innerHTML=LV.map(l=>`<button class="tab" role="tab" style="--c:${l.c}" aria-selected="${l.k===cur}" data-k="${l.k}">${l.t}<small>${l.d} · ${STATS[l.k].tot} câu · <span class="score" id="sc${l.k}">${STATS[l.k].done?`đúng ${STATS[l.k].ok}/${STATS[l.k].done}`:'chưa làm'}</span></small></button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.k;tabs();render()})}
+function upd(k){const e=document.getElementById('sc'+k);if(e)e.textContent=`đúng ${STATS[k].ok}/${STATS[k].done}`}
+function qHTML(q,no){const src=q.man?'Vận dụng tự luyện':q.s;
+ const head=`<div class="meta"><span class="no">Câu ${no}</span><span class="pill ${q.lv===1?'p1':q.lv===2?'p2':'p3'}">${q.lv===1?'Nhận biết':q.lv===2?'Thông hiểu':'Vận dụng'}</span><span>📄 ${esc(src)}</span></div><div class="stem">${q.p}</div>`;
+ if(q.ty==='mc')return`<div class="q" data-id="${esc(q.c)}">${head}${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b>${L[j]}.</b><span>${o}</span></button>`).join('')}${q.h&&q.lv<3?`<div class="hint"><button class="hb">💡 Gợi ý</button> <span hidden>${esc(q.h)}</span></div>`:''}<div class="expl"></div></div>`;
+ return`<div class="q tf" data-id="${esc(q.c)}">${head}${q.o.map((o,j)=>`<div class="tfrow" data-j="${j}"><div class="s"><b>${'abcd'[j]})</b> ${o}</div><div class="tfbtns"><button data-v="Đ" aria-pressed="false">Đ</button><button data-v="S" aria-pressed="false">S</button></div></div>`).join('')}<div class="stepper" style="margin-top:4px"><button class="btn pr chk">Chấm</button></div><div class="expl"></div></div>`}
+function render(){const l=LV[cur-1];const box=document.getElementById('lvl');
+ const list=ALL.filter(q=>q.lv===cur);let html=`<div class="lvl-intro" style="--c:${l.c}">${l.intro}</div>`;let no=0;
+ if(cur===3){const a=list.filter(q=>!q.man),b=list.filter(q=>q.man);
+  html+=`<h3 class="grp-h">Bài vận dụng tự luyện <span>${b.length} câu · soạn theo dạng đề, làm trước để khởi động</span></h3>`+b.map(q=>qHTML(q,++no)).join('');
+  html+=`<h3 class="grp-h">Câu vận dụng từ đề thi (trắc nghiệm và Đúng/Sai) <span>${a.length} câu</span></h3>`+a.map(q=>qHTML(q,++no)).join('')}
+ else GR.forEach(([g,name])=>{const sub=list.filter(q=>q.g===g);if(!sub.length)return;html+=`<h3 class="grp-h">${name} <span>${sub.length} câu</span></h3>`+sub.map(q=>qHTML(q,++no)).join('')});
+ box.innerHTML=html;bind(box)}
+function bind(box){
+ box.querySelectorAll('.hb').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
+ box.querySelectorAll('.q').forEach(card=>{const q=ALL.find(x=>x.c===card.dataset.id);const ex=card.querySelector('.expl');
+  if(q.ty==='mc'){card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(card.dataset.done)return;card.dataset.done=1;const j=+b.dataset.j,ok=j===q.a;
+    card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('ok')});if(!ok)b.classList.add('bad');
+    STATS[q.lv].done++;if(ok)STATS[q.lv].ok++;upd(q.lv);
+    ex.className='expl show '+(ok?'good':'badx');ex.innerHTML=`<span class="verdict">${ok?'✅ Chính xác!':'❌ Chưa đúng. Đáp án: '+L[q.a]}</span>${q.e||''}`})}
+  else{card.querySelectorAll('.tfbtns button').forEach(b=>b.onclick=()=>{if(card.dataset.done)return;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+   card.querySelector('.chk').onclick=()=>{if(card.dataset.done)return;const rows=[...card.querySelectorAll('.tfrow')];const pick=rows.map(r=>{const p=r.querySelector('[aria-pressed="true"]');return p?p.dataset.v:null});
+    if(pick.includes(null)){ex.className='expl show';ex.innerHTML='Em chọn Đ hoặc S cho <b>cả 4 ý</b> rồi bấm Chấm nhé.';return}
+    card.dataset.done=1;let n=0;rows.forEach((r,j)=>{const ok=pick[j]===q.a[j];if(ok)n++;r.classList.add(ok?'ok':'bad');if(!ok){const s=r.querySelector('.s');s.insertAdjacentHTML('beforeend',` <b style="color:#d64545">→ ${q.a[j]==='Đ'?'Đúng':'Sai'}</b>`)}});
+    card.querySelector('.chk').disabled=true;STATS[q.lv].done++;if(n===4)STATS[q.lv].ok++;upd(q.lv);
+    const pts=[0,0.1,0.25,0.5,1][n];
+    ex.className='expl show '+(n===4?'good':'badx');ex.innerHTML=`<span class="verdict">${n===4?'✅ Đúng cả 4 ý!':'Em đúng '+n+'/4 ý'} · theo thang đề thi được ${String(pts).replace('.',',')} điểm</span>${q.e||('Đáp án: '+[...q.a].map((v,j)=>'abcd'[j]+') '+(v==='Đ'?'Đúng':'Sai')).join(' · '))}`}}})}
+tabs();render();
+document.getElementById('kw').innerHTML=[["\"lưu trên máy chủ Internet, mở được từ nhiều thiết bị\"", "Lưu trữ trực tuyến (đám mây)"], ["\"chỉ đọc, không được sửa\"", "Quyền xem"], ["\"xem và góp ý, không sửa\"", "Quyền nhận xét"], ["\"cả nhóm cùng sửa một tệp\"", "Quyền chỉnh sửa"], ["\"tìm đúng cụm từ nguyên văn\"", "Dấu ngoặc kép"], ["\"loại bớt kết quả có từ này\"", "Dấu trừ (-)"], ["\"chỉ tìm trong một trang web\"", "site:"], ["\"chỉ lấy tệp PDF\"", "filetype:pdf"], ["\"gửi bản sao kín, không lộ địa chỉ\"", "Bcc"], ["\"dữ liệu mất thì khôi phục từ đâu\"", "Bản sao lưu"], ["\"đồ vật có cảm biến nối Internet\"", "IoT"], ["\"mạng trong phạm vi nhà, trường\"", "LAN"]].map(r=>`<div>${r[0]}</div><div class="a">${r[1]}</div>`).join('');
+</script>
+<script>
+/* 30/12: đánh dấu mục đang xem, thanh mục lục tự cuộn theo */
+(function(){const nav=document.querySelector('nav.top'),wrap=document.getElementById('navWrap'),prog=document.getElementById('navProg');
+const L=[...wrap.querySelectorAll('a[data-t]')].map(a=>({a,el:document.getElementById(a.dataset.t)})).filter(x=>x.el);
+let cur=null,tk=0;
+function upd(){tk=0;const off=nav.getBoundingClientRect().bottom+innerHeight*.3;let pick=L[0];for(const x of L){if(x.el.getBoundingClientRect().top<=off)pick=x}
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)pick=L[L.length-1];
+ if(pick!==cur){if(cur)cur.a.classList.remove('on'),cur.a.removeAttribute('aria-current');cur=pick;cur.a.classList.add('on');cur.a.setAttribute('aria-current','location');
+  const a=cur.a,w=wrap,target=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2;w.scrollTo({left:Math.max(0,target),behavior:'smooth'});
+  prog.style.setProperty('--pc',getComputedStyle(a).getPropertyValue('--sc'))}
+ const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'}
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();})();
+</script>
+<script src="ontap.js"></script>
+</body>
+</html>

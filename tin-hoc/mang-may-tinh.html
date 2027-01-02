@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chủ đề 2 · Mạng máy tính và Internet – Ôn thi Tin học THPT</title>
+<meta name="xep-theme" content="mang">
 <style>
 :root{color-scheme:light;--ink:#1c2340;--muted:#5b6482;--line:#dfe5f2;--bg:#f5f7fc;--card:#fff;--blue:#2f6fe0;--blue2:#e7efff;--green:#1f9d63;--green2:#e3f6ec;--red:#d64545;--red2:#fde8e8;--amber:#e59a10;--amber2:#fff3dc;--violet:#7b5cd6;--violet2:#efeaff;--teal:#0f9aa0;--teal2:#e0f6f6;--pink:#d64f8f;--pink2:#fde8f2}
 *{box-sizing:border-box}
@@ -137,7 +138,89 @@ nav.top a.on::after{content:"";position:absolute;left:50%;bottom:-11px;transform
 nav.top{position:sticky}
 .nav-here{scroll-margin-top:70px}
 [id]{scroll-margin-top:64px}
+
+/* 31/12 mục 92: nút sang game theo nhóm kiến thức, quay lại câu hỏi */
+.g92{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.g92 a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--c,var(--sc,#2f6fe0));color:var(--c,var(--sc,#2f6fe0));background:#fff}
+.g92 a.choi{background:var(--c,var(--sc,#2f6fe0));color:#fff}
+.g92 a:hover{filter:brightness(.95);transform:translateY(-1px)}
+.fig .g92,.card .g92{justify-content:flex-start}
+.branch.tu92{outline:3px solid var(--c);outline-offset:3px}
+.ve92{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:min(680px,calc(100% - 20px));padding:10px 12px 10px 16px;border-radius:16px;background:#1c2340;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px}
+.ve92 span{flex:1 1 220px}.ve92 b{color:#ffd66b}
+.ve92 button{border:0;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;background:#ffd66b;color:#1c2340;font-size:14px}
+.ve92 .x{background:transparent;color:#cfd6f0;padding:9px 8px}
+@media print{.g92,.ve92{display:none}}
 @media print{nav.top,.stepper,.ipbox,.tabs{display:none}.q{break-inside:avoid}}
+
+.fltabs{display:flex;gap:8px;flex-wrap:wrap}.fltab{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 13px;cursor:pointer;font:700 14.5px/1.25 system-ui,sans-serif;color:var(--ink)}.fltab.on{border-color:var(--amber);background:var(--amber2)}
+.flow svg{width:100%;height:auto;display:block;max-height:520px}
+.flow .fn rect,.flow .fn polygon{fill:#fff;stroke:#b9c4de;stroke-width:2.2;transition:fill .25s,stroke .25s}
+.flow .fn text{font:700 17px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.flow .fn text.s{font:600 13.5px system-ui,sans-serif;fill:var(--muted)}
+.flow .fn{cursor:pointer}
+.flow .fn.done rect,.flow .fn.done polygon{fill:var(--green2);stroke:var(--green)}
+.flow .fn.on rect,.flow .fn.on polygon{fill:#fff3c4;stroke:var(--amber);stroke-width:3.6;filter:drop-shadow(0 0 7px rgba(229,154,16,.65))}
+.flow .fn.on text{fill:#5a3b00}
+.flow .fe{fill:none;stroke:#b9c4de;stroke-width:3;transition:stroke .25s}
+.flow .fe.done{stroke:var(--green)}
+.flow .fe.hot{stroke:var(--amber);stroke-width:4.2}
+.flow .fl{font:700 13.5px system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.flow .pk{fill:var(--amber);stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 6px rgba(229,154,16,.9))}
+.flow .strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.flow .chip{font:700 12.5px system-ui,sans-serif;padding:5px 9px;border-radius:999px;background:#eef1f8;color:var(--muted);border:1px solid var(--line);cursor:pointer}
+.flow .chip.done{background:var(--green2);color:var(--green);border-color:#bfe6d0}
+.flow .chip.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+.flow .where{margin-top:10px;font:700 14px system-ui,sans-serif;color:var(--muted)}
+.flow .where b{color:var(--amber)}
+.flow .bar{height:7px;border-radius:9px;background:#e6ebf6;margin-top:8px;overflow:hidden}.flow .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .3s}
+.flow .vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.flow .vars span{font:700 14px ui-monospace,Consolas,monospace;padding:4px 9px;border-radius:8px;background:#0f172a;color:#a7f3d0}
+.flow .vars span.ch{background:#7c2d12;color:#fed7aa}
+.flow .xtra{margin-top:10px;overflow:auto}
+.flow .xtra table{border-collapse:collapse;font-size:14px;width:100%}.flow .xtra td,.flow .xtra th{border:1px solid var(--line);padding:4px 8px;text-align:left}.flow .xtra th{background:#f0f4ff}
+.flow .xtra tr.hi td{background:var(--green2)}.flow .xtra tr.lo td{background:var(--red2);color:var(--muted);text-decoration:line-through}
+.flow .sp{margin-left:auto;font:600 13px system-ui,sans-serif;color:var(--muted);display:flex;align-items:center;gap:6px}
+.flow .stepper{flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){.flow .pk{display:none}}
+
+.xp-btn{white-space:nowrap}
+.xp-ov{position:fixed;inset:0;z-index:2000;overflow:auto;background:#070a1c;-webkit-overflow-scrolling:touch;color:#1c2340}
+.xp-ov[hidden]{display:none}
+.xp-scene{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.xp-vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(7,10,28,0) 30%,rgba(7,10,28,.55) 100%)}
+.xp-wrap{position:relative;max-width:640px;margin:0 auto;padding:18px 14px 40px}
+.xp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:#eaf0ff;font:700 14px system-ui}
+.xp-top button{border:2px solid rgba(255,255,255,.6);background:rgba(10,15,44,.6);color:#fff;border-radius:10px;min-height:42px;padding:0 14px;font:700 14px system-ui;cursor:pointer}
+.xp-task{position:relative;border-radius:20px;padding:18px;border:3px solid #1c2340;overflow:hidden;--a:0deg;--c:#ffe2a8;background:conic-gradient(from 0deg at 50% 50%,var(--c) var(--a),#ffffff 0);transition:--c .6s,box-shadow .6s;box-shadow:0 0 0 3px rgba(255,214,120,.55),0 0 42px 6px rgba(255,214,120,.35)}
+.xp-task.late{--c:#ffc9c2}.xp-task.done{background:#e3f6ec;border-color:#1f9d63}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.xp-task>*{position:relative;z-index:1}.xp-task canvas{position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.xp-task.beat{animation:xpbeat var(--bp,2.2s) ease-in-out infinite}
+@keyframes xpbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.009)}28%{transform:scale(1)}42%{transform:scale(1.006)}56%{transform:scale(1)}}
+.xp-task h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px;line-height:1.3}.xp-task p{margin:0 0 12px;color:#344064;font-size:14.5px}
+.xp-ico{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#1c2340;font-size:16px;flex:none}
+.xp-steps{display:flex;flex-direction:column;gap:9px}
+.xp-st{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;text-align:left;border:2px solid #1c2340;background:rgba(255,255,255,.92);border-radius:12px;padding:10px 12px;font:600 16px/1.35 system-ui;color:#1c2340;cursor:pointer;min-height:50px;width:100%}
+.xp-st .n{flex:none;width:28px;height:28px;border-radius:50%;border:2px dashed #9aa7c4;display:grid;place-items:center;font-weight:800;font-size:14px}
+.xp-st .i{flex:none;font-size:18px;width:24px;text-align:center}
+.xp-st small{display:block;font-weight:500;font-size:13px;color:#56618a}
+.xp-st.p{background:#dde8ff}.xp-st.p .n{border:2px solid #2f6fe0;background:#2f6fe0;color:#fff}
+.xp-st.ok{background:#c9f0dc}.xp-st.bad{background:#ffd3cf}
+.xp-orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.xp-orb rect{fill:none;stroke-linecap:round}
+.xp-orb .t{stroke:hsla(var(--oh,40),95%,52%,.85);stroke-width:2.4;stroke-dasharray:22 78;animation:xporb var(--od,2.6s) linear infinite;filter:drop-shadow(0 0 3px hsla(var(--oh,40),100%,55%,.8))}
+.xp-orb .h{stroke:#fff;stroke-width:4.5;stroke-dasharray:.6 99.4;animation:xporbH var(--od,2.6s) linear infinite;filter:drop-shadow(0 0 4px hsla(var(--oh,40),100%,60%,1))}
+.xp-st.p .xp-orb{--od:1.3s}
+@keyframes xporb{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes xporbH{from{stroke-dashoffset:78.6}to{stroke-dashoffset:-21.4}}
+.xp-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.xp-b{border-radius:10px;min-height:46px;padding:0 18px;font:700 15px system-ui;cursor:pointer;background:#fff;border:2px solid #1c2340;color:#1c2340}.xp-b.pr{background:#2f6fe0;border-color:#2f6fe0;color:#fff}
+.xp-msg{margin-top:12px;min-height:48px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #d5dcee;font:15px/1.5 system-ui}
+.xp-tw{animation:xptw 3s ease-in-out infinite}@keyframes xptw{0%,100%{opacity:.25}50%{opacity:1}}
+.xp-fl{animation:xpfl 6s ease-in-out infinite}@keyframes xpfl{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.xp-dash{stroke-dasharray:6 8;animation:xpdsh 2.4s linear infinite}@keyframes xpdsh{to{stroke-dashoffset:-56}}
+@media (prefers-reduced-motion:reduce){.xp-task.beat,.xp-orb .t,.xp-orb .h,.xp-ov *{animation:none!important}.xp-orb .h{display:none}}
 </style>
 </head>
 <body>
@@ -156,7 +239,7 @@ nav.top{position:sticky}
  </div>
 </header>
 <nav class="top" aria-label="Mục lục"><div class="wrap" id="navWrap">
- <a href="#so-do" class="c1" data-t="so-do"><b>1</b>Sơ đồ tư duy</a><a href="#ban-do" class="c2" data-t="ban-do"><b>2.1</b>Mạng trường em</a><a href="#web" class="c2" data-t="web"><b>2.2</b>Mở một trang web</a><a href="#tcp" class="c2" data-t="tcp"><b>2.3</b>TCP giao hàng</a><a href="#ip" class="c2" data-t="ip"><b>2.4</b>Địa chỉ IP</a><a href="#thiet-bi" class="c2" data-t="thiet-bi"><b>2.5</b>4 thiết bị</a><a href="#may-in" class="c2" data-t="may-in"><b>2.6</b>Chia sẻ máy in</a><a href="#cong" class="c2" data-t="cong"><b>2.7</b>Đếm cổng Switch</a><a href="#bai-tap" class="c3" data-t="bai-tap"><b>3</b>Bài tập</a><a href="#meo" class="c4" data-t="meo"><b>4</b>Mẹo</a>
+ <a href="#so-do" class="c1" data-t="so-do"><b>1</b>Sơ đồ tư duy</a><a href="#chu-trinh" class="c2" data-t="chu-trinh"><b>▶</b>Chu trình động</a><a href="#ban-do" class="c2" data-t="ban-do"><b>2.1</b>Mạng trường em</a><a href="#web" class="c2" data-t="web"><b>2.2</b>Mở một trang web</a><a href="#tcp" class="c2" data-t="tcp"><b>2.3</b>TCP giao hàng</a><a href="#ip" class="c2" data-t="ip"><b>2.4</b>Địa chỉ IP</a><a href="#thiet-bi" class="c2" data-t="thiet-bi"><b>2.5</b>4 thiết bị</a><a href="#may-in" class="c2" data-t="may-in"><b>2.6</b>Chia sẻ máy in</a><a href="#cong" class="c2" data-t="cong"><b>2.7</b>Đếm cổng Switch</a><a href="#bai-tap" class="c3" data-t="bai-tap"><b>3</b>Bài tập</a><a href="#meo" class="c4" data-t="meo"><b>4</b>Mẹo</a>
 </div><i class="nav-prog" id="navProg"></i></nav>
 
 <main class="wrap">
@@ -174,6 +257,13 @@ nav.top{position:sticky}
 <section id="minh-hoa">
  <h2><span class="n">2</span>Hình minh hoạ và chu trình</h2>
  <p class="lead">Mỗi hình trả lời một câu đề thi hay hỏi. Bấm vào thiết bị, bấm nút Tiếp để xem từng bước.</p>
+
+ <div class="card fig" id="chu-trinh">
+  <h3>▶ Chu trình chạy thời gian thực</h3>
+  <p class="small">Chọn một chu trình, bấm <b>Chạy</b>: hạt sáng đi dọc mũi tên, ô đang xử lí <b>nhấp nháy vàng</b>, ô đã qua chuyển <b>xanh</b>. Bấm vào ô bất kì để nhảy tới giai đoạn đó.</p>
+  <div class="fltabs" id="ct2Tabs" style="margin:6px 0 10px"></div>
+  <div id="ct2"></div>
+ </div>
 
  <div class="card fig" id="ban-do">
   <h3>2.1 · Bản đồ mạng của trường em</h3>
@@ -498,6 +588,209 @@ function upd(){tk=0;const off=nav.getBoundingClientRect().bottom+innerHeight*.3;
  const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'}
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();})();
 </script>
+<script>
+/* 31/12 mục 92: lý thuyết ⇄ game theo 6 nhóm kiến thức */
+(function(){
+const GAME='/cang-goi-tin/',TEN=['','Khái niệm và loại mạng','Thiết bị mạng','Địa chỉ trong mạng','Giao thức mạng','Chia sẻ tài nguyên trong LAN','Thiết kế mạng và xử lí sự cố'];
+const HINH={1:'ban-do',2:'thiet-bi',3:'ip',4:'tcp',5:'may-in',6:'cong'};
+const FIG={'ban-do':2,'web':4,'tcp':4,'tcpip':4,'ip':3,'thiet-bi':2,'may-in':5,'cong':6};
+const url=g=>GAME+'?mon=tin&luyen=mang-'+g+'#nh-MANG';
+const op=()=>{try{return window.opener&&!window.opener.closed&&window.opener.location.origin===location.origin&&window.opener.location.pathname.indexOf(GAME)===0?window.opener:null}catch(e){return null}};
+const choi=g=>`<a class="choi" href="${url(g)}" data-luyen="${g}" data-track="Luyện trong game · ${TEN[g]}">🎮 Luyện nhóm này trong game</a>`;
+for(let g=1;g<=6;g++){const b=document.getElementById('b'+g);if(b)b.insertAdjacentHTML('beforeend',`<div class="g92">${choi(g)}<a href="#${HINH[g]}">🖼 Xem hình minh hoạ</a></div>`)}
+Object.keys(FIG).forEach(id=>{const c=document.getElementById(id);if(c)c.insertAdjacentHTML('beforeend',`<div class="g92" style="--c:var(--sc)">${choi(FIG[id])}<a href="#b${FIG[id]}">📝 Ghi nhớ nhóm ${FIG[id]}</a></div>`)});
+const meo=document.getElementById('meo');if(meo)meo.insertAdjacentHTML('beforeend',`<div class="g92" style="--c:var(--sc)">${choi(2)}${choi(3).replace('Luyện nhóm này trong game','Luyện Địa chỉ')}${choi(4).replace('Luyện nhóm này trong game','Luyện Giao thức')}</div>`);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-luyen]');if(!a)return;const o=op();if(!o)return;
+  e.preventDefault();try{window.otFlush&&otFlush(true)}catch(x){}try{o.postMessage({t:'luyen92',g:+a.dataset.luyen},location.origin);o.focus()}catch(x){location.href=a.href;return}setTimeout(()=>{try{window.close()}catch(x){}},150)});
+/* mở từ một câu hỏi trong game: ?tu=<mã câu>&g=<nhóm> */
+const sp=new URLSearchParams(location.search),g=+(sp.get('g')||0),tu=sp.get('tu');
+if(g>=1&&g<=6){const go=()=>{const b=document.getElementById('b'+g);if(!b)return;b.scrollIntoView({block:'start'});b.classList.add('tu92','flash');setTimeout(()=>b.classList.remove('flash'),1300)};
+  go();setTimeout(go,350);
+  const v=document.createElement('div');v.className='ve92';v.setAttribute('role','region');v.setAttribute('aria-label','Quay lại trò chơi');
+  v.innerHTML=`<span>📖 Đang ôn nhóm <b>${g}. ${TEN[g]}</b>${tu?' cho câu hỏi em vừa làm':''}. Đọc xong quay lại làm tiếp nhé.</span><button type="button" class="ve">🎮 Quay lại câu hỏi</button><button type="button" class="x" aria-label="Ẩn">✕</button>`;
+  document.body.appendChild(v);
+  v.querySelector('.ve').onclick=()=>{try{window.otFlush&&otFlush(true)}catch(x){}const o=op();if(o){try{o.focus()}catch(x){}setTimeout(()=>{try{window.close()}catch(x){}if(!window.closed)location.href=GAME},150)}else location.href=GAME};
+  v.querySelector('.x').onclick=()=>v.remove();
+  const ghi=()=>{if(window.otVap){otVap(TEN[g],tu||'');return true}return false};if(!ghi()){let n=0;const t=setInterval(()=>{if(ghi()||++n>20)clearInterval(t)},300)}
+  try{history.replaceState(null,'',location.pathname+'#b'+g)}catch(e){}}
+})();
+</script>
 <script src="ontap.js"></script>
+<script>
+
+/* ===== Tự xếp chu trình (mục 100, 02/01/2027) ===== */
+const XEP=(function(){
+ const $$=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+ const THEME=(document.querySelector('meta[name="xep-theme"]')||{}).content||'mang';
+ const ICT={may:'💻',mang:'🌐',luutru:'☁️',daoduc:'🛡️',ungdung:'🖥️',gqvd:'💡'};
+ const SEG=[[.5,1],[.75,.5],[.875,.25],[.9375,.125],[1,.0625]],BEAT=[2.2,1.6,1.1,.75,.5];
+ const TOT=(()=>{let s=0,p=0;SEG.forEach(x=>{s+=(x[0]-p)/x[1];p=x[0]});return s})();
+ function angleAt(u){let t=u*TOT,p=0;for(let i=0;i<SEG.length;i++){const d=(SEG[i][0]-p)/SEG[i][1];if(t<=d)return{a:p+(SEG[i][0]-p)*(t/d),seg:i};t-=d;p=SEG[i][0]}return{a:1,seg:4}}
+ const pts=n=>n===1?1:n===2?.5:n===3?.2:Math.round(.1*Math.pow(.85,n-4)*100)/100;
+ const fmt=x=>String(Math.round(x*100)/100).replace('.',',');
+ function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
+ const strip=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
+ const ICO=[[/dấu hiệu|đáng ngờ|cảnh giác/,'⚠️'],[/chia sẻ/,'📣'],[/trình duyệt|url|địa chỉ trang|web/,'🌐'],[/dns|tên miền|tra /,'🔎'],[/yêu cầu|gói tin|gửi gói/,'📨'],[/máy chủ|server/,'🗄️'],[/html|css|áp dụng|đọc tệp/,'🧩'],[/hiển thị|màn hình|hiện trên/,'🖥️'],[/tải .*lên|đăng tải/,'📤'],[/quyền|khoá|mật khẩu|otp/,'🔐'],[/liên kết|link/,'🔗'],[/mở tệp|xem tệp|mở/,'📂'],[/nhóm|cùng làm/,'👥'],[/lịch sử|phiên bản|khôi phục/,'🕘'],[/kiểm chứng|nguồn|đánh giá/,'🔍'],[/dừng|không bấm/,'✋'],[/báo cáo|báo /,'📣'],[/chặn|lưu bằng chứng/,'🚫'],[/chọn mẫu|giao diện|thiết kế/,'🎨'],[/xuất bản/,'🚀'],[/thư|mail|soạn/,'✉️'],[/mục tiêu|nhu cầu|xác định/,'🎯'],[/từ khoá|tìm kiếm|tìm /,'🔎'],[/cpu|xử lí|tính toán|thực hiện lệnh/,'⚙️'],[/ram|bộ nhớ|nạp/,'🧠'],[/hệ điều hành/,'🧭'],[/dữ liệu|csdl|sql|bảng|truy vấn/,'🗃️'],[/lưu đồ|so sánh|nếu |điều kiện|đúng hay sai|kết luận/,'⚖️'],[/kết quả|in ra|xuất|đầu ra/,'🏁'],[/học máy|huấn luyện|dự đoán|mô hình|ai /,'🤖'],[/nhập|nhận|đầu vào|bắt đầu|khởi động|bật/,'📥'],[/chỉnh sửa|sửa|lặp/,'🛠️'],[/ghép|xếp lại/,'🧷'],[/tin nhắn|tin giật gân|nhận tin/,'🔔'],[/tích|lưu/,'💾']];
+ function ico1(t){t=String(t||'').toLowerCase();for(const r of ICO)if(r[0].test(t))return r[1];return null}
+ function ico(a,b,c,i){return ico1(a)||ico1(b)||ico1(c)||['🔹','🔸','🔷','🔶'][i%4]}
+ function items(cfg){const nm={};cfg.nodes.forEach(n=>nm[n.id]=n);const cnt={};const L=cfg.steps.map((s,i)=>{const n=nm[s.n],t=n?(n.chip||n.t.replace(/\|/g,' ')):'',x=strip(s.x);cnt[t]=(cnt[t]||0)+1;return{i:i,t:t,sub:n&&n.s||'',x:x}});
+  L.forEach(o=>{const dup=!o.t||cnt[o.t]>1;const sn=o.x.split(/(?<=[.!?])\s/)[0];o.main=dup?(sn.length>88?sn.slice(0,85)+'…':sn):o.t;o.sub2=dup?'':o.sub;o.ic=ico(o.t,o.main,o.x,o.i)});return L}
+ /* phong cảnh theo chủ đề */
+ function rnd(seed){let x=seed;return()=>{x=(x*9301+49297)%233280;return x/233280}}
+ function stars(n,seed,col){const r=rnd(seed);let o='';for(let i=0;i<n;i++)o+='<circle class="xp-tw" cx="'+(r()*400).toFixed(0)+'" cy="'+(r()*800).toFixed(0)+'" r="'+(.6+r()*1.4).toFixed(1)+'" fill="'+col+'" style="animation-delay:'+(r()*3).toFixed(1)+'s"/>';return o}
+ const bg=(id,a,b)=>'<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="400" height="800" fill="url(#'+id+')"/>';
+ const SC={
+  mang:()=>{const P=[[60,120],[150,70],[260,110],[340,60],[90,260],[320,240],[40,420],[370,400],[120,560],[300,600],[200,700],[60,720],[350,730]];let ln='';[[0,1],[1,2],[2,3],[0,4],[2,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,10],[8,11],[9,12],[4,5]].forEach(([a,b])=>{ln+='<line class="xp-dash" x1="'+P[a][0]+'" y1="'+P[a][1]+'" x2="'+P[b][0]+'" y2="'+P[b][1]+'" stroke="#4aa8ff" stroke-opacity=".55" stroke-width="1.4"/>'});
+   return bg('xg1','#071a45','#0a0f2c')+stars(50,3,'#bfe0ff')+ln+P.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#0a0f2c" stroke="#6cc1ff" stroke-width="2"/>').join('')+'<g transform="translate(200 400)"><g class="xp-fl"><circle r="120" fill="#0d2f6b" stroke="#4aa8ff" stroke-width="2.5" fill-opacity=".55"/><ellipse rx="120" ry="44" fill="none" stroke="#4aa8ff" stroke-opacity=".6" stroke-width="1.5"/><ellipse rx="60" ry="120" fill="none" stroke="#4aa8ff" stroke-opacity=".6" stroke-width="1.5"/><line x1="-120" x2="120" stroke="#4aa8ff" stroke-opacity=".6"/><line y1="-120" y2="120" stroke="#4aa8ff" stroke-opacity=".6"/></g></g>'},
+  luutru:()=>bg('xg2','#1d1650','#0a2a44')+stars(40,7,'#e0d4ff')+'<g transform="translate(200 330)"><g class="xp-fl"><path d="M-110 50 a55 55 0 0 1 20 -105 a80 80 0 0 1 150 -20 a60 60 0 0 1 40 125 z" fill="#3b3a8f" fill-opacity=".65" stroke="#a99bff" stroke-width="2.5"/><path d="M0 20 v-70 m-22 22 l22 -22 l22 22" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>'+[[70,560],[170,620],[290,570],[340,690],[90,700]].map((p,i)=>'<g transform="translate('+p[0]+' '+p[1]+')"><g class="xp-fl" style="animation-delay:'+i*.7+'s"><path d="M0 8 h18 l6 6 h30 v34 h-54z" fill="#f0b63a" fill-opacity=".55" stroke="#ffd777" stroke-width="2"/></g></g>').join('')+'<g transform="translate(300 130)"><g class="xp-fl"><circle r="26" fill="none" stroke="#6cd9ff" stroke-width="4"/><line x1="19" y1="19" x2="44" y2="44" stroke="#6cd9ff" stroke-width="6" stroke-linecap="round"/></g></g>',
+  daoduc:()=>bg('xg3','#062b3a','#0b1833')+stars(40,11,'#c9fff0')+'<g transform="translate(200 330)"><g class="xp-fl"><path d="M0 -130 L105 -90 V10 C105 80 55 120 0 145 C-55 120 -105 80 -105 10 V-90 Z" fill="#0f5a5c" fill-opacity=".6" stroke="#46e0c0" stroke-width="3"/><path d="M-42 5 l30 32 l58 -70" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(95 610)"><g class="xp-fl" style="animation-delay:1s" stroke="#ffd777" stroke-width="3" fill="none" stroke-linecap="round"><line y1="-50" y2="40"/><line x1="-50" x2="50" y1="-35" y2="-35"/><path d="M-50 -35 l-20 50 h40 z M50 -35 l-20 50 h40 z"/><line x1="-25" x2="25" y1="40" y2="40"/></g></g><g transform="translate(310 650)"><g class="xp-fl" style="animation-delay:.5s"><rect x="-24" y="-8" width="48" height="38" rx="6" fill="none" stroke="#46e0c0" stroke-width="3"/><path d="M-14 -8 v-14 a14 14 0 0 1 28 0 v14" fill="none" stroke="#46e0c0" stroke-width="3"/></g></g>',
+  ungdung:()=>bg('xg4','#1a1247','#2b0f3a')+stars(40,17,'#ffd9f0')+'<g transform="translate(200 300)"><g class="xp-fl"><rect x="-130" y="-90" width="260" height="190" rx="14" fill="#2a2470" fill-opacity=".7" stroke="#ff8fd0" stroke-width="2.5"/><line x1="-130" x2="130" y1="-55" y2="-55" stroke="#ff8fd0" stroke-width="2"/><circle cx="-108" cy="-72" r="5" fill="#ff8fd0"/><circle cx="-90" cy="-72" r="5" fill="#ffd777"/><circle cx="-72" cy="-72" r="5" fill="#6cd9ff"/><text x="0" y="45" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="60" font-weight="800" fill="#fff" fill-opacity=".9">&lt;/&gt;</text></g></g>'+[['#ff8fd0',70,560],['#ffd777',150,640],['#6cd9ff',250,580],['#8dffb0',330,680]].map((c,i)=>'<g class="xp-fl" style="animation-delay:'+i*.6+'s"><circle cx="'+c[1]+'" cy="'+c[2]+'" r="22" fill="'+c[0]+'" fill-opacity=".55" stroke="'+c[0]+'" stroke-width="2.5"/></g>').join(''),
+  may:()=>{let tr='';const r=rnd(5);for(let i=0;i<14;i++){const y=60+i*52,x=(r()*300+20)|0;tr+='<polyline class="xp-dash" fill="none" stroke="#3ddc97" stroke-opacity=".5" stroke-width="1.6" points="0,'+y+' '+x+','+y+' '+(x+40)+','+(y+26)+' 400,'+(y+26)+'"/>'}
+   return bg('xg5','#04211e','#08132b')+stars(30,21,'#b8ffe4')+tr+'<g transform="translate(200 390)"><g class="xp-fl"><rect x="-95" y="-95" width="190" height="190" rx="18" fill="#0b3a3a" fill-opacity=".75" stroke="#3ddc97" stroke-width="3"/><rect x="-50" y="-50" width="100" height="100" rx="10" fill="none" stroke="#7dffc6" stroke-width="2.5"/><text y="12" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="34" font-weight="800" fill="#d9fff0">CPU</text>'+[-60,-20,20,60].map(v=>'<line x1="'+v+'" x2="'+v+'" y1="-95" y2="-120" stroke="#3ddc97" stroke-width="3"/><line x1="'+v+'" x2="'+v+'" y1="95" y2="120" stroke="#3ddc97" stroke-width="3"/><line y1="'+v+'" y2="'+v+'" x1="-95" x2="-120" stroke="#3ddc97" stroke-width="3"/><line y1="'+v+'" y2="'+v+'" x1="95" x2="120" stroke="#3ddc97" stroke-width="3"/>').join('')+'</g></g>'},
+  gqvd:()=>bg('xg6','#2a1a05','#1a0d2e')+stars(35,31,'#ffe9b0')+'<g transform="translate(200 300)"><g class="xp-fl"><path d="M0 -120 a70 70 0 0 1 40 128 v30 h-80 v-30 a70 70 0 0 1 40 -128z" fill="#7a5a10" fill-opacity=".6" stroke="#ffd777" stroke-width="3"/><line x1="-28" x2="28" y1="60" y2="60" stroke="#ffd777" stroke-width="4"/><line x1="-20" x2="20" y1="78" y2="78" stroke="#ffd777" stroke-width="4"/></g></g><g transform="translate(90 610)"><g class="xp-fl" style="animation-delay:.6s"><rect x="-40" y="-20" width="80" height="40" rx="8" fill="none" stroke="#ff9f6b" stroke-width="3"/></g></g><g transform="translate(210 640)"><g class="xp-fl" style="animation-delay:1.1s"><polygon points="0,-34 50,0 0,34 -50,0" fill="none" stroke="#ff9f6b" stroke-width="3"/></g></g><g transform="translate(320 610)"><g class="xp-fl" style="animation-delay:.2s"><rect x="-40" y="-20" width="80" height="40" rx="20" fill="none" stroke="#ff9f6b" stroke-width="3"/></g></g><line class="xp-dash" x1="130" y1="610" x2="160" y2="640" stroke="#ffd777" stroke-width="2"/><line class="xp-dash" x1="260" y1="640" x2="280" y2="610" stroke="#ffd777" stroke-width="2"/>'};
+ /* trạng thái chung */
+ let ov,scene,task,cv,cx,stepsEl,msgEl,titleEl,icoEl,chkB,rstB;
+ let cur=null,info=null,infoP=null,localCC={},vong=1;
+ function loadInfo(force){if(infoP&&!force)return infoP;infoP=(window.otCCInfo?otCCInfo():Promise.resolve(null)).then(r=>{if(r&&r.ok){info=r;vong=+r.vong||1}return r}).catch(()=>null);return infoP}
+ function ccOf(id){return (info&&info.cc&&info.cc[id])||localCC[id]||null}
+ function build(){if(ov)return;ov=$$('div','xp-ov');ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML='<svg class="xp-scene" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 800" aria-hidden="true"></svg><div class="xp-vig"></div><div class="xp-wrap"><div class="xp-top"><span>Chế độ tập trung</span><button type="button" data-x="out">✕ Thoát</button></div><div class="xp-task"><canvas></canvas><h2><span class="xp-ico"></span><span class="xp-title"></span></h2><p>Bấm các bước theo đúng thứ tự. Bấm lại một bước để bỏ chọn. Đồng hồ chỉ để nhắc nhở, hết vòng không bị trừ điểm.</p><div class="xp-steps"></div><div class="xp-row"><button type="button" class="xp-b pr" data-x="chk">Kiểm tra</button><button type="button" class="xp-b" data-x="rst">Làm lại từ đầu</button><button type="button" class="xp-b" data-x="skip" hidden style="border-style:dashed">⏭ Bỏ qua (thầy cô)</button></div></div><div class="xp-msg"></div></div>';
+  document.body.appendChild(ov);scene=ov.querySelector('.xp-scene');task=ov.querySelector('.xp-task');cv=task.querySelector('canvas');cx=cv.getContext('2d');stepsEl=ov.querySelector('.xp-steps');msgEl=ov.querySelector('.xp-msg');titleEl=ov.querySelector('.xp-title');icoEl=ov.querySelector('.xp-ico');
+  ov.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;const a=x.dataset.x;if(a==='out')close();else if(a==='chk')check();else if(a==='rst')newRound();else if(a==='skip')skip()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov&&!ov.hidden)close()})}
+ function shuffle(n){const a=[...Array(n).keys()];for(let t=0;t<20;t++){for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.some((v,i)=>v!==i))break}return a}
+ function stop(){cancelAnimationFrame(cur.raf);cur.t0=null;cur.hist=[];cx&&cx.clearRect(0,0,cv.width,cv.height)}
+ function size(){const r=task.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);return r}
+ function edge(a,W,H){const th=a*2*Math.PI,dx=Math.sin(th),dy=-Math.cos(th),t=Math.min(Math.abs(dx)>1e-6?(W/2-4)/Math.abs(dx):1e9,Math.abs(dy)>1e-6?(H/2-4)/Math.abs(dy):1e9);return[W/2+dx*t,H/2+dy*t]}
+ function paint(a){const r=size(),W=r.width,H=r.height;cx.clearRect(0,0,W,H);const [x,y]=edge(a,W,H),h=cur.hist;h.push([x,y]);if(h.length>46)h.shift();cx.lineCap='round';cx.lineJoin='round';
+  for(let i=1;i<h.length;i++){const k=i/h.length;cx.strokeStyle='hsla('+(38-18*(1-k))+',96%,50%,'+(k*.9)+')';cx.lineWidth=1+k*4;cx.shadowColor='rgba(255,170,30,.8)';cx.shadowBlur=6*k;cx.beginPath();cx.moveTo(h[i-1][0],h[i-1][1]);cx.lineTo(h[i][0],h[i][1]);cx.stroke()}
+  cx.shadowColor='rgba(255,190,60,1)';cx.shadowBlur=14;cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,4.6,0,7);cx.fill();cx.shadowBlur=0}
+ function frame(now){if(!cur)return;if(cur.t0==null)cur.t0=now;const u=Math.min(1,(now-cur.t0)/1000/cur.T),s=angleAt(u);
+  task.style.setProperty('--a',(s.a*360)+'deg');task.classList.toggle('late',s.a>=.75);task.style.setProperty('--bp',BEAT[s.seg]+'s');paint(s.a);
+  if(u>=1){cur.ended=true;msgEl.innerHTML='⏰ Hết một vòng. Đồng hồ chỉ để nhắc nhở: em vẫn làm tiếp và vẫn được điểm nếu đúng hoàn toàn.';return}
+  cur.raf=requestAnimationFrame(frame)}
+ function start(){if(cur.t0==null&&!cur.ended){cur.startAt=performance.now();task.classList.add('beat');cur.raf=requestAnimationFrame(frame)}}
+ function render(res){stepsEl.innerHTML='';cur.order.forEach((ix,k)=>{const o=cur.items[ix],b=$$('button','xp-st');b.type='button';const idx=cur.pick.indexOf(ix);if(idx>=0)b.classList.add('p');
+   b.innerHTML='<span class="n">'+(idx>=0?idx+1:'')+'</span><span class="i">'+o.ic+'</span><span>'+o.main+(o.sub2?'<small>'+o.sub2+'</small>':'')+'</span>';
+   b.style.setProperty('--oh',(k*53+30)%360);
+   const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','xp-orb');sv.innerHTML='<rect class="t" pathLength="100" x="1" y="1" rx="12"/><rect class="h" pathLength="100" x="1" y="1" rx="12"/>';b.appendChild(sv);
+   if(res&&idx>=0)b.classList.add(cur.pick[idx]===idx?'ok':'bad');
+   b.onclick=()=>{if(res||cur.done)return;if(idx>=0)cur.pick.splice(idx,1);else cur.pick.push(ix);start();render()};stepsEl.appendChild(b);
+   const w=b.offsetWidth,h=b.offsetHeight;sv.querySelectorAll('rect').forEach(q=>{q.setAttribute('width',w-2);q.setAttribute('height',h-2)});sv.style.setProperty('--od',(1.6+(w+h)/260).toFixed(2)+'s')})}
+ function newRound(){stop();cur.ended=false;cur.done=false;cur.pick=[];cur.order=shuffle(cur.items.length);cur.T=Math.max(15,(12+5*cur.items.length)*vong);task.classList.remove('done','late','beat');task.style.setProperty('--a','0deg');render();
+  const c=ccOf(cur.id);msgEl.innerHTML=(c?'Em đã xếp đúng <b>'+c.ok+'</b> lần, điểm chu trình này: <b>'+fmt(c.diem||0)+'/3</b>. ':'')+'Bấm bước đầu tiên để bắt đầu, đồng hồ chạy ngay.'+(isStaff()?'<br><span style="color:#8a5a00">Tài khoản thầy cô: làm thử không ghi điểm, có nút Bỏ qua.</span>':window.otInfo&&otInfo().sess?'':'<br><span style="color:#8a5a00">Em chưa đăng nhập trong game nên điểm chưa được lưu.</span>')}
+ const isStaff=()=>!!(window.otInfo&&otInfo().staff);
+ function skip(){if(!cur||!isStaff())return;stop();task.classList.remove('beat','late');cur.done=true;cur.pick=cur.items.map((o,i)=>i);render(true);task.classList.add('done');task.style.removeProperty('--a');msgEl.innerHTML='⏭ Thầy cô đã bỏ qua: đây là thứ tự đúng. <b>Không ghi điểm</b> cho tài khoản thầy cô.'}
+ function check(){if(cur.done)return;if(cur.pick.length<cur.items.length){msgEl.textContent='Em chưa xếp đủ '+cur.items.length+' bước.';return}
+  const good=cur.pick.every((v,i)=>v===i),sec=Math.round((performance.now()-(cur.startAt||performance.now()))/1000),rel=Math.min(2,sec/cur.T);stop();render(true);task.classList.remove('beat');
+  if(good){cur.done=true;task.classList.add('done');task.style.removeProperty('--a');msgEl.textContent='Đang ghi điểm…'}
+  else msgEl.innerHTML='❌ Chưa đúng hoàn toàn (ô đỏ là chưa đúng vị trí). Làm sai không bị trừ điểm. Bấm “Làm lại từ đầu”.';
+  const logged=window.otInfo&&otInfo().sess&&!isStaff();const fin=(r)=>{let add,rec;if(r&&r.ok&&r.cc){rec=r.cc;add=r.pts||0;if(info){info.cc=info.cc||{};info.cc[cur.id]=rec}if(r.vong)vong=+r.vong||vong}else{const c=localCC[cur.id]||(localCC[cur.id]={ok:0,sai:0,diem:0});if(good){c.ok++;add=Math.max(0,Math.min(pts(c.ok),3-c.diem));c.diem=Math.round((c.diem+add)*100)/100}else c.sai++;rec=c;add=add||0}
+   if(good)msgEl.innerHTML='✅ <b>Đúng hoàn toàn.</b> Lần đúng thứ '+rec.ok+': +'+fmt(add)+' điểm. Tổng chu trình này: <b>'+fmt(rec.diem||0)+'/3</b>.'+(logged?'':isStaff()?'<br><span style="color:#8a5a00">Tài khoản thầy cô: không ghi điểm.</span>':'<br><span style="color:#8a5a00">Chưa đăng nhập trong game nên điểm chưa được lưu lên hệ thống.</span>')+'<br>Làm lại để ôn thêm, nhưng mỗi lần đúng sau được ít điểm hơn.';
+   if(cur.btn)badge(cur.cfg,cur.btn)};
+  if(logged&&window.otCC)otCC(cur.id,cur.title,good,sec,rel).then(fin).catch(()=>fin(null));else fin(null)}
+ function open(cfg,btn){build();const id=THEME+':'+hash(cfg.aria||'');const its=items(cfg);cur={cfg:cfg,btn:btn,id:id,title:cfg.aria||'Chu trình',items:its,pick:[],order:[],hist:[],raf:0,t0:null,ended:false,done:false,T:40};
+  scene.innerHTML=(SC[THEME]||SC.mang)();icoEl.textContent=ICT[THEME]||'🌐';titleEl.textContent='Xếp đúng: '+(cfg.aria||'').replace(/^Chu trình\s*/i,'');
+  ov.hidden=false;ov.querySelector('[data-x=skip]').hidden=!isStaff();document.body.style.overflow='hidden';ov.scrollTop=0;newRound();loadInfo(true).then(()=>{if(cur&&cur.id===id&&!cur.pick.length&&!cur.done){cur.T=Math.max(15,(12+5*its.length)*vong);const c=ccOf(id);if(c)msgEl.innerHTML='Em đã xếp đúng <b>'+c.ok+'</b> lần, điểm chu trình này: <b>'+fmt(c.diem||0)+'/3</b>. Bấm bước đầu tiên để bắt đầu.'}})}
+ function close(){if(cur)stop();ov.hidden=true;document.body.style.overflow='';if(cur&&cur.btn)badge(cur.cfg,cur.btn);cur=null}
+ function badge(cfg,btn){if(!btn)return;const id=THEME+':'+hash(cfg.aria||'');const up=()=>{const c=ccOf(id);btn.textContent='🧩 Tự xếp'+(c&&c.ok?' · '+fmt(c.diem||0)+'/3':'')};up();loadInfo().then(up)}
+ return {open:open,badge:badge,theme:THEME,_cur:()=>cur}})();
+
+/* ===== Flow: sơ đồ chu trình động dùng chung ===== */
+function Flow(root,cfg){
+ const NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+ root.classList.add('flow');root.innerHTML='';
+ const svg=el('svg',{viewBox:'0 0 '+cfg.w+' '+cfg.h,role:'img','aria-label':cfg.aria||'Sơ đồ chu trình'});root.appendChild(svg);
+ const defs=el('defs',{},svg);const mk=(id,c)=>{const m=el('marker',{id:id,viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:c},m)};
+ const uid='fl'+Math.random().toString(36).slice(2,6);mk(uid+'g','#b9c4de');mk(uid+'h','#e59a10');mk(uid+'d','#1f9d63');
+ const E={},N={};
+ cfg.edges.forEach(e=>{const d='M'+e.p.map(q=>q.join(' ')).join(' L');const g=el('g',{},svg);const p=el('path',{d:d,class:'fe','marker-end':'url(#'+uid+'g)'},g);E[e.id]={p:p,g:g,d:d};
+  if(e.l){const m=e.p[Math.floor((e.p.length-1)/2)],n=e.p[Math.floor((e.p.length-1)/2)+1],lx=(m[0]+n[0])/2,ly=(m[1]+n[1])/2;const t=el('text',{x:lx+(e.lx||0),y:ly+(e.ly||-7),class:'fl'},g);t.textContent=e.l}});
+ cfg.nodes.forEach(n=>{const g=el('g',{class:'fn',tabindex:'0',role:'button','aria-label':n.t},svg);
+  if(n.k==='d'){const cx=n.x+n.w/2,cy=n.y+n.h/2;el('polygon',{points:[[cx,n.y],[n.x+n.w,cy],[cx,n.y+n.h],[n.x,cy]].map(q=>q.join(',')).join(' ')},g)}else el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:n.k==='r'?n.h/2:12},g);
+  const lines=n.t.split('|'),cy0=n.y+n.h/2-(lines.length-1)*10+(n.s?-8:0);lines.forEach((ln,i)=>{const t=el('text',{x:n.x+n.w/2,y:cy0+i*20+6},g);t.textContent=ln});
+  if(n.s){const t=el('text',{x:n.x+n.w/2,y:n.y+n.h-13,class:'s'},g);t.textContent=n.s}
+  N[n.id]={g:g};g.addEventListener('click',()=>jump(n.id));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();jump(n.id)}})});
+ const pk=el('circle',{r:'9',class:'pk',cx:'-50',cy:'-50'},svg);
+ const where=document.createElement('div');where.className='where';root.appendChild(where);
+ const bar=document.createElement('div');bar.className='bar';bar.innerHTML='<i></i>';root.appendChild(bar);
+ const strip=document.createElement('div');strip.className='strip';root.appendChild(strip);
+ const vars=document.createElement('div');vars.className='vars';root.appendChild(vars);
+ const note=document.createElement('div');note.className='stepbox';note.style.minHeight='84px';root.appendChild(note);
+ const xtra=document.createElement('div');xtra.className='xtra';root.appendChild(xtra);
+ const ctl=document.createElement('div');ctl.className='stepper';ctl.innerHTML='<button class="btn" data-a="prev">◀ Lùi</button><button class="btn pr" data-a="next">Tiếp ▶</button><button class="btn" data-a="play">▶ Chạy</button><button class="btn" data-a="reset">↺ Làm lại</button><button class="btn xp-btn" data-a="xep">🧩 Tự xếp</button><label class="sp">Tốc độ <select data-a="spd"><option value="2600">Chậm</option><option value="1700" selected>Vừa</option><option value="900">Nhanh</option></select></label>';root.appendChild(ctl);
+ let S=cfg.steps,i=-1,timer=0,anim=0,spd=1700;
+ function buildStrip(){strip.innerHTML='';cfg.nodes.forEach(n=>{if(n.nochip)return;const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=n.chip||n.t.replace(/\|/g,' ');c.dataset.id=n.id;c.onclick=()=>jump(n.id);strip.appendChild(c)})}
+ buildStrip();
+ function clear(){Object.values(N).forEach(n=>n.g.classList.remove('on','done'));Object.values(E).forEach(e=>{e.p.classList.remove('hot','done');e.p.setAttribute('marker-end','url(#'+uid+'g)')});strip.querySelectorAll('.chip').forEach(c=>c.classList.remove('on','done'))}
+ function paint(k,animate){clear();cancelAnimationFrame(anim);pk.setAttribute('cx',-50);
+  for(let j=0;j<k;j++){const s=S[j];N[s.n]&&(N[s.n].g.classList.add('done'),strip.querySelector('[data-id="'+s.n+'"]')?.classList.add('done'));s.e&&E[s.e]&&(E[s.e].p.classList.add('done'),E[s.e].p.setAttribute('marker-end','url(#'+uid+'d)'))}
+  if(k<0||k>=S.length){where.innerHTML='Bấm <b>Tiếp</b> hoặc <b>Chạy</b> để bắt đầu.';note.innerHTML=cfg.intro||'';vars.innerHTML='';xtra.innerHTML='';bar.firstChild.style.width='0';return}
+  const s=S[k];const act=()=>{Object.values(N).forEach(n=>n.g.classList.remove('on'));strip.querySelectorAll('.chip.on').forEach(c=>c.classList.remove('on'));if(N[s.n]){N[s.n].g.classList.add('on');strip.querySelector('[data-id="'+s.n+'"]')?.classList.remove('done');strip.querySelector('[data-id="'+s.n+'"]')?.classList.add('on')}};
+  if(s.e&&E[s.e]){E[s.e].p.classList.add('hot');E[s.e].p.setAttribute('marker-end','url(#'+uid+'h)')}
+  const nm=cfg.nodes.filter(n=>n.id===s.n)[0];
+  where.innerHTML='Bước <b>'+(k+1)+'/'+S.length+'</b> · Đang ở: <b>'+(nm?(nm.chip||nm.t.replace(/\|/g,' ')):'')+'</b>';
+  bar.firstChild.style.width=((k+1)/S.length*100)+'%';
+  note.innerHTML=(s.h?'<h4>'+s.h+'</h4>':'')+s.x;
+  vars.innerHTML=s.v?Object.keys(s.v).map(q=>'<span'+(s.c&&s.c.indexOf(q)>=0?' class="ch"':'')+'>'+q+' = '+s.v[q]+'</span>').join(''):'';
+  xtra.innerHTML=s.html||'';
+  if(animate&&s.e&&E[s.e]&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const P=E[s.e].p,L=P.getTotalLength(),t0=performance.now(),dur=Math.min(900,spd*.5);
+   const fr=t=>{const u=Math.min(1,(t-t0)/dur),q=P.getPointAtLength(L*u);pk.setAttribute('cx',q.x);pk.setAttribute('cy',q.y);if(u<1)anim=requestAnimationFrame(fr);else{pk.setAttribute('cx',-50);act()}};anim=requestAnimationFrame(fr)}
+  else act()}
+ function go(k,animate){i=Math.max(-1,Math.min(S.length-1,k));paint(i,animate)}
+ function next(){if(i>=S.length-1){if(cfg.loop&&timer){go(0,true);return}stop();return}go(i+1,true)}
+ function stop(){clearInterval(timer);timer=0;ctl.querySelector('[data-a=play]').textContent='▶ Chạy'}
+ function play(){if(timer){stop();return}if(i>=S.length-1)go(-1);ctl.querySelector('[data-a=play]').textContent='⏸ Dừng';next();timer=setInterval(next,spd)}
+ function jump(id){stop();for(let j=0;j<S.length;j++)if(S[j].n===id){go(j,false);return}}
+ ctl.addEventListener('click',ev=>{const a=ev.target.dataset&&ev.target.dataset.a;if(!a||a==='spd')return;if(a==='next'){stop();next()}else if(a==='prev'){stop();go(i-1)}else if(a==='play')play();else if(a==='reset'){stop();go(-1)}else if(a==='xep'){stop();XEP.open(cfg,ev.target)}});
+ ctl.querySelector('[data-a=spd]').onchange=function(){spd=+this.value;if(timer){clearInterval(timer);timer=setInterval(next,spd)}};
+ paint(-1);
+ {const xb=ctl.querySelector('[data-a=xep]');if(typeof XEP==='undefined'||S.length>12||S.length<3)xb.style.display='none';else XEP.badge(cfg,xb)}
+ return {setSteps(s){stop();S=s;go(-1)},go:go,get i(){return i},get len(){return S.length}}}
+/* cấu hình khung 2 cột (vòng khép kín) dùng chung */
+const FC={l:[20],r:[320]},FW=220,FH=70,FY=[20,165,310];
+function fnode(id,col,row,t,s,k){return {id:id,x:FC[col][0],y:FY[row],w:FW,h:FH,t:t,s:s,k:k}}
+
+(function(){
+ const ND=(id,col,row,t,s,k)=>fnode(id,col,row,t,s,k);
+ const WEB={w:560,h:400,loop:true,aria:'Chu trình mở một trang web: máy em, switch, router, Internet, máy chủ web và đường quay về',intro:'Mở một trang web là một <b>chu trình khép kín</b>: yêu cầu đi ra, trang web đi về. Bấm Chạy để xem.',
+  nodes:[ND('pc','l',0,'Máy em','gõ địa chỉ trang web'),ND('sw','r',0,'Switch / Wi-Fi','chuyển gói tin trong LAN'),ND('rt','r',1,'Router','đưa gói tin ra Internet'),ND('net','r',2,'Internet','nhà mạng tìm đường'),ND('sv','l',2,'Máy chủ web','nhận yêu cầu, gửi trang'),ND('ht','l',1,'Trang web hiện ra','trình duyệt hiển thị')],
+  edges:[{id:'e1',p:[[240,55],[320,55]]},{id:'e2',p:[[430,90],[430,165]]},{id:'e3',p:[[430,235],[430,310]]},{id:'e4',p:[[320,345],[240,345]]},{id:'e5',l:'Phản hồi',lx:38,ly:4,p:[[130,310],[130,235]]},{id:'e6',p:[[130,165],[130,90]]}],
+  steps:[
+   {n:'pc',x:'Em gõ địa chỉ trang web vào <b>trình duyệt</b>. Trình duyệt tạo <b>gói tin yêu cầu</b>.'},
+   {n:'sw',e:'e1',x:'Gói tin đi qua <b>Switch</b> (hoặc Access Point nếu dùng Wi-Fi): thiết bị nối các máy <b>trong cùng mạng LAN</b>.'},
+   {n:'rt',e:'e2',x:'<b>Router</b> nối mạng LAN với Internet: nhận gói tin và chọn đường đi ra ngoài (định tuyến).'},
+   {n:'net',e:'e3',x:'Gói tin đi qua nhiều thiết bị của <b>nhà mạng</b> trên <b>Internet</b> (mạng toàn cầu) để tới đúng địa chỉ.'},
+   {n:'sv',e:'e4',x:'<b>Máy chủ web</b> nhận yêu cầu, tìm trang cần lấy và gửi lại.'},
+   {n:'ht',e:'e5',x:'Trang web quay về <b>theo đường ngược lại</b>, trình duyệt ghép các gói tin và hiển thị trang.'},
+   {n:'pc',e:'e6',x:'Em đọc trang, bấm liên kết mới: <b>chu trình lặp lại</b>.'}]};
+ const DNS={w:560,h:400,loop:false,aria:'Chu trình tra tên miền DNS',intro:'Máy tính tìm nhau bằng <b>địa chỉ IP</b>, còn người nhớ <b>tên miền</b>. Ai đổi từ tên sang số? Bấm Chạy.',
+  nodes:[ND('br','l',0,'Trình duyệt','em gõ tên miền'),ND('dns','r',0,'Máy chủ DNS','sổ tra tên miền'),ND('ip','r',1,'Địa chỉ IP','ví dụ 203.0.113.5'),ND('kn','l',1,'Kết nối','gửi yêu cầu tới IP'),ND('sv','l',2,'Máy chủ web','gửi trang về')],
+  edges:[{id:'e1',p:[[240,55],[320,55]]},{id:'e2',l:'Trả lời',lx:34,ly:4,p:[[430,90],[430,165]]},{id:'e3',p:[[320,200],[240,200]]},{id:'e4',p:[[130,235],[130,310]]}],
+  steps:[
+   {n:'br',x:'Em gõ <b>tên miền</b> (chữ dễ nhớ). Máy chưa biết trang này nằm ở địa chỉ nào.'},
+   {n:'dns',e:'e1',x:'Máy hỏi <b>máy chủ DNS</b>: “Tên miền này ứng với địa chỉ IP nào?”. DNS giống <b>danh bạ điện thoại</b> của Internet.'},
+   {n:'ip',e:'e2',x:'DNS trả lời bằng <b>địa chỉ IP</b> của máy chủ web.'},
+   {n:'kn',e:'e3',x:'Máy em kết nối trực tiếp tới địa chỉ IP đó và gửi yêu cầu lấy trang.'},
+   {n:'sv',e:'e4',x:'Máy chủ web nhận yêu cầu và gửi trang về. Nhờ DNS, người dùng không phải nhớ dãy số.'}]};
+ const TCP={w:560,h:400,loop:false,aria:'Chu trình TCP giao hàng: chia gói, gửi, kiểm tra nhận đủ, gửi lại gói mất, ghép lại',intro:'<b>TCP</b> đảm bảo nhận <b>đủ và đúng thứ tự</b>. Xem điều gì xảy ra khi một gói tin bị mất.',
+  nodes:[ND('ch','l',0,'Chia thành gói','đánh số thứ tự'),ND('gu','r',0,'Gửi gói tin','qua mạng'),ND('kt','r',1,'Nhận đủ?',null,'d'),ND('gh','r',2,'Ghép lại','đúng thứ tự'),ND('nh','l',2,'Người nhận','đọc dữ liệu'),ND('gl','l',1,'Gửi lại','gói bị mất')],
+  edges:[{id:'e1',p:[[240,55],[320,55]]},{id:'e2',p:[[430,90],[430,165]]},{id:'e3',l:'Đủ',lx:22,ly:4,p:[[430,235],[430,310]]},{id:'e4',l:'Thiếu',p:[[320,200],[240,200]]},{id:'e5',p:[[320,345],[240,345]]},{id:'e6',p:[[130,165],[130,90]]}],
+  steps:[
+   {n:'ch',x:'Tệp lớn được <b>chia thành nhiều gói tin nhỏ</b>, mỗi gói có số thứ tự.'},
+   {n:'gu',e:'e1',x:'Các gói tin được gửi đi, có thể theo <b>đường khác nhau</b> nên đến nơi không đúng thứ tự.'},
+   {n:'kt',e:'e2',h:'Lần 1',x:'Bên nhận kiểm tra: <b>thiếu gói số 3</b>.'},
+   {n:'gl',e:'e4',x:'Bên nhận báo <b>chưa nhận được gói 3</b>, yêu cầu gửi lại.'},
+   {n:'ch',e:'e6',x:'Bên gửi lấy lại đúng gói bị mất.'},
+   {n:'gu',e:'e1',x:'Gửi lại gói số 3.'},
+   {n:'kt',e:'e2',h:'Lần 2',x:'Đã nhận <b>đủ</b> tất cả các gói.'},
+   {n:'gh',e:'e3',x:'Các gói được <b>xếp lại đúng thứ tự</b> nhờ số thứ tự.'},
+   {n:'nh',e:'e5',x:'Người nhận nhận được tệp <b>nguyên vẹn</b>. Đó là lí do TCP “giao hàng” đáng tin cậy.'}]};
+ const L=[['Mở một trang web',WEB],['Tra tên miền DNS',DNS],['TCP giao hàng',TCP]];
+ const tb=document.getElementById('ct2Tabs'),host=document.getElementById('ct2');
+ L.forEach((q,k)=>{const b=document.createElement('button');b.type='button';b.className='fltab'+(k?'':' on');b.textContent=q[0];b.onclick=()=>{tb.querySelectorAll('.fltab').forEach(x=>x.classList.remove('on'));b.classList.add('on');Flow(host,q[1])};tb.appendChild(b)});
+ Flow(host,L[0][1]);
+})();
+</script>
 </body>
 </html>

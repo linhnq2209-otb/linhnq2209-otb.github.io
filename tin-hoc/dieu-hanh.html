@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điều hành lớp – Vua Tin Học</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f5f7fc;color:#1c2340;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.sitebar{background:#0d1530}.sitebar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px}
+.sitebar a{color:#eaf0ff;text-decoration:none;font-weight:600;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+h1{font-size:clamp(26px,4vw,36px);margin:22px 0 2px;line-height:1.15}
+.sub{color:#5b6482;margin:0 0 14px}
+.msg{background:#fff;border:1px solid #dfe5f2;border-radius:14px;padding:18px;margin:14px 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+select,input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid #c9d3e6;border-radius:10px;background:#fff;color:#1c2340}
+.btn{appearance:none;border:0;border-radius:10px;min-height:44px;padding:0 16px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer;background:#e7ecf6;color:#1c2340;display:inline-flex;align-items:center;gap:6px}
+.btn.pr{background:#2f6fe0;color:#fff}.btn.sm{min-height:34px;padding:0 10px;font-size:13.5px}.btn.ng{background:#fde8e4;color:#a3261a}
+.btn[aria-pressed="true"]{background:#1c2340;color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid #dfe5f2;margin:8px 0 14px}
+.tabs button{appearance:none;border:0;background:none;padding:12px 16px;font:700 15px inherit;font-family:inherit;color:#5b6482;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:inline-flex;gap:6px;align-items:center}
+.tabs button[aria-selected="true"]{color:#1c2340;border-bottom-color:#2f6fe0}
+.tabs .ct{background:#e7ecf6;border-radius:999px;padding:1px 8px;font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:12px 0}
+.tile{background:#fff;border:1px solid #dfe5f2;border-radius:14px;padding:14px}
+.tile b{display:block;font-size:28px;line-height:1.1;color:#2f6fe0}.tile span{font-size:14px;color:#5b6482}
+.tile.g b{color:#137a4b}.tile.o b{color:#c76a00}.tile.r b{color:#c2321f}
+.scroll{overflow-x:auto;background:#fff;border:1px solid #dfe5f2;border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #eef1f8;white-space:nowrap;vertical-align:middle}
+th{background:#f3f6fc;font-weight:700;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.wr{white-space:normal;min-width:220px}
+tr.mo td{color:#8a93ad}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;background:#c9d3e6}
+.dot.on{background:#1fa463;box-shadow:0 0 0 4px rgba(31,164,99,.18)}.dot.roi{background:#e0392b;box-shadow:0 0 0 4px rgba(224,57,43,.2);animation:nh 1s ease-in-out infinite}
+@keyframes nh{50%{opacity:.35}}
+.kind{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin-right:6px}
+.k-ck1,.k-kt{background:#fde8e4;color:#a3261a}.k-ontap{background:#e3f6ec;color:#137a4b}.k-game{background:#e7eeff;color:#1536E0}.k-tt{background:#f1e7ff;color:#6b3fc9}
+.st{font-weight:700}.st.nop{color:#137a4b}.st.dang{color:#c76a00}.st.chua{color:#8a93ad}
+.lich{background:#fff;border:1px solid #dfe5f2;border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.note{font-size:14px;color:#5b6482}
+.bar{display:inline-block;height:8px;border-radius:4px;background:#2f6fe0;vertical-align:middle}
+dialog{border:0;border-radius:18px;padding:20px;max-width:min(480px,92vw);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(11,16,48,.5)}
+dialog h2{margin:0 0 8px;font-size:20px}dialog textarea{width:100%;min-height:90px;font:inherit;padding:10px;border:1px solid #c9d3e6;border-radius:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{border:1px solid #c9d3e6;background:#fff;border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+@media (max-width:640px){th,td{padding:8px}}
+@media (prefers-reduced-motion: reduce){.dot.roi{animation:none}}
+</style></head><body>
+<div class="sitebar"><div class="wrap"><a href="./">← Các chủ đề Tin học THPT</a><div id="otAuth"></div></div></div>
+<main class="wrap">
+ <h1>🎛 Điều hành lớp</h1>
+ <p class="sub">Theo dõi học sinh đang làm bài, ôn tập, chơi game trên website và game Vua Tin Học. Chỉ thầy cô thấy trang này; giáo viên chỉ xem lớp được giao.</p>
+ <div class="msg" id="msg">Đang kiểm tra đăng nhập…</div>
+ <div id="dash" hidden>
+  <div class="tools">
+   <select id="lop" aria-label="Chọn lớp"></select>
+   <input id="q" type="search" placeholder="Tìm tên…" aria-label="Tìm học sinh">
+   <button class="btn" id="tai" type="button">⟳ Tải lại</button>
+   <button class="btn" id="auto" type="button" aria-pressed="true" title="Tự làm mới thẻ Đang hoạt động và Làm bài mỗi 30 giây">⏱ Tự làm mới 30 giây</button>
+   <button class="btn pr" id="nhacLop" type="button">📣 Nhắc cả lớp</button>
+   <button class="btn" id="chep" type="button">📋 Chép bảng (Excel)</button>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Nội dung theo dõi">
+   <button role="tab" id="t-truc" aria-selected="true" aria-controls="panel">🟢 Đang hoạt động <span class="ct" id="c-truc">–</span></button>
+   <button role="tab" id="t-bai" aria-selected="false" aria-controls="panel">📝 Làm bài <span class="ct" id="c-bai">–</span></button>
+   <button role="tab" id="t-ontap" aria-selected="false" aria-controls="panel">📚 Ôn tập <span class="ct" id="c-ontap">–</span></button>
+   <button role="tab" id="t-game" aria-selected="false" aria-controls="panel">🎮 Chơi game <span class="ct" id="c-game">–</span></button>
+  </div>
+  <div id="panel" role="tabpanel">
+   <div id="extra"></div>
+   <div class="tiles" id="tiles"></div>
+   <div class="scroll"><table id="tbl"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+   <p class="note" id="luc"></p>
+  </div>
+ </div>
+</main>
+<dialog id="dlg"><form method="dialog"><h2 id="dlgT">Nhắc nhở</h2><p class="note" id="dlgS"></p>
+ <div class="chips" id="chips"></div><textarea id="dlgM" maxlength="160" placeholder="Nội dung nhắc (tối đa 160 kí tự)"></textarea>
+ <p class="note">Lời nhắc hiện trong game của học sinh ở lần cập nhật kế tiếp (trong khoảng 30 giây), giữ trong 6 giờ.</p>
+ <div class="tools"><button class="btn pr" id="dlgOk" value="ok">Gửi</button><button class="btn" value="x">Huỷ</button></div><p class="note" id="dlgR" role="status"></p></form></dialog>
+<script src="ontap.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ph=s=>window.otPhut?otPhut(s):s+' giây';
+const CD={"AI": "Trí tuệ nhân tạo", "HM": "Học máy và khoa học dữ liệu", "MANG": "Mạng máy tính và Internet", "MT": "Chia sẻ tài nguyên và dữ liệu số", "DDS": "Đạo đức và văn hoá số", "HTML": "Trang web với HTML", "CSS": "Định dạng với CSS", "WEBUD": "Ứng dụng tin học", "CSDL": "Cơ sở dữ liệu và SQL", "LT": "Lập trình và thuật toán", "NGHE": "Hướng nghiệp ngành CNTT"};
+const cdTen=c=>CD[c]||c;
+const KIND={ck1:'Kiểm tra cuối kỳ',kt:'Kiểm tra chủ đề',ontap:'Ôn tập',game:'Chơi game',tt:'Thủ thành'};
+let TAB='truc',LOP='',DATA={},VAI='',timer=0;
+const tr=(x,s)=>{const d=Math.max(0,Math.round((Date.now()-s)/1000));return d<60?d+' giây trước':d<3600?Math.round(d/60)+' phút trước':d<86400?Math.round(d/3600)+' giờ trước':Math.round(d/86400)+' ngày trước'};
+const thoi=iso=>{if(!iso)return'—';const t=Date.parse(iso);return isNaN(t)?'—':tr(0,t)};
+const mmss=s=>{s=+s||0;return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function need(h){$('msg').hidden=false;$('msg').innerHTML=h;$('dash').hidden=true}
+async function api(op,d){return otApi(op,d)}
+async function init(){const I=otInfo();
+ if(!I.sess){need('Thầy cô cần <a href="'+I.game+'">đăng nhập trong game</a> trên trình duyệt này trước, rồi mở lại trang.');return}
+ need('Đang tải danh sách lớp…');
+ let r;try{r=await api('dhLops')}catch(e){need('Không kết nối được trạm. Kiểm tra mạng rồi tải lại trang.');return}
+ if(!r||!r.ok){need(r&&r.err==='op'?'Trạm chưa có chức năng Điều hành lớp. Thầy dán khối <b>tram/Them-93-99.gs</b> vào cuối Code.gs rồi Deploy › New version.':r&&r.err==='session'?'Phiên đăng nhập đã hết. Thầy mở <a href="'+I.game+'">Game</a> để đăng nhập lại.':'Trang này chỉ dành cho thầy cô (và giáo viên khách có lớp học thử).');return}
+ VAI=r.vai;$('lop').innerHTML=r.lops.map(x=>`<option value="${esc(x.lop)}">${esc(x.ten)}</option>`).join('');
+ let nho='';try{nho=localStorage.getItem('dh-lop')||''}catch(e){}if(nho&&r.lops.some(x=>x.lop===nho))$('lop').value=nho;
+ $('msg').hidden=true;$('dash').hidden=false;chonLop()}
+function chonLop(){LOP=$('lop').value;try{localStorage.setItem('dh-lop',LOP)}catch(e){}DATA={};['truc','bai','ontap','game'].forEach(t=>$('c-'+t).textContent='–');tai(true)}
+async function tai(all){const t=TAB;$('luc').textContent='Đang tải…';
+ const op={truc:'dhTruc',bai:'dhBai',ontap:'dhOnTap',game:'dhGame'}[t];
+ try{const r=await api(op,{lop:LOP});if(!r||!r.ok){$('luc').textContent=r&&r.err==='quyen'?'Thầy cô không có quyền xem lớp này.':'Chưa tải được ('+esc(r&&r.err)+').';return}DATA[t]=r;if(t===TAB)ve();
+  $('luc').textContent='Cập nhật '+new Date().toLocaleTimeString('vi-VN')+(t==='game'?' · số liệu game theo lần đồng bộ gần nhất của từng em':t==='ontap'?' · thời gian đọc chỉ tính khi trang đang mở và có thao tác':'')}
+ catch(e){$('luc').textContent='Không kết nối được trạm.'}
+ if(all&&t==='truc'){try{const b=await api('dhBai',{lop:LOP});if(b&&b.ok){DATA.bai=b;dem()}}catch(e){}}}
+function loc(ds){const q=$('q').value.trim().toLowerCase();return q?ds.filter(x=>String(x.t).toLowerCase().includes(q)||String(x.id).toLowerCase().includes(q)):ds}
+function dem(){const a=DATA.truc;if(a)$('c-truc').textContent=a.ds.filter(x=>x.on).length+'/'+a.ds.length;
+ const b=DATA.bai;if(b)$('c-bai').textContent=b.ds.filter(x=>x.trang==='nop').length+' nộp';
+ const o=DATA.ontap;if(o)$('c-ontap').textContent=o.ds.filter(x=>x.tong&&x.tong.doc).length+' em';
+ const g=DATA.game;if(g)$('c-game').textContent=g.ds.filter(x=>x.lam).length+' em'}
+const nut=x=>`<button class="btn sm" type="button" data-nhac="${esc(x.id)}" data-ten="${esc(x.t)}" title="Nhắc ${esc(x.t)}">📣</button>`;
+function ve(){dem();const r=DATA[TAB];$('extra').innerHTML='';if(!r){$('tb').innerHTML='';$('th').innerHTML='';$('tiles').innerHTML='';return}
+ const ds=loc(r.ds);let th='',rows='',tiles=[];
+ if(TAB==='truc'){const on=r.ds.filter(x=>x.on),roi=on.filter(x=>x.r),kt=on.filter(x=>x.k==='ck1'||x.k==='kt'),ot=on.filter(x=>x.k==='ontap'),gm=on.filter(x=>x.k==='game'||x.k==='tt');
+  tiles=[[on.length+'/'+r.ds.length,'đang trực tuyến','g'],[kt.length,'đang làm bài',''],[ot.length,'đang ôn tập',''],[gm.length,'đang chơi game',''],[roi.length,'vừa rời trang khi đang làm','r']];
+  th='<tr><th>STT</th><th>Học sinh</th><th>Trạng thái</th><th>Đang làm gì</th><th>Lần cuối</th><th></th></tr>';
+  const sx=[...ds].sort((p,q)=>(q.on-p.on)||(q.r-p.r)||(p.s-q.s));
+  rows=sx.map(x=>`<tr class="${x.on?'':'mo'}"><td class="n">${x.s}</td><td>${esc(x.t)}${x.xacThuc?'':' <small title="Em chưa xác nhận tài khoản trong game">(chưa vào game)</small>'}</td><td><span class="dot ${x.on?(x.r?'roi':'on'):''}"></span>${x.on?(x.r?'<b style="color:#c2321f">Rời trang</b>':'Trực tuyến'):'Ngoại tuyến'}</td><td class="wr">${x.hd?`<span class="kind k-${esc(x.k)}">${esc(KIND[x.k]||x.k)}</span>${esc(x.hd.replace(/^(Chơi|Ôn tập|Kiểm tra cuối kỳ|Kiểm tra chủ đề): ?/,''))}`:'—'}</td><td>${x.luc?tr(0,x.luc):'—'}</td><td>${nut(x)}</td></tr>`).join('')}
+ else if(TAB==='bai'){const n=r.ds.filter(x=>x.trang==='nop'),d=r.ds.filter(x=>x.trang==='dang'),c=r.ds.filter(x=>x.trang==='chua'),tb=n.length?(n.reduce((s,x)=>s+x.kq.diem,0)/n.length):null;
+  tiles=[[n.length,'đã nộp','g'],[d.length,'đang làm','o'],[c.length,'chưa vào',''],[tb==null?'—':tb.toFixed(2).replace('.',','),'điểm trung bình',''],[n.filter(x=>x.kq.vp>0).length,'em có rời trang','r']];
+  const L=r.lich;$('extra').innerHTML=`<div class="lich"><b>Kiểm tra cuối kỳ I · Tin học</b><span>${L&&L.bat?`Mở ${new Date(L.mo).toLocaleString('vi-VN')} → đóng ${new Date(L.dong).toLocaleString('vi-VN')} · ${r.now<L.mo?'chưa mở':r.now>=L.dong?'<b>đã đóng</b>':'<b style="color:#137a4b">đang mở</b>'}${L.coMa?' · có mật mã':''}`:'Chưa xếp lịch cho lớp này'}</span>${/^1[0-2]A\d+$/.test(LOP)&&VAI!=='Giáo viên khách'?`<button class="btn sm" id="l10" type="button">+10 phút</button><button class="btn sm ng" id="lDong" type="button">Đóng ngay</button><a class="btn sm" href="${otInfo().game}" title="Đặt lịch, mật mã: Game › Công cụ › Lịch kiểm tra">⏰ Đặt lịch trong game</a>`:''}</div>`;
+  const l10=$('l10'),ld=$('lDong');if(l10)l10.onclick=()=>lich(L&&L.dong?Math.max(Date.now(),L.dong)+600000:0);if(ld)ld.onclick=()=>{if(ld.dataset.ok!=='1'){ld.dataset.ok='1';ld.textContent='Bấm lần nữa để đóng';setTimeout(()=>{ld.dataset.ok='';ld.textContent='Đóng ngay'},4000);return}lich(Date.now())};
+  th='<tr><th>STT</th><th>Học sinh</th><th>Trạng thái</th><th class="n">Điểm</th><th class="n">Đúng</th><th class="n">Thời gian</th><th class="n">Rời trang</th><th>Ghi chú</th><th></th></tr>';
+  const sx=[...ds].sort((p,q)=>({dang:0,nop:1,chua:2}[p.trang]-{dang:0,nop:1,chua:2}[q.trang])||(p.s-q.s));
+  rows=sx.map(x=>{const k=x.kq;return`<tr class="${x.trang==='chua'?'mo':''}"><td class="n">${x.s}</td><td>${esc(x.t)}</td><td><span class="st ${x.trang}">${x.trang==='nop'?'Đã nộp':x.trang==='dang'?'Đang làm':'Chưa vào'}</span>${x.trang==='dang'&&x.r?' <span class="dot roi" title="Vừa rời trang"></span>':''}</td><td class="n">${k?String(k.diem).replace('.',','):'—'}</td><td class="n">${k?k.ok+'/20':'—'}</td><td class="n">${k?mmss(k.giay):'—'}</td><td class="n">${k?k.vp:'—'}</td><td class="wr">${k?(k.tn?'Tự nộp: '+esc(k.ly):'Nộp lúc '+new Date(k.at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})):x.trang==='dang'?esc(x.hd.replace(/^Kiểm tra cuối kỳ · /,'')):''}</td><td>${nut(x)}</td></tr>`}).join('')}
+ else if(TAB==='ontap'){const co=r.ds.filter(x=>x.tong&&x.tong.doc),tg=r.ds.reduce((s,x)=>s+(x.tong?x.tong.giay:0),0),G={};r.ds.forEach(x=>Object.entries(x.vap||{}).forEach(([g,n])=>G[g]=(G[g]||0)+n));const top=Object.entries(G).sort((a,b)=>b[1]-a[1])[0];
+  tiles=[[co.length+'/'+r.ds.length,'em đã ôn','g'],[ph(tg),'tổng thời gian đọc',''],[co.length?ph(Math.round(tg/co.length)):'—','trung bình mỗi em',''],[top?top[0]:'—','nhóm lớp hay vấp nhất','o']];
+  const mx=Math.max(1,...r.ds.map(x=>x.tong?x.tong.giay:0));
+  th='<tr><th>STT</th><th>Học sinh</th><th class="n">Lần mở</th><th>Thời gian đọc</th><th class="n">Tương tác</th><th>Hay vấp</th><th>Lần cuối</th><th></th></tr>';
+  const sx=[...ds].sort((p,q)=>((p.tong?p.tong.giay:0)-(q.tong?q.tong.giay:0))||(p.s-q.s));
+  rows=sx.map(x=>{const t=x.tong||{doc:0,giay:0,tt:0},v=Object.entries(x.vap||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([g,n])=>g+' ('+n+')').join(', ');return`<tr class="${t.doc?'':'mo'}"><td class="n">${x.s}</td><td>${esc(x.t)}</td><td class="n">${t.doc||0}</td><td><span class="bar" style="width:${Math.round(t.giay/mx*90)}px"></span> ${t.giay?ph(t.giay):'chưa ôn'}</td><td class="n">${t.tt||0}</td><td class="wr">${esc(v)||'—'}</td><td>${thoi(x.cuoi)}</td><td>${nut(x)}</td></tr>`}).join('');
+  $('extra').innerHTML='<p class="note">Sắp xếp: em đọc ít nhất lên đầu để thầy cô nhắc. Chi tiết theo từng trang: <a href="thong-ke.html">Thống kê ôn tập</a>.</p>'}
+ else {const co=r.ds.filter(x=>x.lam),tb=co.filter(x=>x.tb!=null),can=r.ds.filter(x=>!x.lam||(x.tb!=null&&x.tb<50)||(x.cuoi&&Date.now()-Date.parse(x.cuoi)>7*864e5));
+  tiles=[[co.length+'/'+r.ds.length,'em đã chơi','g'],[co.reduce((s,x)=>s+x.lam,0),'câu đã làm',''],[tb.length?Math.round(tb.reduce((s,x)=>s+x.tb,0)/tb.length):'—','điểm TB (thang 100)',''],[can.length,'em cần giúp','r']];
+  th='<tr><th>STT</th><th>Học sinh</th><th class="n">Câu làm</th><th class="n">Đúng</th><th class="n">Chủ đề</th><th class="n">Điểm TB</th><th>Mạnh nhất</th><th>Yếu nhất</th><th class="n">Thời gian</th><th>Cuối kỳ</th><th>Đồng bộ</th><th></th></tr>';
+  const sx=[...ds].sort((p,q)=>((p.tb==null?-1:p.tb)-(q.tb==null?-1:q.tb))||(p.s-q.s));
+  rows=sx.map(x=>`<tr class="${x.lam?'':'mo'}"><td class="n">${x.s}</td><td>${esc(x.t)}${!x.lam?' <small>(chưa chơi)</small>':x.tb<50?' <small style="color:#c2321f">điểm thấp</small>':''}</td><td class="n">${x.lam}</td><td class="n">${x.dung}</td><td class="n">${x.chuDe}</td><td class="n">${x.tb==null?'—':x.tb}</td><td>${x.tot?esc(cdTen(x.tot.cd))+' ('+x.tot.d+')':'—'}</td><td>${x.yeu&&x.chuDe>1?esc(cdTen(x.yeu.cd))+' ('+x.yeu.d+')':'—'}</td><td class="n">${x.giay?ph(x.giay):'—'}</td><td>${x.ck1?String(x.ck1.diem).replace('.',',')+'/10':'—'}</td><td>${thoi(x.cuoi)}</td><td>${nut(x)}</td></tr>`).join('');
+  $('extra').innerHTML='<p class="note">Sắp xếp: điểm thấp và chưa chơi lên đầu. "Em cần giúp": chưa chơi, điểm trung bình dưới 50, hoặc hơn 7 ngày chưa đồng bộ.</p>'}
+ $('tiles').innerHTML=tiles.map(([b,s,c])=>`<div class="tile ${c||''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ $('th').innerHTML=th;$('tb').innerHTML=rows||'<tr><td colspan="9">Không có học sinh.</td></tr>';
+ document.querySelectorAll('[data-nhac]').forEach(b=>b.onclick=()=>moNhac(b.dataset.nhac,b.dataset.ten))}
+async function lich(dong){if(!dong)return;$('luc').textContent='Đang cập nhật lịch…';try{const r=await api('ktLichDat',{lop:[LOP],dong});$('luc').textContent=r&&r.ok?'Đã cập nhật giờ đóng bài.':'Chưa cập nhật được ('+esc(r&&r.err)+').';tai()}catch(e){$('luc').textContent='Không kết nối được trạm.'}}
+const MAU=['Em tập trung làm bài nhé.','Em quay lại trang bài làm, không rời trang.','Còn 10 phút, các em kiểm tra lại bài.','Em vào ôn tập lý thuyết trước khi chơi tiếp.','Thầy cô khen em chăm chỉ! 👏'];
+let NH=null;
+function moNhac(id,ten){NH={id:id||'*'};$('dlgT').textContent=id?'Nhắc '+ten:'Nhắc cả lớp';$('dlgS').textContent=id?'Chỉ em '+ten+' thấy lời nhắc.':'Mọi em trong lớp đang mở game đều thấy.';$('dlgM').value='';$('dlgR').textContent='';
+ $('chips').innerHTML=MAU.map(m=>`<button type="button">${esc(m)}</button>`).join('');$('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('dlgM').value=b.textContent});$('dlg').showModal()}
+$('dlgOk').onclick=async e=>{e.preventDefault();const m=$('dlgM').value.trim();if(!m){$('dlgR').textContent='Nhập nội dung nhắc.';return}$('dlgR').textContent='Đang gửi…';
+ try{const r=await api('dhNhac',{lop:LOP,id:NH.id,msg:m});if(r&&r.ok){$('dlgR').textContent='Đã gửi.';setTimeout(()=>$('dlg').close(),700)}else $('dlgR').textContent='Chưa gửi được ('+esc(r&&r.err)+').'}catch(x){$('dlgR').textContent='Không kết nối được trạm.'}};
+function chonTab(t){TAB=t;['truc','bai','ontap','game'].forEach(k=>$('t-'+k).setAttribute('aria-selected',String(k===t)));ve();tai()}
+['truc','bai','ontap','game'].forEach(k=>$('t-'+k).onclick=()=>chonTab(k));
+$('lop').onchange=chonLop;$('q').oninput=ve;$('tai').onclick=()=>tai();$('nhacLop').onclick=()=>moNhac('','');
+$('auto').onclick=()=>{const p=$('auto').getAttribute('aria-pressed')!=='true';$('auto').setAttribute('aria-pressed',String(p))};
+timer=setInterval(()=>{if($('auto').getAttribute('aria-pressed')==='true'&&document.visibilityState==='visible'&&(TAB==='truc'||TAB==='bai')&&LOP)tai()},30000);
+$('chep').onclick=async()=>{const t=[...$('tbl').rows].map(r=>[...r.cells].filter(c=>!c.querySelector('[data-nhac]')).map(c=>c.innerText.replace(/\s+/g,' ').trim()).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('luc').textContent='Đã chép bảng, dán vào Excel.'}catch(e){$('luc').textContent='Trình duyệt không cho chép tự động.'}};
+init();
+}
+</script>
+</body></html>
